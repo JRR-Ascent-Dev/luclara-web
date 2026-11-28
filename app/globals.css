@@ -1,0 +1,31 @@
+/* LuClara: kitchen-table palette (placeholder until the design pass) */
+:root {
+  --linen: #f7f1e8;
+  --cream: #fffaf2;
+  --coffee: #4a3426;
+  --coffee-soft: #7a5c48;
+  --terracotta: #b5653f;
+  --line: #e6d9c6;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--linen);
+  color: var(--coffee);
+  font-family: var(--sans);
+  font-size: 18px; /* older audience: generous base size */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
