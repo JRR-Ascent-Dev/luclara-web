@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -19,7 +20,10 @@ export default function Home() {
           and I&rsquo;ll tell you what I see.
         </p>
 
-        <span className={styles.soon}>Opening soon</span>
+        <div className={styles.actions}>
+          <Link href="/signup" className={styles.soon}>Pull up a chair</Link>
+          <Link href="/login" className={styles.signin}>I&rsquo;ve been here before (sign in)</Link>
+        </div>
 
         <p className={styles.footer}>
           &copy; 2026 LuClara Technology LLC
