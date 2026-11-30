@@ -46,3 +46,13 @@ Row Level Security on every table. Browsers can only **read their own rows**; no
 
 - **Positive:** Kitchen-table first-visit detection, read balances and expiry all come from the ledger. Admin fixes are traceable.
 - **Known requirement before launch:** Supabase's built-in email sender only delivers to the project's own team members and has tight limits. **Custom email sending (SMTP) must be configured before public launch.** This is a V1 functional requirement (ADR-0002 exception rule), not a new feature.
+
+## Addendum (2026-11-29): email links that work on any device
+
+**Problem found in testing:** Supabase's default email links rely on a code stored in the browser that requested the email. When the link opened in a different browser or device (common when reading email on a phone), sign-in silently failed and the user landed on the home page.
+
+**Fix:** Email templates now link to `/auth/confirm?token_hash=…&type=…`, which verifies the token on the server (`verifyOtp`). This works in any browser. Templates live in `docs/setup/email-templates.md`. A failed or expired link now lands on the sign-in page with a friendly explanation (`/login?error=link`).
+
+Related wording fixes: the sign-up page heading is now "Create your account." and the sign-in button reads "Sit back down (Sign in)", so sign-up and sign-in no longer share the phrase "Pull up a chair."
+
+`/auth/callback` is kept as a fallback for any old links.

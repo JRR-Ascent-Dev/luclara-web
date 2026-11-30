@@ -35,7 +35,7 @@ export default function SignUpPage() {
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=/table` },
+      options: { emailRedirectTo: `${window.location.origin}/table` },
     });
     setBusy(false);
 
@@ -62,8 +62,8 @@ export default function SignUpPage() {
           </>
         ) : (
           <>
-            <h1 className={styles.heading}>Pull up a chair.</h1>
-            <p className={styles.sub}>Create your account. Your first reads are on the house.</p>
+            <h1 className={styles.heading}>Create your account.</h1>
+            <p className={styles.sub}>Pull up a chair. Your first reads are on the house.</p>
 
             <form className={styles.form} onSubmit={onSubmit}>
               <label className={styles.label}>

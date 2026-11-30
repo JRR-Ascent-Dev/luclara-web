@@ -21,8 +21,8 @@ export default function Home() {
         </p>
 
         <div className={styles.actions}>
-          <Link href="/signup" className={styles.soon}>Pull up a chair</Link>
-          <Link href="/login" className={styles.signin}>I&rsquo;ve been here before (sign in)</Link>
+          <Link href="/signup" className={styles.soon}>Pull up a chair <small>(create an account)</small></Link>
+          <Link href="/login" className={styles.signin}>I&rsquo;ve been here before <small>(sign in)</small></Link>
         </div>
 
         <p className={styles.footer}>

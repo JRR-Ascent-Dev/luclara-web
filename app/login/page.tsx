@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { WarmButton } from "@/components/WarmButton";
+import { LinkErrorNotice } from "@/components/LinkErrorNotice";
 import styles from "../forms.module.css";
 
 export default function LoginPage() {
@@ -38,6 +39,7 @@ export default function LoginPage() {
         <Link href="/" className={styles.brand}>LuClara</Link>
         <h1 className={styles.heading}>Welcome back.</h1>
         <p className={styles.sub}>Sign in and come sit down.</p>
+        <LinkErrorNotice />
 
         <form className={styles.form} onSubmit={onSubmit}>
           <label className={styles.label}>
@@ -51,7 +53,7 @@ export default function LoginPage() {
 
           {error && <p className={styles.error} role="alert">{error}</p>}
 
-          <WarmButton warm="Pull up a chair" plain="Sign in" busy={busy} busyText="Pouring your coffee…" />
+          <WarmButton warm="Sit back down" plain="Sign in" busy={busy} busyText="Pouring your coffee…" />
         </form>
 
         <div className={styles.links}>

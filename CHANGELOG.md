@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Fixed (2026-11-29)
+- Email links (confirm, reset password) failed when opened in a different browser or device. New `/auth/confirm` route plus Supabase email templates (`docs/setup/email-templates.md`). See ADR-0004 addendum.
+- Failed or expired email links now show a friendly note on the sign-in page.
+- Sign-up and sign-in no longer share the "Pull up a chair" wording.
+
 ### Added (Milestone 2, 2026-11-29)
 - Database schema `supabase/migrations/0001_initial_schema.sql`: settings, profiles, read ledger, subscriptions, audit log, Row Level Security
 - Sign-up, sign-in, sign-out, forgot/reset password (email + password)
