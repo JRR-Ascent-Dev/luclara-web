@@ -20,8 +20,10 @@ const SMALL_MODEL = process.env.CLARITY_SMALL_MODEL || "claude-haiku-5-5";
 
 let client: Anthropic | null = null;
 function anthropic() {
-  if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set");
-  client ??= new Anthropic({ maxRetries: 2, timeout: 45_000 });
+  // Trim: a stray space or line break from copy-and-paste breaks the key
+  const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
+  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
+  client ??= new Anthropic({ apiKey, maxRetries: 2, timeout: 45_000 });
   return client;
 }
 

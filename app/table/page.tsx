@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import Link from "next/link";
 import { createClient, type MyStatus } from "@/lib/supabase/server";
 import { FIRST_VISIT_GREETING, RETURN_GREETINGS, pick } from "@/lib/luclara/voice";
@@ -23,6 +24,9 @@ export default function TablePage() {
 }
 
 async function Table() {
+  // Request-time only: sign-in checks read the clock, which isn't allowed
+  // while Next.js prerenders (Cache Components).
+  await connection();
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   if (!claims?.claims) redirect("/login");
