@@ -7,8 +7,10 @@ import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, assertSupabaseEnv } from "./env
 // Supabase client for Server Components and Route Handlers.
 // Create a new one per request; never share it between requests.
 export async function createClient() {
-  assertSupabaseEnv();
+  // Read cookies first: it marks the page as per-request, so the build never
+  // tries to pre-render it and never needs the Supabase settings.
   const cookieStore = await cookies();
+  assertSupabaseEnv();
 
   return createServerClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     cookies: {
