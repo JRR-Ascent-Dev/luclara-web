@@ -3,11 +3,12 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient, type MyStatus } from "@/lib/supabase/server";
 import { FIRST_VISIT_GREETING, RETURN_GREETINGS, pick } from "@/lib/luclara/voice";
+import { ReadTable } from "@/components/ReadTable";
 import styles from "../forms.module.css";
 
 export const metadata = { title: "LuClara | At the kitchen table" };
 
-// The kitchen table: signed-in home. Milestone 3 adds the paste-and-read here.
+// The kitchen table: signed-in home, where profiles get read.
 export default function TablePage() {
   return (
     <main className={styles.main}>
@@ -53,16 +54,7 @@ async function Table() {
         <h1 className={styles.heading}>{pick(RETURN_GREETINGS)}</h1>
       )}
 
-      <div className={styles.stat}>
-        <span className={styles.statNumber}>{reads}</span>
-        <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
-      </div>
-
-      <div className={styles.placeholder}>
-        This is where you&rsquo;ll slide a profile across the table.
-        <br />
-        <small>(Coming in the next milestone)</small>
-      </div>
+      <ReadTable initialReads={reads} />
 
       <div className={styles.footerRow}>
         <span className={styles.hint}>Signed in as {String(claims.claims.email ?? "")}</span>

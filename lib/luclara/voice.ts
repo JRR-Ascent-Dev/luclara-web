@@ -22,3 +22,68 @@ export const RETURN_GREETINGS = [
 export function pick<T>(lines: readonly T[]): T {
   return lines[Math.floor(Math.random() * lines.length)];
 }
+
+// ---------------------------------------------------------------------
+// The read (Kitchen Table criterion + Here's My Read ADR)
+// ---------------------------------------------------------------------
+
+// Shown while the Clarity Engine works; rotate every few seconds
+export const LOADING_LINES = [
+  "Reading it twice…",
+  "Hmm. Interesting…",
+  "Reading between the lines…",
+  "Let me look at this part again…",
+];
+
+// Warm label with the plain label underneath (design rule 4)
+export const LABELS = {
+  pasteBox: { warm: "Show me what they wrote.", plain: "Paste profile text here" },
+  getRead: { warm: "Slide it across the table", plain: "Get my read" },
+  newRead: { warm: "Got another one?", plain: "Start a new read" },
+  brightSpots: { warm: "Bright Spots", plain: "What I like about this one" },
+  pausePoints: { warm: "Pause Points", plain: "Things that make me want to know more" },
+  goSlow: { warm: "Go-Slow Signals", plain: "Take your time and keep your eyes open" },
+  cues: { warm: "LuClara Cues", plain: "Things I'd ask over coffee" },
+  linesUp: { warm: "How this lines up with you", plain: "Compared with what matters to you" },
+};
+
+export const READ_HEADING = "Here's My Read";
+export const GUT_QUESTION = "What does your gut say?";
+export const NO_GO_SLOW = "Nothing here that worries me.";
+export const SIGN_OFF =
+  "That's my read. Go slow, stay curious, trust your gut. I've got your back.";
+export const AI_DISCLOSURE = "LuClara is an AI. This is her opinion, not fact.";
+
+// Paste checks and sideways moments
+export const CHECK_SHORT =
+  "That looks a little short. Did the whole profile come through?";
+export const CHECK_CUT_OFF =
+  "It looks like this got cut off. Want to grab the rest?";
+export const CHECK_YES = "Yes, that's all of it";
+export const CHECK_AGAIN = "Let me paste again";
+export const NOT_A_PROFILE =
+  "Hmm, that doesn't look like a dating profile to me. Copy what they wrote about themselves and try again. That one's on the house.";
+export const NO_READS =
+  "That's your free reads on the house used up. A way to keep coming by is on its way.";
+export const SIDEWAYS =
+  "Something went sideways on my end. Give it a minute and try again. It's not you, and it didn't use up a read.";
+export const TOO_LONG =
+  "That's a lot of text, more than a profile usually runs. Try pasting just what they wrote about themselves.";
+
+// Big Sis Tips (Persona ADR): on about every second read, rotated in order.
+// Framed as common experience, never a diagnosis of the user.
+export const BIG_SIS_TIPS = [
+  "Lots of people find their best match outside their usual 'type.' If this one has Bright Spots but isn't who you'd normally pick, maybe that's the point.",
+  "A so-so photo can hide a great person. The words usually tell you more than the pictures do.",
+  "A first message that mentions something specific from their profile tends to get a warmer reply than 'Hi there.'",
+  "If a first date was just okay, a second one can surprise you. Nerves fade, and people open up.",
+  "Lots of people keep their search area tight. Sometimes the right person is just a little farther down the road.",
+  "Everyone over 50 has a story. The ones worth knowing usually take more than a profile to tell.",
+  "Dating fatigue is real. Taking a week off isn't giving up; it's recharging.",
+  "On a first date, notice whether they ask about you. Curiosity is one of the earliest signs of give-and-take.",
+  "Profile photos and ages aren't always current, for anyone. A quick video chat before meeting saves surprises on both sides.",
+];
+
+// Matched tip: shown whenever the profile is short
+export const SHORT_PROFILE_TIP =
+  "Plenty of good people write short profiles. Not everyone's a writer. A short profile is a reason to ask, not a reason to skip.";

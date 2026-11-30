@@ -5,6 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Added (Milestone 3, 2026-11-30)
+- The read: paste a profile on the kitchen table and get "Here's My Read" (`components/ReadTable.tsx`, `app/api/read/route.ts`)
+- Clarity Engine prompt and structured output (`lib/clarity/prompt.ts`, version 2026-11-30.1)
+- Protected-trait guardrails, layers 1, 2, 3 and 5: pre-filter, prompt rules, output check, rule-ID log (`lib/clarity/guardrails.ts`, `lib/clarity/engine.ts`)
+- Paste checks (short paste, cut off, not a profile, app clutter) that never use a read; reads given back on any failure
+- Optional profile details on the paste screen (from, age, marital status, children, looking for, area); processed and discarded
+- Rotating "reading" lines, warm and plain labels, Big Sis Tips
+- Migration `0002_clarity_engine.sql`: `guardrail_events` log and `short_paste_words` setting
+- ADR-0005 Clarity Engine V1 implementation
+- `docs/specs/README.md` links to the spec documents
+
 ### Fixed (2026-11-29)
 - Email links (confirm, reset password) failed when opened in a different browser or device. New `/auth/confirm` route plus Supabase email templates (`docs/setup/email-templates.md`). See ADR-0004 addendum.
 - Failed or expired email links now show a friendly note on the sign-in page.

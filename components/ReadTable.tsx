@@ -1,0 +1,371 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import forms from "@/app/forms.module.css";
+import styles from "./ReadTable.module.css";
+import { WarmButton } from "./WarmButton";
+import type { ProfileDetails, Read, ReadResponse } from "@/lib/clarity/types";
+import {
+  AI_DISCLOSURE,
+  CHECK_AGAIN,
+  CHECK_YES,
+  GUT_QUESTION,
+  LABELS,
+  LOADING_LINES,
+  NO_GO_SLOW,
+  NO_READS,
+  READ_HEADING,
+  SIDEWAYS,
+  SIGN_OFF,
+} from "@/lib/luclara/voice";
+
+type Stage =
+  | { kind: "paste" }
+  | { kind: "check"; message: string }
+  | { kind: "reading" }
+  | { kind: "read"; read: Read }
+  | { kind: "stop"; message: string };
+
+const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+// The kitchen table: paste a profile, slide it across, get LuClara's read.
+export function ReadTable({ initialReads }: { initialReads: number }) {
+  const [reads, setReads] = useState(initialReads);
+  const [text, setText] = useState("");
+  const [details, setDetails] = useState<ProfileDetails>({});
+  const [stage, setStage] = useState<Stage>({ kind: "paste" });
+  const [error, setError] = useState("");
+  const topRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+
+  // The paste box grows to show everything pasted (UI Guidelines ADR)
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.max(el.scrollHeight, 200)}px`;
+  }, [text, stage.kind]);
+
+  useEffect(() => {
+    if (stage.kind === "read" || stage.kind === "check")
+      topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [stage.kind]);
+
+  async function send(confirmed: boolean) {
+    setError("");
+    setStage({ kind: "reading" });
+    try {
+      const res = await fetch("/api/read", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, details, confirmed }),
+      });
+      const data = (await res.json()) as ReadResponse;
+      switch (data.status) {
+        case "ok":
+          setReads(data.readsRemaining);
+          setStage({ kind: "read", read: data.read });
+          return;
+        case "check":
+          setStage({ kind: "check", message: data.message });
+          return;
+        case "no_reads":
+          setReads(0);
+          setStage({ kind: "stop", message: data.message });
+          return;
+        default:
+          setError(data.message || SIDEWAYS);
+          setStage({ kind: "paste" });
+      }
+    } catch {
+      setError(SIDEWAYS);
+      setStage({ kind: "paste" });
+    }
+  }
+
+  function startOver(keepText: boolean) {
+    if (!keepText) {
+      setText("");
+      setDetails({});
+    }
+    setError("");
+    setStage({ kind: "paste" });
+    setTimeout(() => boxRef.current?.focus(), 50);
+  }
+
+  return (
+    <div ref={topRef} className={styles.anchor}>
+      <div className={forms.stat}>
+        <span className={forms.statNumber}>{reads}</span>
+        <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
+      </div>
+
+      {stage.kind === "read" && <ReadView read={stage.read} onNew={() => startOver(false)} canReadAgain={reads > 0} />}
+
+      {stage.kind === "reading" && <Reading />}
+
+      {stage.kind === "check" && (
+        <div className={styles.check} role="alert">
+          <p className={styles.checkText}>{stage.message}</p>
+          <div className={styles.checkButtons}>
+            <button type="button" className={forms.button} onClick={() => send(true)}>
+              <span className={forms.buttonWarm}>{CHECK_YES}</span>
+            </button>
+            <button type="button" className={styles.bigSecondary} onClick={() => startOver(true)}>
+              {CHECK_AGAIN}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {stage.kind === "stop" && (
+        <div className={forms.notice} role="status">{stage.message}</div>
+      )}
+
+      {stage.kind === "paste" && (
+        <form
+          className={forms.form}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (text.trim()) send(false);
+          }}
+        >
+          {error && <p className={forms.error} role="alert">{error}</p>}
+
+          <label className={forms.label}>
+            <span className={styles.boxWarm}>{LABELS.pasteBox.warm}</span>
+            <span className={forms.hint}>{LABELS.pasteBox.plain}</span>
+            <textarea
+              ref={boxRef}
+              className={`${forms.input} ${styles.pasteBox}`}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Copy the part where they describe themselves and what they're looking for, then paste it here."
+              required
+            />
+            <span className={forms.hint}>
+              {words(text)} {words(text) === 1 ? "word" : "words"}
+            </span>
+          </label>
+
+          <Details details={details} onChange={setDetails} />
+
+          <WarmButton warm={LABELS.getRead.warm} plain={LABELS.getRead.plain} />
+          <p className={forms.hint}>
+            What you paste is read once and then thrown away. I don&rsquo;t keep it.
+          </p>
+        </form>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------
+// Optional details (UI Guidelines ADR): visible choices, all optional
+// ---------------------------------------------------------------------
+function Details({ details, onChange }: { details: ProfileDetails; onChange: (d: ProfileDetails) => void }) {
+  const set = (patch: Partial<ProfileDetails>) => onChange({ ...details, ...patch });
+  return (
+    <fieldset className={styles.details}>
+      <legend className={styles.detailsLegend}>A few optional details</legend>
+      <p className={forms.hint}>
+        Dating sites often show these outside the profile text. Fill in what you see, or skip them all.
+      </p>
+
+      <Choices
+        label="This profile is from"
+        value={details.from}
+        options={[["woman", "A woman"], ["man", "A man"], ["unstated", "Prefer not to say"]]}
+        onPick={(v) => set({ from: v as ProfileDetails["from"] })}
+      />
+      <Choices
+        label="Marital status"
+        value={details.maritalStatus}
+        options={[
+          ["never_married", "Never married"],
+          ["divorced", "Divorced"],
+          ["separated", "Separated"],
+          ["widowed", "Widowed"],
+          ["unstated", "Prefer not to say"],
+        ]}
+        onPick={(v) => set({ maritalStatus: v as ProfileDetails["maritalStatus"] })}
+      />
+      <Choices
+        label="Has children"
+        value={details.hasChildren}
+        options={[["yes", "Yes"], ["no", "No"], ["unstated", "Not stated"]]}
+        onPick={(v) => set({ hasChildren: v as ProfileDetails["hasChildren"] })}
+      />
+      <Choices
+        label="Looking for"
+        value={details.lookingFor}
+        options={[
+          ["friendship", "Friendship"],
+          ["dating", "Dating"],
+          ["long_term", "Long-term relationship"],
+          ["unstated", "Not stated"],
+        ]}
+        onPick={(v) => set({ lookingFor: v as ProfileDetails["lookingFor"] })}
+      />
+
+      <div className={styles.row}>
+        <label className={forms.label}>
+          Age
+          <input
+            className={`${forms.input} ${styles.age}`}
+            type="number"
+            inputMode="numeric"
+            min={18}
+            max={110}
+            value={details.age ?? ""}
+            onChange={(e) => set({ age: e.target.value ? Number(e.target.value) : undefined })}
+          />
+        </label>
+        <label className={`${forms.label} ${styles.grow}`}>
+          General area
+          <input
+            className={forms.input}
+            type="text"
+            maxLength={60}
+            placeholder="e.g. Chicago suburbs"
+            value={details.area ?? ""}
+            onChange={(e) => set({ area: e.target.value || undefined })}
+          />
+        </label>
+      </div>
+    </fieldset>
+  );
+}
+
+function Choices({
+  label,
+  value,
+  options,
+  onPick,
+}: {
+  label: string;
+  value?: string;
+  options: [string, string][];
+  onPick: (v: string | undefined) => void;
+}) {
+  return (
+    <div className={styles.choices} role="group" aria-label={label}>
+      <span className={styles.choicesLabel}>{label}</span>
+      <div className={styles.choiceRow}>
+        {options.map(([v, text]) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={value === v}
+            className={`${styles.choice} ${value === v ? styles.choiceOn : ""}`}
+            // Tapping a chosen option again clears it
+            onClick={() => onPick(value === v ? undefined : v)}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------
+// While LuClara reads: rotating lines (Kitchen Table criterion)
+// ---------------------------------------------------------------------
+function Reading() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % LOADING_LINES.length), 3000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className={styles.reading} role="status" aria-live="polite">
+      <span className={styles.cup} aria-hidden="true">☕</span>
+      <p className={styles.readingLine}>{LOADING_LINES[i]}</p>
+      <p className={forms.hint}>This usually takes 15 to 30 seconds.</p>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------
+// Here's My Read (Results Structure ADR), top to bottom
+// ---------------------------------------------------------------------
+function ReadView({ read, onNew, canReadAgain }: { read: Read; onNew: () => void; canReadAgain: boolean }) {
+  const linesUpLabel = { lines_up: "Lines up", worth_asking: "Not mentioned, worth asking", different: "Different" };
+  return (
+    <article className={styles.read}>
+      <h2 className={styles.readHeading}>{READ_HEADING}</h2>
+      <p className={styles.first}>{read.firstImpression}</p>
+
+      <p className={styles.feel}>
+        My overall feel: <strong>{read.overallFeel}.</strong> {GUT_QUESTION}
+      </p>
+
+      {read.linesUp.length > 0 && (
+        <Section label={LABELS.linesUp} tone="plain">
+          {read.linesUp.map((x, i) => (
+            <li key={i}>
+              <strong>{linesUpLabel[x.kind]}:</strong> {x.text}
+            </li>
+          ))}
+        </Section>
+      )}
+
+      <Section label={LABELS.brightSpots} tone="green">
+        {read.brightSpots.map((s, i) => <li key={i}>{s}</li>)}
+      </Section>
+
+      {read.pausePoints.length > 0 && (
+        <Section label={LABELS.pausePoints} tone="amber">
+          {read.pausePoints.map((s, i) => <li key={i}>{s}</li>)}
+        </Section>
+      )}
+
+      <Section label={LABELS.goSlow} tone="red">
+        {read.goSlowSignals.length > 0
+          ? read.goSlowSignals.map((s, i) => <li key={i}>{s}</li>)
+          : <li className={styles.reassure}>{NO_GO_SLOW}</li>}
+      </Section>
+
+      <Section label={LABELS.cues} tone="plain">
+        {read.cues.map((s, i) => <li key={i}>{s}</li>)}
+      </Section>
+
+      {read.bigSisTip && (
+        <aside className={styles.tip}>
+          <strong>Big Sis Tip:</strong> {read.bigSisTip}
+        </aside>
+      )}
+
+      <p className={styles.signOff}>{SIGN_OFF}</p>
+
+      <div className={styles.readFooter}>
+        {canReadAgain && <button type="button" className={forms.button} onClick={onNew}>
+          <span className={forms.buttonWarm}>{LABELS.newRead.warm}</span>
+          <span className={forms.buttonPlain}>({LABELS.newRead.plain})</span>
+        </button>}
+        {!canReadAgain && <p className={forms.notice}>{NO_READS}</p>}
+        <p className={styles.small}>{AI_DISCLOSURE}</p>
+      </div>
+    </article>
+  );
+}
+
+function Section({
+  label,
+  tone,
+  children,
+}: {
+  label: { warm: string; plain: string };
+  tone: "green" | "amber" | "red" | "plain";
+  children: React.ReactNode;
+}) {
+  return (
+    <section className={`${styles.section} ${styles[tone]}`}>
+      <h3 className={styles.sectionHeading}>
+        {label.warm} <span className={styles.sectionPlain}>{label.plain}</span>
+      </h3>
+      <ul className={styles.list}>{children}</ul>
+    </section>
+  );
+}
