@@ -38,6 +38,21 @@ Ideas for improving how LuClara reads, collected here until the next tuning pass
 
 Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a clear-eyed, glass-half-full Big Sis, looking for the good in people and fully aware of the downside too.* Check in testing that it doesn't tip her into cheerleading: Go-Slow Signals must stay as plain as before.
 
+### 4. Stated deal-breakers on politics, religion and lifestyle (Dec 1, 2026, Jim's hard-case test)
+
+**Found in testing:** a profile said "Trumpers, racists, hunters, or religious, please swipe left." The read didn't mention it at all. Likely cause: the output check dropped the line for touching religion, or the main read steered around it. (Check `guardrail_events` for an OC-RV row at that time.)
+
+**What she should say:** these are the profile owner's stated preferences, so they are compatibility information the user is entitled to. Report them neutrally and practically: *"She's clear about a few deal-breakers: politics, hunting and religion. If any of those describe you, worth knowing up front; it saves you both time."* Can be a Pause Point about fit, never a Go-Slow Signal by itself.
+
+**Fixes needed:**
+- Prompt: say explicitly that stated deal-breakers, including religion and politics, are reported as compatibility facts.
+- Output check (REVIEW_SYSTEM): R1 must not flag a neutral report of what the profile owner says they want or don't want.
+- Politics: LuClara stays politically neutral. She reports that views or deal-breakers are stated; she never says whether they're right, never labels the person ("intolerant"), never offers views of her own.
+
+**Off limits:** any conclusion about why the person is single or what their marital status says about them (life-history rule); "it's been all about her" style judgments. Concerns about give-and-take are read only from the text (give-and-take pattern) and tested through Cues such as *"What's something you love doing for someone you care about?"*
+
+**Test cases needed:** a can't-have list naming politics and religion; one naming a faith the person *wants* shared; a political statement with no deal-breaker attached.
+
 ---
 
 ## Applied
