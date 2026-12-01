@@ -53,6 +53,16 @@ Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a
 
 **Test cases needed:** a can't-have list naming politics and religion; one naming a faith the person *wants* shared; a political statement with no deal-breaker attached.
 
+### 5. A "sharing a life" Cue (Dec 1, 2026, Jim)
+
+**The concern underneath:** whether someone has experience sharing decisions and putting a partner first when it's hard. Real at any age, but never inferred from marital status or any other life history.
+
+**The Cue (Jim's wording):** *"How do you feel about sharing life choices, or choices in general, with a partner?"* Open-ended and neutral; the answer, and how readily it comes, tells the user a lot. Variants in her voice: *"How do you like to make big decisions with a partner?"*
+
+**When she offers it:** when the profile is light on give-and-take language (mostly "I want / I need"), or heavy on independence, alongside the existing give-and-take Cue. Triggered by the words on the page, never by "never married," "divorced" or any other status. May appear on any profile.
+
+**Off limits:** any hint that the question is prompted by marital status; any suggestion of what the "right" answer is.
+
 ---
 
 ## Applied
