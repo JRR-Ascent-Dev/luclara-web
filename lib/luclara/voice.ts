@@ -75,6 +75,7 @@ export const TOO_LONG =
 export const BIG_SIS_TIPS = [
   "Lots of people find their best match outside their usual 'type.' If this one has Bright Spots but isn't who you'd normally pick, maybe that's the point.",
   "A so-so photo can hide a great person. The words usually tell you more than the pictures do.",
+  "Great photos are a nice start. The words, and the first coffee, tell you whether there's a story behind them.",
   "A first message that mentions something specific from their profile tends to get a warmer reply than 'Hi there.'",
   "If a first date was just okay, a second one can surprise you. Nerves fade, and people open up.",
   "Lots of people keep their search area tight. Sometimes the right person is just a little farther down the road.",

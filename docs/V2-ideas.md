@@ -19,3 +19,7 @@ V1.0 scope is frozen (see the scope freeze ADR, Nov 27, 2026). New ideas live he
 ## New ideas
 
 _(add below this line)_
+
+| # | Idea | Added | Why it might matter | Notes |
+|---|---|---|---|---|
+| 6 | Optional "Number of photos" field on the paste screen | Dec 1, 2026 | Many photos with few words may mean the person is telling their story through pictures. Alerts the user without judging. | Neutral context only. Jim's approved shape: "Lots of photos, not many words. Maybe they're telling their story through the pictures. What does your gut say?" Never a Pause Point or Go-Slow Signal; never a comment on looks, motive or substance ("probably shallow" is off limits); never generalized by sex. LuClara still never sees the photos. |
