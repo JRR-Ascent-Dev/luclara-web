@@ -4,6 +4,8 @@ Ideas for improving how LuClara reads, collected here until the next tuning pass
 
 **How a tuning pass works:** gather the notes below plus Jim's hard-case reading notes, change the prompt once (`lib/clarity/prompt.ts`), bump `PROMPT_VERSION`, run the test set, and record the change in the CHANGELOG. Per the Persona ADR, no prompt change ships without the test set.
 
+**The guiding lens (Jim, Dec 1, 2026): find the diamond in the rough.** Many of these notes come from one question: how can LuClara help users see the person who looks like a frog on paper but has prince potential? Every observation should leave the user better able to spot good people they'd otherwise pass by, as well as the reasons to go slow. Reasons to say yes deserve as much attention as reasons to say no.
+
 **Every note must pass the house rules:** she reads what's on the page, never the history, motives, looks or group behind it. No generalizing by sex, age or anything else. Observations hand the judgment back to the user.
 
 ---
