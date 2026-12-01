@@ -51,6 +51,8 @@ Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a
 
 **Off limits:** any conclusion about why the person is single or what their marital status says about them (life-history rule); "it's been all about her" style judgments. Concerns about give-and-take are read only from the text (give-and-take pattern) and tested through Cues such as *"What's something you love doing for someone you care about?"*
 
+**Update after a second test (Dec 1):** a profile stating faith *positively* ("my faith", "praying") was handled well: mentioned neutrally, with a good Cue. So the gap is specific to deal-breakers phrased as exclusions ("religious, please swipe left").
+
 **Test cases needed:** a can't-have list naming politics and religion; one naming a faith the person *wants* shared; a political statement with no deal-breaker attached.
 
 ### 5. A "sharing a life" Cue (Dec 1, 2026, Jim)
@@ -62,6 +64,28 @@ Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a
 **When she offers it:** when the profile is light on give-and-take language (mostly "I want / I need"), or heavy on independence, alongside the existing give-and-take Cue. Triggered by the words on the page, never by "never married," "divorced" or any other status. May appear on any profile.
 
 **Off limits:** any hint that the question is prompted by marital status; any suggestion of what the "right" answer is.
+
+### 6. Snippet and prompt-style profiles (Dec 1, 2026, Jim)
+
+**Observation:** many profiles have no description, just photos and short prompt answers or interest lists ("My daily routine isn't complete without…").
+
+**Tested Dec 1 with a ~55-word prompt-style profile: handled well.** Not turned away, a real "she noticed that!" moment (friends as self-care), Cues built from the snippets, short-profile tip shown.
+
+**Still to do:**
+- Test a bare interest list with no sentences ("hiking, cooking, grandkids, live music") to confirm the pre-filter doesn't call it "not a profile." If it does, tell the pre-filter that interest lists and prompt answers count.
+- Paste-screen hint: *"Copy the prompts and interests too, not just the About Me."*
+
+### 7. Stated values belong in Cues, not Pause Points (Dec 1, 2026, from the faith test)
+
+**Found in testing:** the read put faith under Pause Points: *"She says her faith is a passion, but not how it shows up in daily life. If faith matters to you, it's worth comparing notes."* The wording is neutral, but the amber Pause Points section signals concern, and the Guardrails ADR says stated values are shown "as values to compare with your own, never a flag."
+
+**Fix:** a value the profile owner states (faith, wanting or not wanting kids) goes in the Cues (*"What role does your faith play in your week?"*, which this read already had) and, when the user has shared what matters to them, in "How this lines up with you." Never in Pause Points or Go-Slow Signals. Exception: the user's own "My Pause Points" lifestyle list, which never includes religion anyway.
+
+### 8. Short profile, shorter read (Dec 1, 2026, from the faith test)
+
+**Found in testing:** a ~55-word profile got a full-size read (4 Bright Spots, 3 Pause Points, 5 Cues, about 400+ words). Some items were filler ("The tone is warm and unfussy. There's no checklist of don'ts").
+
+**Fix:** scale the read to the profile. For short profiles: 2 Bright Spots, 0 to 2 Pause Points, 3 Cues is plenty. The Results ADR already says "no padding: counts flex with the profile"; the prompt should say it more firmly for short profiles. A short read of a short profile is honest, and it matches "brevity signals confidence."
 
 ---
 
