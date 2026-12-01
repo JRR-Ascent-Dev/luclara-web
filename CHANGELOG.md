@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Decided (2026-12-01)
+- Education level dropped from V1 entirely (ADR-0005)
+- Free trial confirmed at 3 reads
+
 ### Added (Milestone 3, 2026-11-30)
 - The read: paste a profile on the kitchen table and get "Here's My Read" (`components/ReadTable.tsx`, `app/api/read/route.ts`)
 - Clarity Engine prompt and structured output (`lib/clarity/prompt.ts`, version 2026-11-30.1)
