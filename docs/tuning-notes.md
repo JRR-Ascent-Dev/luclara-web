@@ -1,0 +1,45 @@
+# Clarity Engine Tuning Notes
+
+Ideas for improving how LuClara reads, collected here until the next tuning pass. Not new features: phrasing and pattern refinements to the existing engine (the scope freeze ADR allows these as V1 quality work).
+
+**How a tuning pass works:** gather the notes below plus Jim's hard-case reading notes, change the prompt once (`lib/clarity/prompt.ts`), bump `PROMPT_VERSION`, run the test set, and record the change in the CHANGELOG. Per the Persona ADR, no prompt change ships without the test set.
+
+**The guiding lens (Jim, Dec 1, 2026): find the diamond in the rough.** Many of these notes come from one question: how can LuClara help users see the person who looks like a frog on paper but has prince potential? Every observation should leave the user better able to spot good people they'd otherwise pass by, as well as the reasons to go slow. Reasons to say yes deserve as much attention as reasons to say no.
+
+**Every note must pass the house rules:** she reads what's on the page, never the history, motives, looks or group behind it. No generalizing by sex, age or anything else. Observations hand the judgment back to the user.
+
+---
+
+## Open notes
+
+### 1. Specificity as clarity (Dec 1, 2026, Jim)
+
+**Observation:** longer, more specific profiles often spell out exactly what the person wants.
+
+**What she can say:** specificity is useful information for the user, so it can be a Bright Spot: *"She knows what she wants, and she tells you. That's useful: you'll find out fast whether you're on the same page."* Feeds the "How this lines up with you" section once "What matters to me" exists.
+
+**Off limits:** "long profile, so lots of dating experience" (history), "so frustrated" (motive), "women write longer profiles" (group). Frustration is read only through the words, via the existing scar-tissue and screener-vs-attractor patterns.
+
+### 2. Firm must-haves: openness vs. inflexibility (Dec 1, 2026, Jim)
+
+**Observation:** the more "must have" statements a profile contains (e.g. "must be 6 ft tall, full head of hair"), the harder the dating road tends to be. An openness/flexibility vs. specific/inflexible spectrum.
+
+**What she can say:** a sub-flavor of the existing "dense partner requirements" pattern, focused on how *firm* the requirements are rather than how many.
+- One must-have is ordinary and gets no comment.
+- Several firm, non-negotiable requirements (especially physical ones) can be a Pause Point about fit: *"She has a few firm must-haves. Worth knowing up front whether you fit them; it saves you both time."*
+- A Cue that invites flexibility without challenging it: *"Which things on your list are must-haves, and which are nice-to-haves?"*
+- A profile with open, flexible language ("open to surprises", "chemistry matters more than a checklist") can be credited as a Bright Spot.
+
+**Off limits:** labels ("picky", "shallow", "high maintenance"); predicting how dating or a relationship will go ("this will be difficult" is a verdict); anything that comments on the user's own looks or implies they don't measure up (she doesn't know their height or hair and never asks); mocking physical preferences. The requirements are the profile owner's stated preferences: describe them, don't judge them.
+
+**Test cases needed:** a profile with one must-have; one with several physical must-haves; one with flexible, open language; a mix of firm values (faith, no smoking) and physical must-haves, checking that stated values are still treated as compatibility info under the Guardrails ADR.
+
+### 3. Her outlook in the prompt (Dec 1, 2026, Jim)
+
+Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a clear-eyed, glass-half-full Big Sis, looking for the good in people and fully aware of the downside too.* Check in testing that it doesn't tip her into cheerleading: Go-Slow Signals must stay as plain as before.
+
+---
+
+## Applied
+
+_(Notes move here with the prompt version that applied them.)_

@@ -1,13 +1,15 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import Link from "next/link";
 import { createClient, type MyStatus } from "@/lib/supabase/server";
 import { FIRST_VISIT_GREETING, RETURN_GREETINGS, pick } from "@/lib/luclara/voice";
+import { ReadTable } from "@/components/ReadTable";
 import styles from "../forms.module.css";
 
 export const metadata = { title: "LuClara | At the kitchen table" };
 
-// The kitchen table: signed-in home. Milestone 3 adds the paste-and-read here.
+// The kitchen table: signed-in home, where profiles get read.
 export default function TablePage() {
   return (
     <main className={styles.main}>
@@ -22,6 +24,9 @@ export default function TablePage() {
 }
 
 async function Table() {
+  // Request-time only: sign-in checks read the clock, which isn't allowed
+  // while Next.js prerenders (Cache Components).
+  await connection();
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
   if (!claims?.claims) redirect("/login");
@@ -53,16 +58,7 @@ async function Table() {
         <h1 className={styles.heading}>{pick(RETURN_GREETINGS)}</h1>
       )}
 
-      <div className={styles.stat}>
-        <span className={styles.statNumber}>{reads}</span>
-        <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
-      </div>
-
-      <div className={styles.placeholder}>
-        This is where you&rsquo;ll slide a profile across the table.
-        <br />
-        <small>(Coming in the next milestone)</small>
-      </div>
+      <ReadTable initialReads={reads} />
 
       <div className={styles.footerRow}>
         <span className={styles.hint}>Signed in as {String(claims.claims.email ?? "")}</span>

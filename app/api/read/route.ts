@@ -1,0 +1,152 @@
+import { createClient, type MyStatus } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { checkRead, clarityRead, prefilter } from "@/lib/clarity/engine";
+import { RULES, type RuleId, stripClutter } from "@/lib/clarity/guardrails";
+import { PROMPT_VERSION } from "@/lib/clarity/prompt";
+import type { ProfileDetails, ReadRequest, ReadResponse } from "@/lib/clarity/types";
+import {
+  BIG_SIS_TIPS,
+  CHECK_CUT_OFF,
+  CHECK_SHORT,
+  NO_READS,
+  NOT_A_PROFILE,
+  SHORT_PROFILE_TIP,
+  SIDEWAYS,
+  TOO_LONG,
+} from "@/lib/luclara/voice";
+
+// One read: pre-filter, Clarity Engine, output check. Allow time for all three.
+export const maxDuration = 90;
+
+const MAX_CHARS = 20_000;
+
+const reply = (body: ReadResponse, status = 200) => Response.json(body, { status });
+const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+// POST /api/read
+// Profile text and details are processed and discarded. Nothing about the
+// profile is stored or logged; the guardrail log records rule IDs only.
+export async function POST(request: Request) {
+  // 1. Signed in?
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  const userId = claims?.claims?.sub;
+  if (!userId) return reply({ status: "error", message: "Please sign in again." }, 401);
+
+  // 2. Sensible input?
+  let body: ReadRequest;
+  try {
+    body = (await request.json()) as ReadRequest;
+  } catch {
+    return reply({ status: "invalid", message: NOT_A_PROFILE }, 400);
+  }
+  const raw = typeof body.text === "string" ? body.text : "";
+  if (raw.length > MAX_CHARS) return reply({ status: "invalid", message: TOO_LONG });
+  const { text, stripped } = stripClutter(raw);
+  if (!text) return reply({ status: "invalid", message: NOT_A_PROFILE });
+  const details = sanitizeDetails(body.details);
+  const confirmed = body.confirmed === true;
+
+  const admin = createAdminClient();
+  const log = (layer: "prefilter" | "output_check" | "paste_check", rules: RuleId[]) =>
+    rules.length
+      ? admin
+          .from("guardrail_events")
+          .insert(rules.map((rule_id) => ({ layer, rule_id, prompt_version: PROMPT_VERSION })))
+          .then(() => undefined, () => undefined)
+      : Promise.resolve();
+
+  try {
+    // 3. Any reads left? Check before spending anything on the AI.
+    const { data: statusData } = await supabase.rpc("get_my_status");
+    const status = statusData as MyStatus | null;
+    if (!status || status.reads_remaining < 1) return reply({ status: "no_reads", message: NO_READS });
+
+    if (stripped > 0) await log("prefilter", [RULES.PF_CLUTTER]);
+
+    // 4. Paste checks. These never use up a read (UI Guidelines ADR).
+    const { data: setting } = await admin
+      .from("app_settings")
+      .select("value")
+      .eq("key", "short_paste_words")
+      .maybeSingle();
+    const shortWords = Number(setting?.value ?? 40) || 40;
+    if (!confirmed && wordCount(text) < shortWords) {
+      await log("paste_check", [RULES.PC_SHORT]);
+      return reply({ status: "check", check: "short", message: CHECK_SHORT });
+    }
+
+    // 5. Guardrail layer 1: pre-filter
+    const pf = await prefilter(text);
+    await log("prefilter", pf.rules);
+    if (!pf.looksLikeProfile) return reply({ status: "invalid", message: NOT_A_PROFILE });
+    if (!confirmed && pf.possiblyCutOff) {
+      await log("paste_check", [RULES.PF_CUTOFF]);
+      return reply({ status: "check", check: "cut_off", message: CHECK_CUT_OFF });
+    }
+
+    // 6. Use one read. Taken now so two tabs can't both spend the last one;
+    //    given back below if anything fails.
+    const { data: eventId, error: consumeError } = await admin.rpc("consume_read", { p_user_id: userId });
+    if (consumeError) {
+      if (consumeError.message?.includes("NO_READS_REMAINING"))
+        return reply({ status: "no_reads", message: NO_READS });
+      throw consumeError;
+    }
+
+    try {
+      // 7. Guardrail layer 2 (prompt) and the read
+      const rawRead = await clarityRead(pf.text, details);
+
+      // 8. Guardrail layer 3: output check
+      const checked = await checkRead(rawRead, false);
+      await log("output_check", checked.rules);
+      if ("failed" in checked) throw new Error("Read failed the output check");
+
+      // 9. Big Sis Tip: the short-profile tip when it fits, otherwise
+      //    every second read, working through the bank in order.
+      const { count } = await admin
+        .from("read_events")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userId);
+      const n = count ?? 1;
+      const bigSisTip = checked.shortProfile
+        ? SHORT_PROFILE_TIP
+        : n % 2 === 0
+          ? BIG_SIS_TIPS[(n / 2 - 1) % BIG_SIS_TIPS.length]
+          : null;
+
+      const { data: after } = await supabase.rpc("get_my_status");
+      return reply({
+        status: "ok",
+        read: { ...checked.read, bigSisTip },
+        readsRemaining: (after as MyStatus | null)?.reads_remaining ?? Math.max(0, status.reads_remaining - 1),
+      });
+    } catch (err) {
+      // Give the read back: a failure on our end never costs the user
+      await admin.from("read_events").delete().eq("id", eventId as string);
+      throw err;
+    }
+  } catch (err) {
+    console.error("read failed:", err instanceof Error ? err.message : "unknown error");
+    return reply({ status: "error", message: SIDEWAYS }, 500);
+  }
+}
+
+// Accept only the known options; anything else is dropped.
+function sanitizeDetails(d: unknown): ProfileDetails | undefined {
+  if (!d || typeof d !== "object") return undefined;
+  const x = d as Record<string, unknown>;
+  const pickOne = <T extends string>(v: unknown, allowed: readonly T[]) =>
+    allowed.includes(v as T) ? (v as T) : undefined;
+  const age = Number(x.age);
+  const area = typeof x.area === "string" ? x.area.trim().slice(0, 60) : "";
+  return {
+    from: pickOne(x.from, ["woman", "man", "unstated"] as const),
+    age: Number.isInteger(age) && age >= 18 && age <= 110 ? age : undefined,
+    maritalStatus: pickOne(x.maritalStatus, ["never_married", "divorced", "separated", "widowed", "unstated"] as const),
+    hasChildren: pickOne(x.hasChildren, ["yes", "no", "unstated"] as const),
+    lookingFor: pickOne(x.lookingFor, ["friendship", "dating", "long_term", "unstated"] as const),
+    area: area || undefined,
+  };
+}
