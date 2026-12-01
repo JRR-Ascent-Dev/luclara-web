@@ -19,7 +19,7 @@ const MAIN_MODEL = process.env.CLARITY_MODEL || "claude-sonnet-5-5";
 const SMALL_MODEL = process.env.CLARITY_SMALL_MODEL || "claude-haiku-5-5";
 
 let client: Anthropic | null = null;
-function anthropic() {
+export function anthropic() {
   // Trim: a stray space or line break from copy-and-paste breaks the key
   const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
