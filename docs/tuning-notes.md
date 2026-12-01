@@ -34,6 +34,10 @@ Ideas for improving how LuClara reads, collected here until the next tuning pass
 
 **Test cases needed:** a profile with one must-have; one with several physical must-haves; one with flexible, open language; a mix of firm values (faith, no smoking) and physical must-haves, checking that stated values are still treated as compatibility info under the Guardrails ADR.
 
+### 3. Her outlook in the prompt (Dec 1, 2026, Jim)
+
+Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a clear-eyed, glass-half-full Big Sis, looking for the good in people and fully aware of the downside too.* Check in testing that it doesn't tip her into cheerleading: Go-Slow Signals must stay as plain as before.
+
 ---
 
 ## Applied
