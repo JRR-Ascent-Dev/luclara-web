@@ -88,3 +88,17 @@ export const BIG_SIS_TIPS = [
 // Matched tip: shown whenever the profile is short
 export const SHORT_PROFILE_TIP =
   "Plenty of good people write short profiles. Not everyone's a writer. A short profile is a reason to ask, not a reason to skip.";
+
+// What to copy: shown beside the paste box (UI Guidelines ADR: picture-based
+// per-site hints come later; this plain version works on every site)
+export const WHAT_TO_COPY = {
+  heading: "What to copy",
+  include: [
+    "Their \"About me\" or description, if they wrote one",
+    "Prompt questions and their answers (\"My daily routine isn't complete without…\"). Copy the question too; it tells me what they were answering.",
+    "Their interests or \"things I like\" list",
+  ],
+  skip: "Skip the buttons, distances and photo counts. I'll ignore those anyway.",
+  noBio:
+    "No description at all? That's common. Copy the prompts and interests. A few words are enough for me to suggest what to talk about.",
+};

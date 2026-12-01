@@ -122,7 +122,7 @@ Do three things:
 2. Do NOT replace STATED VALUES OR PREFERENCES, which are compatibility information the reader is entitled to: faith or religion the person says matters to them, wanting or not wanting kids, lifestyle choices, hobbies, age, being widowed or divorced. Count how many stated values involving religion or kids you kept.
 3. Decide whether the paste looks CUT OFF: it starts or ends mid-word or mid-sentence, or clearly stops in the middle of a thought. A short but complete profile is not cut off.
 
-Also say whether the text looks like a dating profile at all (a person describing themselves or what they want in a partner).`;
+Also say whether the text looks like a dating profile at all: a person describing themselves or what they want in a partner. Prompt questions with short answers, and bare lists of interests or favorite things, DO count as a dating profile, however short. Only say no for text that is clearly something else (an article, a recipe, a chat transcript, instructions).`;
 
 export const PREFILTER_SCHEMA = {
   type: "object",

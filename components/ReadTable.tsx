@@ -17,6 +17,7 @@ import {
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
+  WHAT_TO_COPY,
 } from "@/lib/luclara/voice";
 
 type Stage =
@@ -132,6 +133,15 @@ export function ReadTable({ initialReads }: { initialReads: number }) {
         >
           {error && <p className={forms.error} role="alert">{error}</p>}
 
+          <aside className={styles.howTo} aria-label={WHAT_TO_COPY.heading}>
+            <p className={styles.howToHeading}>{WHAT_TO_COPY.heading}</p>
+            <ul className={styles.howToList}>
+              {WHAT_TO_COPY.include.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+            <p className={forms.hint}>{WHAT_TO_COPY.skip}</p>
+            <p className={forms.hint}>{WHAT_TO_COPY.noBio}</p>
+          </aside>
+
           <label className={forms.label}>
             <span className={styles.boxWarm}>{LABELS.pasteBox.warm}</span>
             <span className={forms.hint}>{LABELS.pasteBox.plain}</span>
@@ -140,7 +150,7 @@ export function ReadTable({ initialReads }: { initialReads: number }) {
               className={`${forms.input} ${styles.pasteBox}`}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="Copy the part where they describe themselves and what they're looking for, then paste it here."
+              placeholder="Paste their description, prompts and interests here."
               required
             />
             <span className={forms.hint}>

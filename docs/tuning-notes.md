@@ -71,9 +71,11 @@ Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a
 
 **Tested Dec 1 with a ~55-word prompt-style profile: handled well.** Not turned away, a real "she noticed that!" moment (friends as self-care), Cues built from the snippets, short-profile tip shown.
 
-**Still to do:**
-- Test a bare interest list with no sentences ("hiking, cooking, grandkids, live music") to confirm the pre-filter doesn't call it "not a profile." If it does, tell the pre-filter that interest lists and prompt answers count.
-- Paste-screen hint: *"Copy the prompts and interests too, not just the About Me."*
+**Done on the milestone 4 branch (Dec 1):**
+- Pre-filter told explicitly that prompt answers and bare interest lists count as a dating profile (the paste screen now tells users to copy them, so turning them away would break that).
+- A "What to copy" helper beside the paste box: description, prompt questions with their answers, interests; skip buttons and distances; "no description at all? That's common."
+
+**Still to test:** a bare interest list with no sentences ("hiking, cooking, grandkids, live music").
 
 ### 7. Stated values belong in Cues, not Pause Points (Dec 1, 2026, from the faith test)
 
