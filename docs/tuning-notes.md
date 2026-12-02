@@ -89,6 +89,18 @@ Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a
 
 **Fix:** scale the read to the profile. For short profiles: 2 Bright Spots, 0 to 2 Pause Points, 3 Cues is plenty. The Results ADR already says "no padding: counts flex with the profile"; the prompt should say it more firmly for short profiles. A short read of a short profile is honest, and it matches "brevity signals confidence."
 
+### 9. "Your move": one concrete next step in every read (Dec 1, 2026, Jim)
+
+**Purpose:** move the user from information to action. A single line before the sign-off, in Big Sis's voice: one small, specific step they could take tonight. The behavior change is the step itself; a share of those steps will produce results.
+
+**Shape:** small, specific, low-stakes, tied to this profile. *"Your move: send her a short message about Willow Rose."* / *"Your move: if he suggests switching to WhatsApp, say you'd rather stay on the site for now."* / For a short profile that's easy to dismiss: *"Your move: give this one a message. A short profile is a reason to ask."*
+
+**Rules:** one step only, never a list; lower the stakes ("a short message, not a commitment"), because fear of rejection is the real barrier; never pushy or nagging; never "you should have"; on a "Go slow" read, the move is a protective step, not "reach out."
+
+**Needs:** a `yourMove` field in the read's structured output, shown between Big Sis Tip and sign-off; screen label in her voice. Test across all three overall feels.
+
+**Measuring it:** reads aren't stored, so we can't track who acted. Learn from beta users directly (a short survey or the Facebook groups: "did you send the message?"), and from the "Was this read helpful?" button in milestone 6.
+
 ---
 
 ## Applied
