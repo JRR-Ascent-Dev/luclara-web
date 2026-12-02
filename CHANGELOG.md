@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Fixed (2026-12-02)
+- Migration `0003_server_permissions.sql`: the server's secret key had no table permissions, so the guardrail log, settings lookup, Big Sis Tip rotation and giving back a read after a failure were all silently failing
+- Guardrail log failures now appear in the Vercel log instead of failing silently
+
 ### Decided (2026-12-01)
 - Education level dropped from V1 entirely (ADR-0005)
 - Free trial confirmed at 3 reads
