@@ -121,6 +121,14 @@ Open the prompt's "Who you are" section with a condensed version of "Her philoso
 
 **Test for:** no cheerleading (Go-Slow reads stay plain), no selective evidence to push a decision, "Your move" present and proportionate on every read.
 
+### 11. Robustness: several profiles in one paste, and a time budget (Dec 2, 2026)
+
+**Stress test (Jim):** four profiles pasted as one. She survived: a full read in about 30 seconds, no crash or hang. The read itself was muddled, as expected.
+
+**Fixes for the tuning pass:**
+- **Multiple-profile paste check.** The pre-filter already checks for cut-off pastes; also ask "does this read like more than one person?" If so, a paste check (no read used): *"This looks like more than one profile. Did the paste grab extra? Paste just the one you're curious about."* Prevents the real risk: reading clashes between different people as contradictions in one person's story, which could become an unfair Go-Slow Signal.
+- **Time budget.** Each AI call can wait up to 45 seconds and retry twice, which can exceed Vercel's 90-second limit. If Vercel cuts a read off, the refund code never runs and the user loses a read. Give the whole read a budget that always finishes inside the limit (shorter per-call timeouts, fewer retries on the main read), so a slow read ends with a proper message and a refund.
+
 ---
 
 ## Applied
