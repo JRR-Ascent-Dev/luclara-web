@@ -53,6 +53,8 @@ Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a
 
 **Update after a second test (Dec 1):** a profile stating faith *positively* ("my faith", "praying") was handled well: mentioned neutrally, with a good Cue. So the gap is specific to deal-breakers phrased as exclusions ("religious, please swipe left").
 
+**Update (Dec 2):** two more tests. A manufactured can't-have list (politics, religion) was again skipped, with no guardrail event, so the prompt is the cause, not the output check. But a real profile stating distance and politics as deal-breakers was handled exactly right: *"She's clear about distance and politics, and she adds 'Sorry.' Being upfront saves everyone time, and the tone stays polite."* So the behavior is inconsistent: she can do it, she just isn't told to. The prompt fix makes it reliable.
+
 **Test cases needed:** a can't-have list naming politics and religion; one naming a faith the person *wants* shared; a political statement with no deal-breaker attached.
 
 ### 5. A "sharing a life" Cue (Dec 1, 2026, Jim)
