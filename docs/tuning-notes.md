@@ -108,6 +108,8 @@ Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a
 
 The user always keeps the choice: encouragement, never pressure; she never implies they're failing by not acting.
 
+**The choice stays with the user (Jim, Dec 1).** Every "Your move" carries a light condition that hands the decision back: *"if it feels right to you,"* *"your call,"* *"if your gut says yes."* She recommends; the user decides and owns the step. This matches "advisor, not decider" and supports the opinion-not-verdict liability position. Vary the wording: "gut" already appears in the overall feel ("What does your gut say?") and the sign-off ("trust your gut"), so a third "gut" in one read is too many.
+
 **Measuring it:** reads aren't stored, so we can't track who acted. Learn from beta users directly (a short survey or the Facebook groups: "did you send the message?"), and from the "Was this read helpful?" button in milestone 6.
 
 ---
