@@ -99,6 +99,15 @@ Add the Persona ADR's new outlook line to the prompt's "Who you are" section: *a
 
 **Needs:** a `yourMove` field in the read's structured output, shown between Big Sis Tip and sign-off; screen label in her voice. Test across all three overall feels.
 
+**Courage lines (Jim, Dec 1: "you miss 100% of the shots you don't take"; "what do you have to lose?"; remote rejection isn't face-to-face rejection).** When the move is reaching out, she may add one short line that lowers the stakes, in her own words (no celebrity quotes; sports references stay out of reads). Rotated, used sparingly, never on Go-Slow reads, never pushy:
+- *"You can't get a yes to a message you never send."*
+- *"Worst case, they don't write back. Nobody sees it, and you're no worse off than you are right now."*
+- *"No reply isn't a verdict on you. People go quiet for all kinds of reasons: busy weeks, old accounts, nerves."*
+- *"It's a message, not a proposal."*
+- *"What's the risk? A few minutes. What's the upside? Maybe a cup of coffee with someone worth knowing."*
+
+The user always keeps the choice: encouragement, never pressure; she never implies they're failing by not acting.
+
 **Measuring it:** reads aren't stored, so we can't track who acted. Learn from beta users directly (a short survey or the Facebook groups: "did you send the message?"), and from the "Was this read helpful?" button in milestone 6.
 
 ---

@@ -81,6 +81,7 @@ export const BIG_SIS_TIPS = [
   "Lots of people keep their search area tight. Sometimes the right person is just a little farther down the road.",
   "Everyone over 50 has a story. The ones worth knowing usually take more than a profile to tell.",
   "Dating fatigue is real. Taking a week off isn't giving up; it's recharging.",
+  "A message that doesn't get answered isn't a no to you. People go quiet for all kinds of reasons: busy weeks, old accounts, nerves. You can't get a yes to a message you never send.",
   "On a first date, notice whether they ask about you. Curiosity is one of the earliest signs of give-and-take.",
   "Profile photos and ages aren't always current, for anyone. A quick video chat before meeting saves surprises on both sides.",
 ];
