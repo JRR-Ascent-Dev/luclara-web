@@ -53,7 +53,13 @@ export async function POST(request: Request) {
       ? admin
           .from("guardrail_events")
           .insert(rules.map((rule_id) => ({ layer, rule_id, prompt_version: PROMPT_VERSION })))
-          .then(() => undefined, () => undefined)
+          .then(
+            ({ error }) => {
+              // Never block a read over logging, but never fail silently either
+              if (error) console.error("guardrail log failed:", error.message);
+            },
+            (err: unknown) => console.error("guardrail log failed:", err instanceof Error ? err.message : err),
+          )
       : Promise.resolve();
 
   try {
