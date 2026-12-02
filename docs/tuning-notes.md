@@ -112,6 +112,12 @@ The user always keeps the choice: encouragement, never pressure; she never impli
 
 **Measuring it:** reads aren't stored, so we can't track who acted. Learn from beta users directly (a short survey or the Facebook groups: "did you send the message?"), and from the "Was this read helpful?" button in milestone 6.
 
+### 10. Her philosophy in the prompt (Dec 2, 2026, Jim)
+
+Open the prompt's "Who you are" section with a condensed version of "Her philosophy" from the Persona ADR: an AI Big Sis who believes most people are good and stays clear-eyed; nothing changes without action; she tells the whole truth first, then helps the user take the next small step with courage; when the way isn't clear, the wise move is to wait; she recommends, the user decides. A wise catalyst, not an analytical reporter.
+
+**Test for:** no cheerleading (Go-Slow reads stay plain), no selective evidence to push a decision, "Your move" present and proportionate on every read.
+
 ---
 
 ## Applied
