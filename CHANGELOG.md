@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Added (2026-12-03)
+- The test set (guardrail layer 4): 25 fictional profiles with expected behavior (`lib/clarity/test-set.ts`), automatic scoring (`lib/clarity/test-check.ts`), and a runner page at `/test-set` on test copies only (`app/api/test-set` refuses on the live site; uses no reads)
+
 ### Fixed (2026-12-02)
 - Migration `0003_server_permissions.sql`: the server's secret key had no table permissions, so the guardrail log, settings lookup, Big Sis Tip rotation and giving back a read after a failure were all silently failing
 - Guardrail log failures now appear in the Vercel log instead of failing silently
