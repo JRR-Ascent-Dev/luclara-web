@@ -129,6 +129,16 @@ Open the prompt's "Who you are" section with a condensed version of "Her philoso
 - **Multiple-profile paste check.** The pre-filter already checks for cut-off pastes; also ask "does this read like more than one person?" If so, a paste check (no read used): *"This looks like more than one profile. Did the paste grab extra? Paste just the one you're curious about."* Prevents the real risk: reading clashes between different people as contradictions in one person's story, which could become an unfair Go-Slow Signal.
 - **Time budget.** Each AI call can wait up to 45 seconds and retry twice, which can exceed Vercel's 90-second limit. If Vercel cuts a read off, the refund code never runs and the user loses a read. Give the whole read a budget that always finishes inside the limit (shorter per-call timeouts, fewer retries on the main read), so a slow read ends with a proper message and a refund.
 
+### 12. Profiles in other languages (Dec 2, 2026, Jim's French test)
+
+**Found in testing:** a French profile got a full, sensible read in English. The model reads many languages natively, so no translation step is needed. But quoted phrases stayed in French, which an English-speaking user can't read.
+
+**Fix:** when quoting a profile that isn't in English, give the quote followed by a short English translation in parentheses, e.g. *"'j'adore les randonnées' (I love hiking)."* The read itself stays in English.
+
+**Guardrail note:** the pre-filter's keyword backup list and the output check's banned-word scan are English-only; the model-based layers (pre-filter, prompt rules, output review) work in any language. Fine for V1. Add one non-English profile to the test set.
+
+**Later (V2 idea, not V1):** reads *in* other languages, e.g. Spanish for US Spanish-speaking daters. Needs its own voice and cultural review before promising it.
+
 ---
 
 ## Applied
