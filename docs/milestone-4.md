@@ -22,6 +22,20 @@ Collected as ideas come up; worked through after the tuning pass.
   - 5 clips in all: pronoun variants only where the wording needs them
   - Browser rules: sound may only start after the user has interacted with the page; the click on "Slide it across the table" usually counts, but always show a visible play button too. A visible mute/sound-off setting that's remembered. Reads must work perfectly with sound off.
 
+---
+
+# Milestone 4b: The Front Door (public pages)
+
+Proposed Dec 3: the public pages a visitor sees before signing up, built together because they share one story.
+
+- [ ] Landing page per the Landing Page ADR, using the market strategy (complement everyone, then stand out) and the workhorse line: "Your dating app finds them. LuClara helps shorten your path to 'Coffee?'"
+- [ ] "Fair questions" block on the landing page, just before pricing (Marketing Kit)
+- [ ] FAQ page: the full Fair questions set, "What does LuClara tell me that I couldn't see for myself?", "Why does she usually encourage me to reach out?", privacy
+- [ ] "Meet LuClara" / About page from her philosophy (Persona ADR): openly an AI, what she believes, what she won't do
+- [ ] Pricing shown plainly (the plans themselves come in milestone 5)
+- [ ] "For coaches" line with a contact email (inbound only)
+- Terms of Service and Privacy Policy: placeholders here; the real text after attorney review (before launch)
+
 ## The sample demo (landing page, no sign-up)
 - [ ] Three clearly fictional sample profiles; tap one and see her read it (reads saved ahead, so no per-visitor cost)
 - [ ] **Guided by her voice (Jim, Dec 3):** pre-recorded narration walks the visitor through the demo: greeting with AI disclosure, pointing out the "she noticed that" line, the spoken overall feel, and the invitation to try their own ("your first three reads are on the house"). Narration, not conversation; the user sets the pace (tap to play, no auto-advance); skip button; captions; 60 to 90 seconds of voice in all
