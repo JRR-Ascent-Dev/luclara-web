@@ -22,6 +22,13 @@ Collected as ideas come up; worked through after the tuning pass.
   - 5 clips in all: pronoun variants only where the wording needs them
   - Browser rules: sound may only start after the user has interacted with the page; the click on "Slide it across the table" usually counts, but always show a visible play button too. A visible mute/sound-off setting that's remembered. Reads must work perfectly with sound off.
 
+## The sample demo (landing page, no sign-up)
+- [ ] Three clearly fictional sample profiles; tap one and see her read it (reads saved ahead, so no per-visitor cost)
+- [ ] **Guided by her voice (Jim, Dec 3):** pre-recorded narration walks the visitor through the demo: greeting with AI disclosure, pointing out the "she noticed that" line, the spoken overall feel, and the invitation to try their own ("your first three reads are on the house"). Narration, not conversation; the user sets the pace (tap to play, no auto-advance); skip button; captions; 60 to 90 seconds of voice in all
+- [ ] Refresh demo reads and narration whenever the prompt changes; write narration around the parts that change least (greeting, verdict, invitation)
+- [ ] The narration doubles as the script for a 90-second marketing video
+- [ ] Optional email sign-up after the demo, never before it
+
 ## Already decided elsewhere
 - "Your move" and courage lines: tuning notes #9 and #10
 - Audio clips in LuClara's voice (Kitchen Table criterion)
