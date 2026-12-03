@@ -10,6 +10,8 @@ Ideas for improving how LuClara reads, collected here until the next tuning pass
 
 ---
 
+**Status (Dec 3, 2026): notes 1 to 12 are drafted into prompt version `2026-12-03.1` on branch `tuning-pass-1`,** pending a before-and-after run of the test set and Jim's review. They move to "Applied" when that version goes live.
+
 ## Open notes
 
 ### 1. Specificity as clarity (Dec 1, 2026, Jim)

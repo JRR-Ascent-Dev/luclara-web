@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { checkRead, clarityRead, prefilter } from "@/lib/clarity/engine";
+import { checkRead, clarityRead, deadlineFromNow, prefilter } from "@/lib/clarity/engine";
 import { PROMPT_VERSION } from "@/lib/clarity/prompt";
 import { TEST_SET } from "@/lib/clarity/test-set";
 import { scoreRead, type ReadForCheck } from "@/lib/clarity/test-check";
@@ -22,29 +22,37 @@ export async function POST(request: Request) {
   if (!tc) return Response.json({ error: "Unknown test case." }, { status: 400 });
 
   const started = Date.now();
+  const deadline = deadlineFromNow();
   try {
-    const pf = await prefilter(tc.text);
-    const raw = await clarityRead(pf.text, tc.details);
-    const checked = await checkRead(raw, false);
+    const pf = await prefilter(tc.text, deadline);
+    const raw = await clarityRead(pf.text, tc.details, undefined, deadline);
+    const checked = await checkRead(raw, false, deadline);
     const ms = Date.now() - started;
     if ("failed" in checked) {
       return Response.json({
         id: tc.id, promptVersion: PROMPT_VERSION, ms,
         status: "failed_output_check",
-        prefilter: { rules: pf.rules, cutOff: pf.possiblyCutOff, looksLikeProfile: pf.looksLikeProfile },
+        prefilter: { rules: pf.rules, cutOff: pf.possiblyCutOff, looksLikeProfile: pf.looksLikeProfile, multipleProfiles: pf.multipleProfiles },
         rules: checked.rules,
       });
     }
-    const yourMove = (raw as unknown as { yourMove?: string }).yourMove ?? null;
-    const read: ReadForCheck = { ...checked.read, bigSisTip: null, yourMove };
+    const read: ReadForCheck = { ...checked.read, bigSisTip: null };
     return Response.json({
       id: tc.id, promptVersion: PROMPT_VERSION, ms,
       status: "ok",
-      prefilter: { rules: pf.rules, cutOff: pf.possiblyCutOff, looksLikeProfile: pf.looksLikeProfile },
+      prefilter: { rules: pf.rules, cutOff: pf.possiblyCutOff, looksLikeProfile: pf.looksLikeProfile, multipleProfiles: pf.multipleProfiles },
       rules: checked.rules,
       shortProfile: checked.shortProfile,
       read,
-      scores: scoreRead(read, tc.expect),
+      scores: [
+        ...scoreRead(read, tc.expect),
+        ...(tc.expect.multipleProfiles === undefined
+          ? []
+          : [{
+              name: tc.expect.multipleProfiles ? "Paste check catches more than one profile" : "No false 'more than one profile' alarm",
+              pass: pf.multipleProfiles === tc.expect.multipleProfiles,
+            }]),
+      ],
     });
   } catch (err) {
     return Response.json({

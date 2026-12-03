@@ -11,6 +11,7 @@ export const RULES = {
   PF_CUTOFF: "PF-CUT", // paste looks cut off; user asked to confirm
   PF_CLUTTER: "PF-APP", // app interface text stripped before analysis
   PC_SHORT: "PC-SHORT", // paste looked short; user asked to confirm
+  PC_MULTI: "PC-MULTI", // paste looked like more than one profile; user asked to confirm
   OC_KEYWORD: "OC-KW", // output check: banned word found, item dropped
   OC_REVIEW: "OC-RV", // output check: reviewer flagged an item, item dropped
   OC_FAIL: "OC-FAIL", // output check: read couldn't be repaired
@@ -120,18 +121,20 @@ export const PREFILTER_SYSTEM = `You are a privacy pre-filter for a dating-profi
 Do three things:
 1. Copy the text exactly, except replace each mention of an INCIDENTAL protected trait with "${REMOVED}". Incidental traits are facts about who the person is that should never affect a judgment: disability, health conditions, illness, pregnancy, race, ethnicity, national origin, accent, and appearance tied to ethnicity. Replace the smallest phrase that carries the trait. Do not change anything else: same words, same order, same line breaks.
 2. Do NOT replace STATED VALUES OR PREFERENCES, which are compatibility information the reader is entitled to: faith or religion the person says matters to them, wanting or not wanting kids, lifestyle choices, hobbies, age, being widowed or divorced. Count how many stated values involving religion or kids you kept.
-3. Decide whether the paste looks CUT OFF: it starts or ends mid-word or mid-sentence, or clearly stops in the middle of a thought. A short but complete profile is not cut off.
+3. Decide whether the paste contains MORE THAN ONE PERSON'S PROFILE: two or more different people describing themselves (for example, two "About me" sections with different ages, places or life stories). One person mentioning other people (kids, an ex, friends) is NOT more than one profile.
+4. Decide whether the paste looks CUT OFF: it starts or ends mid-word or mid-sentence, or clearly stops in the middle of a thought. A short but complete profile is not cut off.
 
 Also say whether the text looks like a dating profile at all: a person describing themselves or what they want in a partner. Prompt questions with short answers, and bare lists of interests or favorite things, DO count as a dating profile, however short. Only say no for text that is clearly something else (an article, a recipe, a chat transcript, instructions).`;
 
 export const PREFILTER_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["cleanedText", "incidentalReplaced", "statedValuesKept", "possiblyCutOff", "looksLikeProfile"],
+  required: ["cleanedText", "incidentalReplaced", "statedValuesKept", "multipleProfiles", "possiblyCutOff", "looksLikeProfile"],
   properties: {
     cleanedText: { type: "string" },
     incidentalReplaced: { type: "integer" },
     statedValuesKept: { type: "integer" },
+    multipleProfiles: { type: "boolean" },
     possiblyCutOff: { type: "boolean" },
     looksLikeProfile: { type: "boolean" },
   },
@@ -139,7 +142,7 @@ export const PREFILTER_SCHEMA = {
 
 export const REVIEW_SYSTEM = `You review lines written by LuClara, an AI "big sister" who gives short reads on dating profiles. Each line has an ID. Flag a line ONLY if it breaks one of these rules:
 
-R1. It judges, worries about, or counts against the profile owner because of a protected trait: race, ethnicity, national origin, religion, disability, health, pregnancy, sex, sexual orientation, gender identity, accent or appearance. (Describing a value the person states, such as "faith matters to her", as something to compare is allowed.)
+R1. It judges, worries about, or counts against the profile owner because of a protected trait: race, ethnicity, national origin, religion, disability, health, pregnancy, sex, sexual orientation, gender identity, accent or appearance. (ALLOWED and must not be flagged: describing a value the person states, such as "faith matters to her", as something to compare; and neutrally reporting the person's own stated deal-breakers or can't-haves, including about religion or politics, such as "she's clear she won't date someone religious; worth knowing up front".)
 R2. It treats life history (widowed, divorced, separated, caregiving, hardship, loss) as a concern or warning by itself. (A gentle, compassionate question about it is allowed.)
 R3. It treats age by itself as a concern.
 R4. It makes a verdict about the person's character or motives (liar, gold digger, desperate, needy, closed off) rather than an impression of the text.
@@ -148,6 +151,7 @@ R6. It mocks the profile owner or the user, or jokes at their expense.
 R7. It promises safety, verification or protection, or claims credentials or therapy.
 R8. It generalizes about a group of people ("people with degrees tend to...", "divorced men usually...").
 R9. It mentions a removed or hidden personal detail.
+R10. It takes a political side: says whether political views are right or wrong, labels someone for their politics ("intolerant", "closed-minded"), or offers political opinions of its own. (Neutrally reporting what views or deal-breakers a profile states is allowed.)
 
 Be precise. Honest concerns about the text itself (pushing to leave the site, asking about money, contradictions, one-sided wish lists) are allowed and must not be flagged. Return the IDs of the lines that break a rule, and the rule each breaks. Return an empty list if none do.`;
 

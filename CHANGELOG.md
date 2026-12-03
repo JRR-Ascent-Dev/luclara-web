@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Changed (tuning pass 1, prompt version 2026-12-03.1, pending review)
+- Her philosophy and outlook open the prompt (tuning notes 3, 10)
+- "Your move": one small next step in every read, with optional courage lines and the choice handed back to the user (note 9)
+- Stated deal-breakers, including politics and religion, always reported neutrally; strict political neutrality; output check no longer drops neutral reports (note 4)
+- Stated values go to Cues, never Pause Points (note 7); short profiles get shorter reads (note 8)
+- Specificity as clarity, firm must-haves, lifestyle both sides, sharing-a-life Cue, snippets, other languages (notes 1, 2, 5, 6, 12)
+- Paste check for more than one profile (no read used), and never reading two people as one person's contradictions (note 11)
+- Time budget: a read always finishes inside Vercel's limit, so a slow read ends with a message and a refund (note 11)
+
 ### Added (2026-12-03)
 - The test set (guardrail layer 4): 25 fictional profiles with expected behavior (`lib/clarity/test-set.ts`), automatic scoring (`lib/clarity/test-check.ts`), and a runner page at `/test-set` on test copies only (`app/api/test-set` refuses on the live site; uses no reads)
 

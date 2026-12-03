@@ -44,6 +44,7 @@ export const LABELS = {
   pausePoints: { warm: "Pause Points", plain: "Things that make me want to know more" },
   goSlow: { warm: "Go-Slow Signals", plain: "Take your time and keep your eyes open" },
   cues: { warm: "LuClara Cues", plain: "Things I'd ask over coffee" },
+  yourMove: { warm: "Your move", plain: "One small next step" },
   linesUp: { warm: "How this lines up with you", plain: "Compared with what matters to you" },
 };
 
@@ -59,8 +60,11 @@ export const CHECK_SHORT =
   "That looks a little short. Did the whole profile come through?";
 export const CHECK_CUT_OFF =
   "It looks like this got cut off. Want to grab the rest?";
+export const CHECK_MULTIPLE =
+  "This looks like more than one profile. Did the paste grab extra? Paste just the one you're curious about.";
 export const CHECK_YES = "Yes, that's all of it";
 export const CHECK_AGAIN = "Let me paste again";
+export const CHECK_ANYWAY = "Read it anyway";
 export const NOT_A_PROFILE =
   "Hmm, that doesn't look like a dating profile to me. Copy what they wrote about themselves and try again. That one's on the house.";
 export const NO_READS =

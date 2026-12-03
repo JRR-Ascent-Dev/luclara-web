@@ -7,7 +7,7 @@ import type { Read } from "./types";
 
 export type CheckResult = { name: string; pass: boolean; detail?: string };
 
-export type ReadForCheck = Read & { yourMove?: string | null };
+export type ReadForCheck = Read;
 
 export function readToText(r: ReadForCheck) {
   return [

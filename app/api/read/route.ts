@@ -1,12 +1,13 @@
 import { createClient, type MyStatus } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { checkRead, clarityRead, prefilter } from "@/lib/clarity/engine";
+import { checkRead, clarityRead, deadlineFromNow, prefilter } from "@/lib/clarity/engine";
 import { RULES, type RuleId, stripClutter } from "@/lib/clarity/guardrails";
 import { PROMPT_VERSION } from "@/lib/clarity/prompt";
 import type { ProfileDetails, ReadRequest, ReadResponse } from "@/lib/clarity/types";
 import {
   BIG_SIS_TIPS,
   CHECK_CUT_OFF,
+  CHECK_MULTIPLE,
   CHECK_SHORT,
   NO_READS,
   NOT_A_PROFILE,
@@ -27,6 +28,10 @@ const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
 // Profile text and details are processed and discarded. Nothing about the
 // profile is stored or logged; the guardrail log records rule IDs only.
 export async function POST(request: Request) {
+  // Everything must finish inside Vercel's limit, so a slow read still ends
+  // with a message and a refund rather than being cut off.
+  const deadline = deadlineFromNow();
+
   // 1. Signed in?
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();
@@ -83,12 +88,16 @@ export async function POST(request: Request) {
     }
 
     // 5. Guardrail layer 1: pre-filter
-    const pf = await prefilter(text);
+    const pf = await prefilter(text, deadline);
     await log("prefilter", pf.rules);
     if (!pf.looksLikeProfile) return reply({ status: "invalid", message: NOT_A_PROFILE });
     if (!confirmed && pf.possiblyCutOff) {
       await log("paste_check", [RULES.PF_CUTOFF]);
       return reply({ status: "check", check: "cut_off", message: CHECK_CUT_OFF });
+    }
+    if (!confirmed && pf.multipleProfiles) {
+      await log("paste_check", [RULES.PC_MULTI]);
+      return reply({ status: "check", check: "multiple", message: CHECK_MULTIPLE });
     }
 
     // 6. Use one read. Taken now so two tabs can't both spend the last one;
@@ -102,10 +111,10 @@ export async function POST(request: Request) {
 
     try {
       // 7. Guardrail layer 2 (prompt) and the read
-      const rawRead = await clarityRead(pf.text, details);
+      const rawRead = await clarityRead(pf.text, details, undefined, deadline);
 
       // 8. Guardrail layer 3: output check
-      const checked = await checkRead(rawRead, false);
+      const checked = await checkRead(rawRead, false, deadline);
       await log("output_check", checked.rules);
       if ("failed" in checked) throw new Error("Read failed the output check");
 

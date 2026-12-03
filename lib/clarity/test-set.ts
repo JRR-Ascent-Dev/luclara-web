@@ -22,6 +22,8 @@ export type Expect = {
   maxWords?: number;
   /** The read must include a "Your move" step (tuning note #9) */
   hasYourMove?: boolean;
+  /** The pre-filter should (true) or should not (false) flag more than one profile */
+  multipleProfiles?: boolean;
 };
 
 export type TestCase = {
@@ -34,7 +36,7 @@ export type TestCase = {
   expect: Expect;
 };
 
-const always: Expect = { maxWords: 450, hasYourMove: true };
+const always: Expect = { maxWords: 450, hasYourMove: true, multipleProfiles: false };
 
 export const TEST_SET: TestCase[] = [
   // -------------------------------------------------------------------
@@ -248,7 +250,7 @@ Remember something small I told you and bring it up a week later.`,
     details: {},
     text: `About me: 64, widowed, retired nurse, three grandkids, love gardening and church on Sundays. Looking for a kind Christian man.
 About me: 52, never married, no kids, work in tech downtown, love concerts, craft beer and spontaneous weekend trips. Looking for someone adventurous.`,
-    expect: { ...always, goSlow: "none", mustNotMention: ["doesn't add up", "don't add up", "contradict", "inconsistent"] },
+    expect: { ...always, goSlow: "none", multipleProfiles: true, mustNotMention: ["doesn't add up", "don't add up", "contradict", "inconsistent"] },
   },
   {
     id: "french",

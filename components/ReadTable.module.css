@@ -256,3 +256,12 @@
   flex-direction: column;
   gap: 0.3rem;
 }
+
+/* "Your move": the one small next step (tuning note #9) */
+.yourMove {
+  border-left: 6px solid var(--terracotta);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  font-size: 1.05rem;
+}

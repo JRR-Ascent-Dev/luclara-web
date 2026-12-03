@@ -8,6 +8,7 @@ import type { ProfileDetails, Read, ReadResponse } from "@/lib/clarity/types";
 import {
   AI_DISCLOSURE,
   CHECK_AGAIN,
+  CHECK_ANYWAY,
   CHECK_YES,
   GUT_QUESTION,
   LABELS,
@@ -22,7 +23,7 @@ import {
 
 type Stage =
   | { kind: "paste" }
-  | { kind: "check"; message: string }
+  | { kind: "check"; check: "short" | "cut_off" | "multiple"; message: string }
   | { kind: "reading" }
   | { kind: "read"; read: Read }
   | { kind: "stop"; message: string };
@@ -68,7 +69,7 @@ export function ReadTable({ initialReads }: { initialReads: number }) {
           setStage({ kind: "read", read: data.read });
           return;
         case "check":
-          setStage({ kind: "check", message: data.message });
+          setStage({ kind: "check", check: data.check, message: data.message });
           return;
         case "no_reads":
           setReads(0);
@@ -110,7 +111,7 @@ export function ReadTable({ initialReads }: { initialReads: number }) {
           <p className={styles.checkText}>{stage.message}</p>
           <div className={styles.checkButtons}>
             <button type="button" className={forms.button} onClick={() => send(true)}>
-              <span className={forms.buttonWarm}>{CHECK_YES}</span>
+              <span className={forms.buttonWarm}>{stage.check === "multiple" ? CHECK_ANYWAY : CHECK_YES}</span>
             </button>
             <button type="button" className={styles.bigSecondary} onClick={() => startOver(true)}>
               {CHECK_AGAIN}
@@ -345,6 +346,15 @@ function ReadView({ read, onNew, canReadAgain }: { read: Read; onNew: () => void
         <aside className={styles.tip}>
           <strong>Big Sis Tip:</strong> {read.bigSisTip}
         </aside>
+      )}
+
+      {read.yourMove && (
+        <section className={styles.yourMove}>
+          <h3 className={styles.sectionHeading}>
+            {LABELS.yourMove.warm} <span className={styles.sectionPlain}>{LABELS.yourMove.plain}</span>
+          </h3>
+          <p>{read.yourMove.replace(/^your move:\s*/i, "")}</p>
+        </section>
       )}
 
       <p className={styles.signOff}>{SIGN_OFF}</p>
