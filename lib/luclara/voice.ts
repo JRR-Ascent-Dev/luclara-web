@@ -44,6 +44,7 @@ export const LABELS = {
   pausePoints: { warm: "Pause Points", plain: "Things that make me want to know more" },
   goSlow: { warm: "Go-Slow Signals", plain: "Take your time and keep your eyes open" },
   cues: { warm: "LuClara Cues", plain: "Things I'd ask over coffee" },
+  yourMove: { warm: "Your move", plain: "One small next step" },
   linesUp: { warm: "How this lines up with you", plain: "Compared with what matters to you" },
 };
 
@@ -59,8 +60,11 @@ export const CHECK_SHORT =
   "That looks a little short. Did the whole profile come through?";
 export const CHECK_CUT_OFF =
   "It looks like this got cut off. Want to grab the rest?";
+export const CHECK_MULTIPLE =
+  "This looks like more than one profile. Did the paste grab extra? Paste just the one you're curious about.";
 export const CHECK_YES = "Yes, that's all of it";
 export const CHECK_AGAIN = "Let me paste again";
+export const CHECK_ANYWAY = "Read it anyway";
 export const NOT_A_PROFILE =
   "Hmm, that doesn't look like a dating profile to me. Copy what they wrote about themselves and try again. That one's on the house.";
 export const NO_READS =
@@ -81,6 +85,7 @@ export const BIG_SIS_TIPS = [
   "Lots of people keep their search area tight. Sometimes the right person is just a little farther down the road.",
   "Everyone over 50 has a story. The ones worth knowing usually take more than a profile to tell.",
   "Dating fatigue is real. Taking a week off isn't giving up; it's recharging.",
+  "A message that doesn't get answered isn't a no to you. People go quiet for all kinds of reasons: busy weeks, old accounts, nerves. You can't get a yes to a message you never send.",
   "On a first date, notice whether they ask about you. Curiosity is one of the earliest signs of give-and-take.",
   "Profile photos and ages aren't always current, for anyone. A quick video chat before meeting saves surprises on both sides.",
 ];
@@ -88,3 +93,17 @@ export const BIG_SIS_TIPS = [
 // Matched tip: shown whenever the profile is short
 export const SHORT_PROFILE_TIP =
   "Plenty of good people write short profiles. Not everyone's a writer. A short profile is a reason to ask, not a reason to skip.";
+
+// What to copy: shown beside the paste box (UI Guidelines ADR: picture-based
+// per-site hints come later; this plain version works on every site)
+export const WHAT_TO_COPY = {
+  heading: "What to copy",
+  include: [
+    "Their \"About me\" or description, if they wrote one",
+    "Prompt questions and their answers (\"My daily routine isn't complete without…\"). Copy the question too; it tells me what they were answering.",
+    "Their interests or \"things I like\" list",
+  ],
+  skip: "Skip the buttons, distances and photo counts. I'll ignore those anyway.",
+  noBio:
+    "No description at all? That's common. Copy the prompts and interests. A few words are enough for me to suggest what to talk about.",
+};

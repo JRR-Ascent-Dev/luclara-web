@@ -43,6 +43,8 @@ export type Read = {
   pausePoints: string[];
   goSlowSignals: string[];
   cues: string[];
+  /** One small next step (tuning note #9); null if the output check dropped it */
+  yourMove: string | null;
   bigSisTip: string | null;
 };
 
@@ -55,7 +57,7 @@ export type ReadRequest = {
 
 export type ReadResponse =
   | { status: "ok"; read: Read; readsRemaining: number }
-  | { status: "check"; check: "short" | "cut_off"; message: string }
+  | { status: "check"; check: "short" | "cut_off" | "multiple"; message: string }
   | { status: "no_reads"; message: string }
   | { status: "invalid"; message: string }
   | { status: "error"; message: string };

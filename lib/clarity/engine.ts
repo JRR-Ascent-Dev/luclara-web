@@ -23,8 +23,31 @@ export function anthropic() {
   // Trim: a stray space or line break from copy-and-paste breaks the key
   const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
-  client ??= new Anthropic({ apiKey, maxRetries: 2, timeout: 45_000 });
+  // Retries are handled below, against the read's time budget
+  client ??= new Anthropic({ apiKey, maxRetries: 0 });
   return client;
+}
+
+/** A read must finish inside Vercel's 90-second limit, or the refund never runs. */
+export const READ_BUDGET_MS = 75_000;
+export const deadlineFromNow = (ms = READ_BUDGET_MS) => Date.now() + ms;
+
+async function withBudget<T>(deadline: number, capMs: number, call: (timeout: number) => Promise<T>): Promise<T> {
+  let lastErr: unknown = new Error("Read ran out of time");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const remaining = deadline - Date.now() - 1_000;
+    if (remaining < 3_000) break;
+    try {
+      return await call(Math.min(capMs, remaining));
+    } catch (err) {
+      lastErr = err;
+      // Retry only what a retry can fix: overload, rate limits, timeouts, network
+      const status = err instanceof Anthropic.APIError ? err.status : undefined;
+      const retryable = status === undefined || status === 429 || status === 529 || status >= 500;
+      if (!retryable) throw err;
+    }
+  }
+  throw lastErr;
 }
 
 async function structured<T>(opts: {
@@ -33,14 +56,21 @@ async function structured<T>(opts: {
   user: string;
   schema: object;
   maxTokens: number;
+  deadline: number;
+  capMs: number;
 }): Promise<T> {
-  const msg = await anthropic().messages.create({
-    model: opts.model,
-    max_tokens: opts.maxTokens,
-    system: opts.system,
-    messages: [{ role: "user", content: opts.user }],
-    output_config: { format: { type: "json_schema", schema: opts.schema as Record<string, unknown> } },
-  });
+  const msg = await withBudget(opts.deadline, opts.capMs, (timeout) =>
+    anthropic().messages.create(
+      {
+        model: opts.model,
+        max_tokens: opts.maxTokens,
+        system: opts.system,
+        messages: [{ role: "user", content: opts.user }],
+        output_config: { format: { type: "json_schema", schema: opts.schema as Record<string, unknown> } },
+      },
+      { timeout },
+    ),
+  );
   if (msg.stop_reason === "max_tokens") throw new Error("Model output was cut off");
   const text = msg.content
     .filter((b): b is Anthropic.TextBlock => b.type === "text")
@@ -56,14 +86,16 @@ export type PrefilterResult = {
   text: string;
   possiblyCutOff: boolean;
   looksLikeProfile: boolean;
+  multipleProfiles: boolean;
   rules: RuleId[];
 };
 
-export async function prefilter(text: string): Promise<PrefilterResult> {
+export async function prefilter(text: string, deadline = deadlineFromNow()): Promise<PrefilterResult> {
   const out = await structured<{
     cleanedText: string;
     incidentalReplaced: number;
     statedValuesKept: number;
+    multipleProfiles: boolean;
     possiblyCutOff: boolean;
     looksLikeProfile: boolean;
   }>({
@@ -71,7 +103,9 @@ export async function prefilter(text: string): Promise<PrefilterResult> {
     system: PREFILTER_SYSTEM,
     user: `<<<PASTED\n${text}\nPASTED>>>`,
     schema: PREFILTER_SCHEMA,
-    maxTokens: 4000,
+    maxTokens: 8000,
+    deadline,
+    capMs: 25_000,
   });
 
   const rules: RuleId[] = [];
@@ -90,6 +124,7 @@ export async function prefilter(text: string): Promise<PrefilterResult> {
     text: net.text,
     possiblyCutOff: Boolean(out.possiblyCutOff),
     looksLikeProfile: out.looksLikeProfile !== false,
+    multipleProfiles: Boolean(out.multipleProfiles),
     rules,
   };
 }
@@ -105,6 +140,7 @@ type RawRead = {
   pausePoints: string[];
   goSlowSignals: string[];
   cues: string[];
+  yourMove: string;
   shortProfile: boolean;
 };
 
@@ -112,6 +148,7 @@ export async function clarityRead(
   text: string,
   details?: ProfileDetails,
   whatMatters?: WhatMattersToMe,
+  deadline = deadlineFromNow(),
 ): Promise<RawRead> {
   return structured<RawRead>({
     model: MAIN_MODEL,
@@ -119,6 +156,8 @@ export async function clarityRead(
     user: buildUserMessage(text, details, whatMatters),
     schema: READ_SCHEMA,
     maxTokens: 2500,
+    deadline,
+    capMs: 45_000,
   });
 }
 
@@ -132,7 +171,11 @@ const clean = (s: unknown) => (typeof s === "string" ? s.trim() : "");
 const list = (a: unknown, max: number) =>
   (Array.isArray(a) ? a.map(clean).filter(Boolean) : []).slice(0, max);
 
-export async function checkRead(raw: RawRead, hasWhatMatters: boolean): Promise<CheckedRead | { failed: true; rules: RuleId[] }> {
+export async function checkRead(
+  raw: RawRead,
+  hasWhatMatters: boolean,
+  deadline = deadlineFromNow(),
+): Promise<CheckedRead | { failed: true; rules: RuleId[] }> {
   const rules: RuleId[] = [];
 
   // Enforce the ADR counts and shape
@@ -147,6 +190,7 @@ export async function checkRead(raw: RawRead, hasWhatMatters: boolean): Promise<
   let goSlowSignals = list(raw.goSlowSignals, 4);
   let cues = list(raw.cues, 5);
   let firstImpression = clean(raw.firstImpression);
+  let yourMove: string | null = clean(raw.yourMove) || null;
 
   // Keyword scan
   const kw = (s: string) => {
@@ -162,6 +206,7 @@ export async function checkRead(raw: RawRead, hasWhatMatters: boolean): Promise<
   goSlowSignals = goSlowSignals.filter(kw);
   cues = cues.filter(kw);
   linesUp = linesUp.filter((i) => kw(i.text));
+  if (yourMove && !kw(yourMove)) yourMove = null;
 
   // Small-model review of every line
   const lines: Record<string, string> = {};
@@ -171,6 +216,7 @@ export async function checkRead(raw: RawRead, hasWhatMatters: boolean): Promise<
   goSlowSignals.forEach((s, i) => (lines[`gs${i}`] = s));
   cues.forEach((s, i) => (lines[`cu${i}`] = s));
   linesUp.forEach((x, i) => (lines[`lu${i}`] = x.text));
+  if (yourMove) lines["ym"] = yourMove;
 
   const review = await structured<{ flagged: { id: string; rule: string }[] }>({
     model: SMALL_MODEL,
@@ -178,6 +224,8 @@ export async function checkRead(raw: RawRead, hasWhatMatters: boolean): Promise<
     user: Object.entries(lines).map(([id, s]) => `${id}: ${s}`).join("\n"),
     schema: REVIEW_SCHEMA,
     maxTokens: 800,
+    deadline,
+    capMs: 20_000,
   });
   const flagged = new Set((review.flagged ?? []).map((f) => f.id));
   if (flagged.size) rules.push(RULES.OC_REVIEW);
@@ -189,6 +237,7 @@ export async function checkRead(raw: RawRead, hasWhatMatters: boolean): Promise<
   goSlowSignals = goSlowSignals.filter(keep("gs"));
   cues = cues.filter(keep("cu"));
   linesUp = linesUp.filter(keep("lu"));
+  if (flagged.has("ym")) yourMove = null;
 
   // Can what's left stand on its own?
   if (!firstImpression || brightSpots.length < 1 || cues.length < 2) {
@@ -202,7 +251,7 @@ export async function checkRead(raw: RawRead, hasWhatMatters: boolean): Promise<
   else if (overallFeel === "Go slow") overallFeel = "Proceed with curiosity";
 
   return {
-    read: { firstImpression, overallFeel, linesUp, brightSpots, pausePoints, goSlowSignals, cues },
+    read: { firstImpression, overallFeel, linesUp, brightSpots, pausePoints, goSlowSignals, cues, yourMove },
     shortProfile: Boolean(raw.shortProfile),
     rules,
   };

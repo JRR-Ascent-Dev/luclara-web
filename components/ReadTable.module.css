@@ -234,3 +234,34 @@
   font-size: 0.85rem;
   color: var(--coffee-soft);
 }
+
+/* "What to copy" helper beside the paste box: always visible, never hidden */
+.howTo {
+  background: var(--linen);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.howToHeading {
+  font-weight: 700;
+}
+
+.howToList {
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* "Your move": the one small next step (tuning note #9) */
+.yourMove {
+  border-left: 6px solid var(--terracotta);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  font-size: 1.05rem;
+}
