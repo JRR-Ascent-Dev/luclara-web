@@ -46,3 +46,10 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 ## Already decided elsewhere
 - "Your move" and courage lines: tuning notes #9 and #10
 - Audio clips in LuClara's voice (Kitchen Table criterion)
+
+## Voice clip production (Dec 4, 2026)
+
+- Tool: TTSMaker (free tier; commercial use allowed, license copy saved). Voice "1480 Alayna", 85% speed, HQ.
+- Every clip then runs through `scripts/audio/master.py`: trims the edges, shortens sentence gaps to ~0.5 s, evens loudness (-16 LUFS), exports 128 kbps mono MP3. One step, same for every clip, nothing to remember.
+- File names: `LuClara-Audio-A0001-02.mp3` (clip ID + version). New versions get new names, so browsers never play a stale copy.
+- Upgrade to TTSMaker Pro later only if the market justifies it.

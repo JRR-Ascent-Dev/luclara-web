@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""
+LuClara voice-clip mastering. One defined step between the TTS tool and the app,
+applied identically to every clip, so nothing depends on remembering settings.
+
+  1. Trims leading and trailing silence to 0.15 s.
+  2. Shortens any pause longer than MAX_GAP to TARGET_GAP (the free TTS tool
+     leaves ~1.1 s after each sentence; Jim prefers ~0.5 s, Dec 4, 2026).
+  3. Evens out loudness (EBU R128, -16 LUFS, true peak -1.5 dB) so clips
+     sound equally loud next to each other.
+  4. Exports 128 kbps mono MP3.
+
+Usage:  python3 scripts/audio/master.py INPUT.mp3 OUTPUT.mp3
+Needs ffmpeg on the PATH.
+"""
+import re
+import subprocess
+import sys
+
+MAX_GAP = 0.6       # seconds: pauses longer than this are shortened
+TARGET_GAP = 0.5    # seconds: what they're shortened to
+EDGE = 0.15         # seconds of silence kept at the start and end
+NOISE = "-35dB"     # below this counts as silence
+MIN_SILENCE = 0.15  # seconds: shorter dips are part of speech
+
+
+def duration(path: str) -> float:
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    return float(out.strip())
+
+
+def silences(path: str) -> list[tuple[float, float]]:
+    err = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", path, "-af", f"silencedetect=noise={NOISE}:d={MIN_SILENCE}", "-f", "null", "-"],
+        capture_output=True, text=True,
+    ).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", err)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    if len(ends) < len(starts):
+        ends.append(duration(path))
+    return list(zip(starts, ends))
+
+
+def keep_segments(path: str) -> list[tuple[float, float]]:
+    total = duration(path)
+    sil = silences(path)
+    # Speech runs from the end of the leading silence to the start of the trailing one
+    start = sil[0][1] if sil and sil[0][0] <= 0.01 else 0.0
+    end = sil[-1][0] if sil and sil[-1][1] >= total - 0.01 else total
+    start, end = max(0.0, start - EDGE), min(total, end + EDGE)
+
+    segs, cursor = [], start
+    for s, e in sil:
+        if s <= start or e >= end:
+            continue
+        if e - s > MAX_GAP:
+            half = TARGET_GAP / 2
+            segs.append((cursor, s + half))
+            cursor = e - half
+    segs.append((cursor, end))
+    return segs
+
+
+def master(src: str, dst: str) -> None:
+    segs = keep_segments(src)
+    parts = "".join(
+        f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[s{i}];" for i, (a, b) in enumerate(segs)
+    )
+    joined = "".join(f"[s{i}]" for i in range(len(segs)))
+    graph = f"{parts}{joined}concat=n={len(segs)}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+    subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-filter_complex", graph,
+         "-map", "[out]", "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "128k", dst],
+        check=True,
+    )
+    print(f"{src} -> {dst}: {duration(src):.2f}s -> {duration(dst):.2f}s, {len(segs) - 1} long pause(s) shortened")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    master(sys.argv[1], sys.argv[2])
