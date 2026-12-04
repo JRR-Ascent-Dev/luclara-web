@@ -12,6 +12,44 @@ Collected as ideas come up; worked through after the tuning pass.
 - [ ] How to copy on a tablet or phone: short three-step picture hint (long-press, drag the handles, tap Copy). From Jim's Samsung tablet test, Dec 2: touch-screen copy and paste takes getting used to.
 - [ ] Picture hints per dating site (Match, OurTime, SilverSingles), after the Match-on-tablet copy test
 
+## Her voice (static clips only in V1)
+- [ ] Iconic sign-on sting, candidate: "Coffee's on. Who caught your eye?" (Persona ADR addendum needed; audition in candidate voices)
+- [ ] First-visit greeting clip (names herself and says she's an AI), return greetings, sign-off
+- [ ] **Spoken overall feel (Jim, Dec 3):** a small set of pre-recorded clips, chosen by the code to match each read, so she speaks her own verdict at no per-read cost:
+  - "Here's my overall feel: she's / he's / they're worth a conversation. What does your gut say?"
+  - "Here's my overall feel: I'd proceed with curiosity on this one. What does your gut say?"
+  - "Here's my overall feel: I'd go slow with this one. What does your gut say?" (calmer delivery, no smile)
+  - 5 clips in all: pronoun variants only where the wording needs them
+  - Browser rules: sound may only start after the user has interacted with the page; the click on "Slide it across the table" usually counts, but always show a visible play button too. A visible mute/sound-off setting that's remembered. Reads must work perfectly with sound off.
+
+---
+
+# Milestone 4b: The Front Door (public pages)
+
+Proposed Dec 3: the public pages a visitor sees before signing up, built together because they share one story.
+
+- [ ] Landing page per the Landing Page ADR, using the market strategy (complement everyone, then stand out) and the workhorse line: "Your dating app finds them. LuClara helps shorten your path to 'Coffee?'"
+- [ ] "Fair questions" block on the landing page, just before pricing (Marketing Kit)
+- [ ] FAQ page: the full Fair questions set, "What does LuClara tell me that I couldn't see for myself?", "Why does she usually encourage me to reach out?", privacy
+- [ ] "Meet LuClara" / About page from her philosophy (Persona ADR): openly an AI, what she believes, what she won't do
+- [ ] Pricing shown plainly (the plans themselves come in milestone 5)
+- [ ] "For coaches" line with a contact email (inbound only)
+- Terms of Service and Privacy Policy: placeholders here; the real text after attorney review (before launch)
+
+## The sample demo (landing page, no sign-up)
+- [ ] Three clearly fictional sample profiles; tap one and see her read it (reads saved ahead, so no per-visitor cost)
+- [ ] **Guided by her voice (Jim, Dec 3):** pre-recorded narration walks the visitor through the demo: greeting with AI disclosure, pointing out the "she noticed that" line, the spoken overall feel, and the invitation to try their own ("your first three reads are on the house"). Narration, not conversation; the user sets the pace (tap to play, no auto-advance); skip button; captions; 60 to 90 seconds of voice in all
+- [ ] Refresh demo reads and narration whenever the prompt changes; write narration around the parts that change least (greeting, verdict, invitation)
+- [ ] The narration doubles as the script for a 90-second marketing video
+- [ ] Optional email sign-up after the demo, never before it
+
 ## Already decided elsewhere
 - "Your move" and courage lines: tuning notes #9 and #10
 - Audio clips in LuClara's voice (Kitchen Table criterion)
+
+## Voice clip production (Dec 4, 2026)
+
+- Tool: TTSMaker (free tier; commercial use allowed, license copy saved). Voice "1480 Alayna", 85% speed, HQ.
+- Every clip then runs through `scripts/audio/master.py`: trims the edges, shortens sentence gaps to ~0.5 s, evens loudness (-16 LUFS), exports 128 kbps mono MP3. One step, same for every clip, nothing to remember.
+- File names: `LuClara-Audio-A0001-02.mp3` (clip ID + version). New versions get new names, so browsers never play a stale copy.
+- Upgrade to TTSMaker Pro later only if the market justifies it.
