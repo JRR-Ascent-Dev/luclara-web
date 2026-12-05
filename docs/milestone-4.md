@@ -54,3 +54,10 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 - Every clip then runs through `scripts/audio/master.py` to even out loudness (-16 LUFS) and trim edges. Sarah's pauses already land near 0.5 s.
 - File names: `LuClara-Audio-A0001-06.mp3` (clip ID + version). New versions get new names, so browsers never play a stale copy.
 - Sarah is not exclusive to LuClara. A custom-designed voice is a possible V2 upgrade.
+
+## Sound on/off (Jim, Dec 4, 2026)
+
+- Speaker button with a text label ("Sound: On" / "Sound: Off"), always visible near the read area, large tap target. No icon-only mystery button.
+- The choice is remembered on that device, so it never has to be set twice.
+- Default: On. Clips only start after the person taps something (browsers block sound before that anyway), so nobody gets surprised on page load.
+- Turning sound off mid-clip stops it at once.
