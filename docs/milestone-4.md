@@ -51,7 +51,7 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 
 - Tool: ElevenLabs, paid Starter plan (commercial license covers anything generated while subscribed, indefinitely). Voice: "Sarah" (stock voice; pronounces LuClara correctly). TTSMaker dropped: audible tape-style hiccups.
 - Final clips must be generated while the paid plan is active. Free-plan output can never be used commercially.
-- Every clip then runs through `scripts/audio/master.py` to even out loudness (-16 LUFS) and trim edges. Sarah's pauses already land near 0.5 s.
+- Every clip then runs through `scripts/audio/master.py` to even out loudness (-18 LUFS, plain gain, light peak limiting) and trim edges. Sarah's pauses already land near 0.5 s.
 - File names: `LuClara-Audio-A0001-06.mp3` (clip ID + version). New versions get new names, so browsers never play a stale copy.
 - Sarah is not exclusive to LuClara. A custom-designed voice is a possible V2 upgrade.
 
