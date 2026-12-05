@@ -49,7 +49,8 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 
 ## Voice clip production (Dec 4, 2026)
 
-- Tool: TTSMaker (free tier; commercial use allowed, license copy saved). Voice "1480 Alayna", 85% speed, HQ.
-- Every clip then runs through `scripts/audio/master.py`: trims the edges, shortens sentence gaps to ~0.5 s, evens loudness (-16 LUFS), exports 128 kbps mono MP3. One step, same for every clip, nothing to remember.
-- File names: `LuClara-Audio-A0001-02.mp3` (clip ID + version). New versions get new names, so browsers never play a stale copy.
-- Upgrade to TTSMaker Pro later only if the market justifies it.
+- Tool: ElevenLabs, paid Starter plan (commercial license covers anything generated while subscribed, indefinitely). Voice: "Sarah" (stock voice; pronounces LuClara correctly). TTSMaker dropped: audible tape-style hiccups.
+- Final clips must be generated while the paid plan is active. Free-plan output can never be used commercially.
+- Every clip then runs through `scripts/audio/master.py` to even out loudness (-16 LUFS) and trim edges. Sarah's pauses already land near 0.5 s.
+- File names: `LuClara-Audio-A0001-06.mp3` (clip ID + version). New versions get new names, so browsers never play a stale copy.
+- Sarah is not exclusive to LuClara. A custom-designed voice is a possible V2 upgrade.
