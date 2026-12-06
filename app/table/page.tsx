@@ -67,12 +67,15 @@ async function Table() {
         <h1 className={styles.heading}>{pick(RETURN_GREETINGS)}</h1>
       )}
 
-      <p className={styles.hint}>
-        {!hasWhatMatters && <>{WHAT_MATTERS.nudge} </>}
-        <Link href="/what-matters">{WHAT_MATTERS.link}</Link>
-      </p>
+      {/* Nothing extra to fill in before the first read: value first, then the offer */}
+      {!firstVisit && (
+        <p className={styles.hint}>
+          {!hasWhatMatters && <>{WHAT_MATTERS.nudge} </>}
+          <Link href="/what-matters">{WHAT_MATTERS.link}</Link>
+        </p>
+      )}
 
-      <ReadTable initialReads={reads} />
+      <ReadTable initialReads={reads} hasWhatMatters={hasWhatMatters} />
 
       <div className={styles.footerRow}>
         <span className={styles.hint}>Signed in as {String(claims.claims.email ?? "")}</span>

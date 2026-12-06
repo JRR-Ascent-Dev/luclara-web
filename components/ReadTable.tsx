@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import forms from "@/app/forms.module.css";
 import styles from "./ReadTable.module.css";
@@ -18,6 +19,7 @@ import {
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
+  WHAT_MATTERS,
   WHAT_TO_COPY,
 } from "@/lib/luclara/voice";
 
@@ -31,7 +33,7 @@ type Stage =
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 // The kitchen table: paste a profile, slide it across, get LuClara's read.
-export function ReadTable({ initialReads }: { initialReads: number }) {
+export function ReadTable({ initialReads, hasWhatMatters = false }: { initialReads: number; hasWhatMatters?: boolean }) {
   const [reads, setReads] = useState(initialReads);
   const [text, setText] = useState("");
   const [details, setDetails] = useState<ProfileDetails>({});
@@ -102,7 +104,7 @@ export function ReadTable({ initialReads }: { initialReads: number }) {
         <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
       </div>
 
-      {stage.kind === "read" && <ReadView read={stage.read} onNew={() => startOver(false)} canReadAgain={reads > 0} />}
+      {stage.kind === "read" && <ReadView read={stage.read} onNew={() => startOver(false)} canReadAgain={reads > 0} invite={!hasWhatMatters} />}
 
       {stage.kind === "reading" && <Reading />}
 
@@ -301,7 +303,17 @@ function Reading() {
 // ---------------------------------------------------------------------
 // Here's My Read (Results Structure ADR), top to bottom
 // ---------------------------------------------------------------------
-function ReadView({ read, onNew, canReadAgain }: { read: Read; onNew: () => void; canReadAgain: boolean }) {
+function ReadView({
+  read,
+  onNew,
+  canReadAgain,
+  invite,
+}: {
+  read: Read;
+  onNew: () => void;
+  canReadAgain: boolean;
+  invite: boolean;
+}) {
   const linesUpLabel = { lines_up: "Lines up", worth_asking: "Not mentioned, worth asking", different: "Different" };
   return (
     <article className={styles.read}>
@@ -358,6 +370,12 @@ function ReadView({ read, onNew, canReadAgain }: { read: Read; onNew: () => void
       )}
 
       <p className={styles.signOff}>{SIGN_OFF}</p>
+      {/* Value first, then the invitation: offered after a read, never before the first one */}
+      {invite && (
+        <p className={forms.hint}>
+          {WHAT_MATTERS.invite} <Link href="/what-matters">{WHAT_MATTERS.inviteLink}</Link>
+        </p>
+      )}
 
       <div className={styles.readFooter}>
         {canReadAgain && <button type="button" className={forms.button} onClick={onNew}>

@@ -114,6 +114,8 @@ export const WHAT_TO_COPY = {
 export const WHAT_MATTERS = {
   link: "What matters to me",
   nudge: "Tell me what matters to you and I can tailor my reads.",
+  invite: "Want me to tailor these to you?",
+  inviteLink: "Tap a few things. Takes a minute.",
   heading: "Tell me a little about you",
   intro: [
     "Every read gets better when I know what you're looking for. Tap whatever fits. Skip anything you like.",
