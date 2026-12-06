@@ -41,7 +41,7 @@ The short-profile tip whenever the engine says the profile is short. Otherwise e
 
 ## Not in this milestone
 
-- **"What matters to me" profile:** the engine and prompt accept it (the "How this lines up with you" section appears when it's present). The form to collect and store it is still to build.
+- **"What matters to me" profile:** the engine and prompt accept it (the "How this lines up with you" section appears when it's present). The form to collect and store it shipped Dec 5, 2026 (migration 0004, `/what-matters`).
 - **Education fields:** dropped (Jim, Dec 1, 2026: no real utility). Not collected on either side; the Pattern Library's education row is retired.
 - **Layer 4, the test set:** 25–30 synthetic profiles, run before launch and before any prompt or model change.
 - Save, print, "Was this read helpful?", audio: later milestones.

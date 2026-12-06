@@ -107,3 +107,30 @@ export const WHAT_TO_COPY = {
   noBio:
     "No description at all? That's common. Copy the prompts and interests. A few words are enough for me to suggest what to talk about.",
 };
+
+// ---------------------------------------------------------------------
+// "What matters to me" (Here's My Read ADR)
+// ---------------------------------------------------------------------
+export const WHAT_MATTERS = {
+  link: "What matters to me",
+  nudge: "Tell me what matters to you and I can tailor my reads.",
+  heading: "Tell me a little about you",
+  intro: [
+    "Every read gets better when I know what you're looking for. Tap whatever fits. Skip anything you like.",
+    "I'll compare every profile with this and tell you how it lines up with you. You only have to do this once.",
+  ],
+  iAm: "I am",
+  lookingFor: "Looking for",
+  mattersMost: "What matters most to you? (pick up to 5)",
+  weekends: "My weekends look like",
+  pausePoints: "Things that give you pause",
+  pausePointsHint:
+    "Soft spots, not deal-breakers. If a profile touches one, I'll mention it and suggest a friendly question. You decide.",
+  save: { warm: "That's me", plain: "Save" },
+  saved: "Got it. I'll keep this in mind on every read.",
+  saveFailed: "Something went sideways saving that. Give it a minute and try again.",
+  clear: "Clear all of it",
+  cleared: "All cleared. Reads will go back to being about the profile alone.",
+  privacy: "This stays with your account. It's used only to tailor your reads, never shared, and you can clear it anytime.",
+  back: "Back to the table",
+};

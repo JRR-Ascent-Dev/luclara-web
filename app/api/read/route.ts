@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { checkRead, clarityRead, deadlineFromNow, prefilter } from "@/lib/clarity/engine";
 import { RULES, type RuleId, stripClutter } from "@/lib/clarity/guardrails";
 import { PROMPT_VERSION } from "@/lib/clarity/prompt";
+import { fromRow, toEngine, type WhatMattersRow } from "@/lib/luclara/what-matters";
 import type { ProfileDetails, ReadRequest, ReadResponse } from "@/lib/clarity/types";
 import {
   BIG_SIS_TIPS,
@@ -110,11 +111,13 @@ export async function POST(request: Request) {
     }
 
     try {
-      // 7. Guardrail layer 2 (prompt) and the read
-      const rawRead = await clarityRead(pf.text, details, undefined, deadline);
+      // 7. Guardrail layer 2 (prompt) and the read, weighed against
+      //    "What matters to me" when the user has shared it
+      const whatMatters = await loadWhatMatters(admin, userId);
+      const rawRead = await clarityRead(pf.text, details, whatMatters, deadline);
 
       // 8. Guardrail layer 3: output check
-      const checked = await checkRead(rawRead, false, deadline);
+      const checked = await checkRead(rawRead, !!whatMatters, deadline);
       await log("output_check", checked.rules);
       if ("failed" in checked) throw new Error("Read failed the output check");
 
@@ -146,6 +149,21 @@ export async function POST(request: Request) {
     console.error("read failed:", err instanceof Error ? err.message : "unknown error");
     return reply({ status: "error", message: SIDEWAYS }, 500);
   }
+}
+
+// The user's own "What matters to me". A read never fails over it: if it
+// can't be loaded, the read simply goes ahead without it.
+async function loadWhatMatters(admin: ReturnType<typeof createAdminClient>, userId: string) {
+  const { data, error } = await admin
+    .from("what_matters")
+    .select("i_am, looking_for, matters_most, weekends, my_pause_points")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) {
+    console.error("what_matters load failed:", error.message);
+    return undefined;
+  }
+  return data ? toEngine(fromRow(data as WhatMattersRow)) : undefined;
 }
 
 // Accept only the known options; anything else is dropped.

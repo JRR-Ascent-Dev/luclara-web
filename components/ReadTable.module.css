@@ -265,3 +265,8 @@
   background: #fff;
   font-size: 1.05rem;
 }
+
+.choice:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
