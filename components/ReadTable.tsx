@@ -210,22 +210,34 @@ async function shrink(file: File): Promise<{ mediaType: "image/jpeg"; data: stri
   return { mediaType: "image/jpeg", data: dataUrl.split(",")[1] ?? "" };
 }
 
+// Clipboards and drag-and-drop offer pictures as files, as items, or both
+function imageFiles(data: DataTransfer | null): File[] {
+  if (!data) return [];
+  const fromItems = Array.from(data.items ?? [])
+    .filter((it) => it.kind === "file" && it.type.startsWith("image/"))
+    .map((it) => it.getAsFile())
+    .filter((f): f is File => f !== null);
+  if (fromItems.length) return fromItems;
+  return Array.from(data.files ?? []).filter((f) => f.type.startsWith("image/"));
+}
+
 function ScreenshotPicker({ onText }: { onText: (text: string) => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [dragging, setDragging] = useState(false);
 
   // On a computer, a screenshot usually sits on the clipboard: Ctrl+V
   // anywhere on the page reads it. Pasting plain text still works as usual.
   useEffect(() => {
     function onPaste(e: ClipboardEvent) {
-      const files = Array.from(e.clipboardData?.files ?? []).filter((f) => f.type.startsWith("image/"));
+      const files = imageFiles(e.clipboardData);
       if (files.length === 0) return;
       e.preventDefault();
       handle(files);
     }
-    window.addEventListener("paste", onPaste);
-    return () => window.removeEventListener("paste", onPaste);
+    document.addEventListener("paste", onPaste, true);
+    return () => document.removeEventListener("paste", onPaste, true);
   });
 
   async function handle(fileList: FileList | File[] | null) {
@@ -260,7 +272,22 @@ function ScreenshotPicker({ onText }: { onText: (text: string) => void }) {
   }
 
   return (
-    <div className={styles.shots}>
+    <div
+      className={`${styles.shots} ${dragging ? styles.shotsDrag : ""}`}
+      tabIndex={0}
+      aria-label={SCREENSHOTS.zone}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setDragging(false);
+        handle(imageFiles(e.dataTransfer));
+      }}
+    >
+      <span className={styles.shotsZone}>{SCREENSHOTS.zone}</span>
       <button
         type="button"
         className={forms.secondary}

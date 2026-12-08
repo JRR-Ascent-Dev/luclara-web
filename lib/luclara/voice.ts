@@ -144,7 +144,8 @@ export const WHAT_MATTERS = {
 // ---------------------------------------------------------------------
 export const SCREENSHOTS = {
   button: "Or add a screenshot",
-  hint: "Long profile? Scroll, take another, and add up to 4. On a computer, you can also just paste a screenshot (Ctrl+V). I only read the words: photos are ignored, and the screenshots aren't kept.",
+  zone: "On a computer: click here, then press Ctrl+V to paste a screenshot, or drag a screenshot file here.",
+  hint: "Long profile? Scroll, take another, and add up to 4. I only read the words: photos are ignored, and the screenshots aren't kept.",
   working: "Reading your screenshots…",
   done: "Here's what I could read. Check it over, fix anything I got wrong, then tap the button.",
   none: "I couldn't find any profile writing in that screenshot. Try one that shows their description, prompts or interests.",

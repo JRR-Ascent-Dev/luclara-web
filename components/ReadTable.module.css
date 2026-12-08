@@ -291,4 +291,19 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.4rem;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+}
+
+.shots:focus,
+.shotsDrag {
+  outline: none;
+  border-color: var(--terracotta);
+  background: #fff;
+}
+
+.shotsZone {
+  font-size: 0.9rem;
+  color: var(--coffee-soft);
 }
