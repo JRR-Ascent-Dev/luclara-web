@@ -76,6 +76,11 @@
   color: var(--coffee-soft);
 }
 
+.hint a {
+  color: var(--terracotta);
+  font-weight: 600;
+}
+
 /* Warm label on top, plain label underneath (design rule 4) */
 .button {
   font: inherit;
