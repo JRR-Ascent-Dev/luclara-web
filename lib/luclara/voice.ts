@@ -115,6 +115,7 @@ export const WHAT_MATTERS = {
   link: "What matters to me",
   nudge: "Tell me what matters to you and I can tailor my reads.",
   invite: "Want me to tailor these to you?",
+  change: "Change what matters to me",
   shortNote: "Short profile, so I had less to compare. That's a reason to ask, not a reason to skip.",
   inviteLink: "Tap a few things. Takes a minute.",
   heading: "Tell me a little about you",

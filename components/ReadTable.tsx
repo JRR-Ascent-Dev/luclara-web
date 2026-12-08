@@ -341,6 +341,11 @@ function ReadView({
           ))}
         </Section>
       )}
+      {read.linesUp.length > 0 && (
+        <p className={forms.hint}>
+          <Link href="/what-matters">{WHAT_MATTERS.change}</Link>
+        </p>
+      )}
 
       <Section label={LABELS.brightSpots} tone="green">
         {read.brightSpots.map((s, i) => <li key={i}>{s}</li>)}
