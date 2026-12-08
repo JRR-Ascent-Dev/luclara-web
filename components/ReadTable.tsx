@@ -215,8 +215,23 @@ function ScreenshotPicker({ onText }: { onText: (text: string) => void }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
-  async function handle(files: FileList | null) {
-    if (!files || files.length === 0) return;
+  // On a computer, a screenshot usually sits on the clipboard: Ctrl+V
+  // anywhere on the page reads it. Pasting plain text still works as usual.
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent) {
+      const files = Array.from(e.clipboardData?.files ?? []).filter((f) => f.type.startsWith("image/"));
+      if (files.length === 0) return;
+      e.preventDefault();
+      handle(files);
+    }
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  });
+
+  async function handle(fileList: FileList | File[] | null) {
+    const files = Array.from(fileList ?? []);
+    if (files.length === 0) return;
+    if (busy) return;
     setMessage(null);
     if (files.length > MAX_SHOTS) {
       setMessage({ ok: false, text: SCREENSHOTS.tooMany });
@@ -224,7 +239,7 @@ function ScreenshotPicker({ onText }: { onText: (text: string) => void }) {
     }
     setBusy(true);
     try {
-      const images = await Promise.all(Array.from(files).map(shrink));
+      const images = await Promise.all(files.map(shrink));
       const res = await fetch("/api/screenshot-text", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
