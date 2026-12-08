@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+// Atkinson Hyperlegible: designed for low-vision readers; served from our own
+// site, so no font requests go to Google.
+import "@fontsource/atkinson-hyperlegible/400.css";
+import "@fontsource/atkinson-hyperlegible/400-italic.css";
+import "@fontsource/atkinson-hyperlegible/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

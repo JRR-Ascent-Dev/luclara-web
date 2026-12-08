@@ -108,6 +108,17 @@ export const WHAT_TO_COPY = {
     "No description at all? That's common. Copy the prompts and interests. A few words are enough for me to suggest what to talk about.",
 };
 
+// On a tablet or phone: how to copy by touch (Milestone 4)
+export const TOUCH_HOW_TO = {
+  summary: "On a tablet or phone? Here's how to copy",
+  steps: [
+    { title: "Press and hold", text: "on their words for a second, until they light up." },
+    { title: "Drag the little handles", text: "at each end so the whole description is covered." },
+    { title: "Tap Copy,", text: "come back here, then press and hold in the box below and tap Paste." },
+  ],
+  screenshot: "Easier: take a screenshot of their profile and use \"Or add a screenshot\" below.",
+};
+
 // ---------------------------------------------------------------------
 // "What matters to me" (Here's My Read ADR)
 // ---------------------------------------------------------------------

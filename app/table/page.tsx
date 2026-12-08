@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { createClient, type MyStatus } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { FIRST_VISIT_GREETING, RETURN_GREETINGS, WHAT_MATTERS, pick } from "@/lib/luclara/voice";
@@ -15,7 +16,7 @@ export default function TablePage() {
   return (
     <main className={styles.main}>
       <section className={`${styles.card} ${styles.wide}`}>
-        <Link href="/" className={styles.brand}>LuClara</Link>
+        <Brand />
         <Suspense fallback={<p className={styles.sub}>Pouring the coffee…</p>}>
           <Table />
         </Suspense>
@@ -56,16 +57,15 @@ async function Table() {
 
   return (
     <>
-      {firstVisit ? (
-        <>
-          <h1 className={styles.heading}>{FIRST_VISIT_GREETING.heading}</h1>
-          {FIRST_VISIT_GREETING.body.map((p) => (
-            <p key={p} className={styles.paragraph}>{p}</p>
-          ))}
-        </>
-      ) : (
-        <h1 className={styles.heading}>{pick(RETURN_GREETINGS)}</h1>
-      )}
+      <div className={styles.welcome}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/luclara-face-256.png" alt="LuClara" width={88} height={88} className={styles.welcomeFace} />
+        <h1 className={styles.heading}>{firstVisit ? FIRST_VISIT_GREETING.heading : pick(RETURN_GREETINGS)}</h1>
+      </div>
+      {firstVisit &&
+        FIRST_VISIT_GREETING.body.map((p) => (
+          <p key={p} className={styles.paragraph}>{p}</p>
+        ))}
 
       {/* Nothing extra to fill in before the first read: value first, then the offer */}
       {!firstVisit && (

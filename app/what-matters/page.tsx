@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fromRow, type WhatMattersRow } from "@/lib/luclara/what-matters";
@@ -15,7 +15,7 @@ export default function WhatMattersPage() {
   return (
     <main className={styles.main}>
       <section className={`${styles.card} ${styles.wide}`}>
-        <Link href="/" className={styles.brand}>LuClara</Link>
+        <Brand />
         <Suspense fallback={<p className={styles.sub}>Pouring the coffee…</p>}>
           <Form />
         </Suspense>

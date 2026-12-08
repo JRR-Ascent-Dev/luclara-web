@@ -3,13 +3,13 @@
 Collected as ideas come up; worked through after the tuning pass.
 
 ## Look and feel
-- [ ] LuClara's face (V8 with V9's smile): hero (large), kitchen-table welcome (medium), menu bar icon and favicon (small); expressions: warm smile, thinking (reading moment), calm/neutral (Go-Slow reads). Waiting on image files from Jim.
-- [ ] Typography: body 20px, Atkinson Hyperlegible (Verdana fallback), relative units; keep serif headings
-- [ ] Darker terracotta action color (#9c4f2c, 5.7:1 contrast); one action color only; no pastels
+- [x] LuClara's face, V8 as the beta placeholder (Dec 8): home page (large), kitchen-table welcome (medium), name bar on every page, browser and home-screen icons (small), a gentle lean while she reads. More expressions wait for the illustrator's version after the beta.
+- [x] Typography: body 20px, Atkinson Hyperlegible served from our own site (Verdana fallback); serif headings kept (Dec 8)
+- [x] Darker terracotta action color #9c4f2c (Dec 8)
 
 ## Paste screen
 - [x] "What to copy" helper beside the paste box (Dec 1)
-- [ ] How to copy on a tablet or phone: short three-step picture hint (long-press, drag the handles, tap Copy). From Jim's Samsung tablet test, Dec 2: touch-screen copy and paste takes getting used to.
+- [x] How to copy on a tablet or phone: folded three-step picture hint (press and hold, drag the handles, tap Copy), pointing to screenshots as the easier way (Dec 8). Copy and paste confirmed working on Jim's tablet the same day.
 - [ ] Picture hints per dating site (Match, OurTime, SilverSingles), after the Match-on-tablet copy test
 
 ## Her voice (static clips only in V1)

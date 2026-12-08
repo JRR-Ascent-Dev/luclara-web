@@ -5,9 +5,8 @@ export default function Home() {
   return (
     <main className={styles.main}>
       <section className={styles.card}>
-        <div className={styles.mug} aria-hidden="true">
-          ☕
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/luclara-face-256.png" alt="LuClara" width={140} height={140} className={styles.face} />
         <h1 className={styles.name}>LuClara</h1>
         <p className={styles.tagline}>Seasoned, wise, and always has your back.</p>
 

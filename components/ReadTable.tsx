@@ -19,6 +19,7 @@ import {
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
+  TOUCH_HOW_TO,
   SCREENSHOTS,
   WHAT_MATTERS,
   WHAT_TO_COPY,
@@ -150,6 +151,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
             </ul>
             <p className={forms.hint}>{WHAT_TO_COPY.skip}</p>
             <p className={forms.hint}>{WHAT_TO_COPY.noBio}</p>
+            <TouchHowTo />
           </aside>
 
           <label className={forms.label}>
@@ -179,6 +181,70 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
         </form>
       )}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------
+// On a tablet or phone: copying by touch takes getting used to (Jim's
+// Samsung tablet test). Folded away so it never crowds the paste box.
+// ---------------------------------------------------------------------
+function TouchHowTo() {
+  return (
+    <details className={styles.touch}>
+      <summary className={styles.touchSummary}>{TOUCH_HOW_TO.summary}</summary>
+      <ol className={styles.touchSteps}>
+        {TOUCH_HOW_TO.steps.map((step, i) => (
+          <li key={step.title} className={styles.touchStep}>
+            <TouchIcon n={i} />
+            <span>
+              <strong>{step.title}</strong> {step.text}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className={forms.hint}>{TOUCH_HOW_TO.screenshot}</p>
+    </details>
+  );
+}
+
+// Simple line drawings: a finger pressing, selection handles, a Copy button
+function TouchIcon({ n }: { n: number }) {
+  const common = {
+    width: 40,
+    height: 40,
+    viewBox: "0 0 40 40",
+    fill: "none",
+    stroke: "var(--terracotta)",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+    className: styles.touchIcon,
+  };
+  if (n === 0)
+    return (
+      <svg {...common}>
+        <path d="M8 12h24M8 18h18" />
+        <path d="M22 36v-9a2.5 2.5 0 0 1 5 0v4l4 1.2a3 3 0 0 1 2 3.3L32.5 38" />
+        <circle cx="24.5" cy="22" r="4" strokeDasharray="2 2" />
+      </svg>
+    );
+  if (n === 1)
+    return (
+      <svg {...common}>
+        <rect x="9" y="13" width="22" height="7" rx="1" fill="rgba(156,79,44,0.15)" />
+        <path d="M9 11v11M31 11v11" />
+        <circle cx="9" cy="25" r="2.5" />
+        <circle cx="31" cy="25" r="2.5" />
+        <path d="M5 30h30" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <rect x="6" y="10" width="28" height="12" rx="6" />
+      <path d="M13 16h14" />
+      <path d="M20 26v8M16 30l4 4 4-4" />
+    </svg>
   );
 }
 
@@ -437,7 +503,8 @@ function Reading() {
   }, []);
   return (
     <div className={styles.reading} role="status" aria-live="polite">
-      <span className={styles.cup} aria-hidden="true">☕</span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/luclara-face-96.png" alt="" width={64} height={64} className={styles.readingFace} />
       <p className={styles.readingLine}>{LOADING_LINES[i]}</p>
       <p className={forms.hint}>This usually takes 15 to 30 seconds.</p>
     </div>
