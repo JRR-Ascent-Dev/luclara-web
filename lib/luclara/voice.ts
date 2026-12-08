@@ -138,3 +138,20 @@ export const WHAT_MATTERS = {
   privacy: "This stays with your account. It's used only to tailor your reads, never shared, and you can clear it anytime.",
   back: "Back to the table",
 };
+
+// ---------------------------------------------------------------------
+// Screenshots (the second way in, beside the paste box)
+// ---------------------------------------------------------------------
+export const SCREENSHOTS = {
+  button: "Or add a screenshot",
+  zone: "On a computer: click here, then press Ctrl+V to paste a screenshot, or drag a screenshot file here.",
+  hint: "Long profile? Scroll, take another, and add up to 4. I only read the words: photos are ignored, and the screenshots aren't kept.",
+  working: "Reading your screenshots…",
+  done: "Here's what I could read. Check it over, fix anything I got wrong, then tap the button.",
+  none: "I couldn't find any profile writing in that screenshot. Try one that shows their description, prompts or interests.",
+  tooMany: "Up to 4 screenshots at a time, please.",
+  tooBig: "That picture is too large for me. Try a regular screenshot instead.",
+  invalid: "I can only read screenshots or photos (JPG, PNG or WebP).",
+  failed: "Something went sideways reading that. It's not you. Try again, or copy and paste the words instead.",
+  noReads: "You're out of reads for now, so I'll hold off on reading screenshots.",
+};

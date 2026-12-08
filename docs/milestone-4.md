@@ -15,3 +15,8 @@ Collected as ideas come up; worked through after the tuning pass.
 ## Already decided elsewhere
 - "Your move" and courage lines: tuning notes #9 and #10
 - Audio clips in LuClara's voice (Kitchen Table criterion)
+
+## LuClara's face for the beta (Dec 8, 2026)
+
+- Beta placeholder: `LuClara_Graphic_V8.jpg` (Jim's choice), made with Perchance.org's AI image generator. Its terms (updated July 18, 2026, per a review; Jim to save his own dated copy) allow any use, require no attribution and claim no copyright.
+- Purely AI-made images generally can't be copyrighted in the US, so V8 isn't an ownable asset. After the beta, if LuClara flies: Jim's illustrator friend draws the real LuClara, with a flat-fee, transferable copyright assignment that includes the right to modify. Ask the attorney about protecting her face as a trademark.

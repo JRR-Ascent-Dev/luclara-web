@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Added (screenshots, Dec 8, 2026)
+- "Or add a screenshot" under the paste box: up to 4 screenshots for a long profile. The browser shrinks them, LuClara reads only the profile's words (photos ignored, never described), and the text lands in the paste box for the user to check before asking for a read. Reading screenshots doesn't use up a read; images are never stored or logged
+- New endpoint `/api/screenshot-text` (signed-in users with reads left only)
+
 ### Added ("What matters to me", Dec 5, 2026)
 - New page, What matters to me: the user taps who they are, what they're looking for, up to 5 things that matter most, their weekends, and their own soft Pause Points. All buttons, all optional, editable or clearable anytime
 - Every read now includes "How this lines up with you" when the user has filled it in (the engine already supported it)
