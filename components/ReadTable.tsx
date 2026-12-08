@@ -335,8 +335,11 @@ function ReadView({
       {read.linesUp.length > 0 && (
         <Section label={LABELS.linesUp} tone="plain" note={shortProfile ? WHAT_MATTERS.shortNote : undefined}>
           {read.linesUp.map((x, i) => (
-            <li key={i}>
-              <strong>{linesUpLabel[x.kind]}:</strong> {x.text}
+            <li key={i} className={styles.iconItem}>
+              <LinesUpIcon kind={x.kind} />
+              <span>
+                <strong>{linesUpLabel[x.kind]}:</strong> {x.text}
+              </span>
             </li>
           ))}
         </Section>
@@ -399,6 +402,41 @@ function ReadView({
         <p className={styles.small}>{AI_DISCLOSURE}</p>
       </div>
     </article>
+  );
+}
+
+// A check for what lines up, a question mark for what's worth asking (a
+// topic for hello, never a miss), a neutral arrow for what's different.
+// Never an X. The word label stays beside each icon.
+function LinesUpIcon({ kind }: { kind: Read["linesUp"][number]["kind"] }) {
+  const common = {
+    width: 22,
+    height: 22,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    strokeWidth: 2.4,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+    className: styles.icon,
+  };
+  if (kind === "lines_up")
+    return (
+      <svg {...common} stroke="#4f8a3c">
+        <path d="M4 12.5l5 5L20 6.5" />
+      </svg>
+    );
+  if (kind === "worth_asking")
+    return (
+      <svg {...common} stroke="var(--terracotta)">
+        <path d="M9 9a3 3 0 1 1 4.2 2.75c-.8.35-1.2 1-1.2 1.85V15" />
+        <path d="M12 19h.01" />
+      </svg>
+    );
+  return (
+    <svg {...common} stroke="var(--coffee-soft)">
+      <path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" />
+    </svg>
   );
 }
 
