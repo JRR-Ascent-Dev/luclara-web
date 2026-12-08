@@ -27,7 +27,7 @@ type Stage =
   | { kind: "paste" }
   | { kind: "check"; check: "short" | "cut_off" | "multiple"; message: string }
   | { kind: "reading" }
-  | { kind: "read"; read: Read }
+  | { kind: "read"; read: Read; shortProfile: boolean }
   | { kind: "stop"; message: string };
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
@@ -68,7 +68,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
       switch (data.status) {
         case "ok":
           setReads(data.readsRemaining);
-          setStage({ kind: "read", read: data.read });
+          setStage({ kind: "read", read: data.read, shortProfile: !!data.shortProfile });
           return;
         case "check":
           setStage({ kind: "check", check: data.check, message: data.message });
@@ -104,7 +104,13 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
         <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
       </div>
 
-      {stage.kind === "read" && <ReadView read={stage.read} onNew={() => startOver(false)} canReadAgain={reads > 0} invite={!hasWhatMatters} />}
+      {stage.kind === "read" && <ReadView
+          read={stage.read}
+          shortProfile={stage.shortProfile}
+          onNew={() => startOver(false)}
+          canReadAgain={reads > 0}
+          invite={!hasWhatMatters}
+        />}
 
       {stage.kind === "reading" && <Reading />}
 
@@ -305,11 +311,13 @@ function Reading() {
 // ---------------------------------------------------------------------
 function ReadView({
   read,
+  shortProfile,
   onNew,
   canReadAgain,
   invite,
 }: {
   read: Read;
+  shortProfile: boolean;
   onNew: () => void;
   canReadAgain: boolean;
   invite: boolean;
@@ -325,7 +333,7 @@ function ReadView({
       </p>
 
       {read.linesUp.length > 0 && (
-        <Section label={LABELS.linesUp} tone="plain">
+        <Section label={LABELS.linesUp} tone="plain" note={shortProfile ? WHAT_MATTERS.shortNote : undefined}>
           {read.linesUp.map((x, i) => (
             <li key={i}>
               <strong>{linesUpLabel[x.kind]}:</strong> {x.text}
@@ -392,10 +400,12 @@ function ReadView({
 function Section({
   label,
   tone,
+  note,
   children,
 }: {
   label: { warm: string; plain: string };
   tone: "green" | "amber" | "red" | "plain";
+  note?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -404,6 +414,7 @@ function Section({
         {label.warm} <span className={styles.sectionPlain}>{label.plain}</span>
       </h3>
       <ul className={styles.list}>{children}</ul>
+      {note && <p className={forms.hint}>{note}</p>}
     </section>
   );
 }

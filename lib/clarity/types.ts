@@ -56,7 +56,7 @@ export type ReadRequest = {
 };
 
 export type ReadResponse =
-  | { status: "ok"; read: Read; readsRemaining: number }
+  | { status: "ok"; read: Read; readsRemaining: number; shortProfile?: boolean }
   | { status: "check"; check: "short" | "cut_off" | "multiple"; message: string }
   | { status: "no_reads"; message: string }
   | { status: "invalid"; message: string }

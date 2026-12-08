@@ -137,6 +137,7 @@ export async function POST(request: Request) {
       const { data: after } = await supabase.rpc("get_my_status");
       return reply({
         status: "ok",
+        shortProfile: !!checked.shortProfile,
         read: { ...checked.read, bigSisTip },
         readsRemaining: (after as MyStatus | null)?.reads_remaining ?? Math.max(0, status.reads_remaining - 1),
       });
