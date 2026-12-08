@@ -270,3 +270,17 @@
   opacity: 0.45;
   cursor: default;
 }
+
+/* "How this lines up with you": icon in place of the bullet */
+.iconItem {
+  list-style: none;
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  margin-left: -1.3rem;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
