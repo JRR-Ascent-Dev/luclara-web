@@ -19,6 +19,7 @@ import {
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
+  SCREENSHOTS,
   WHAT_MATTERS,
   WHAT_TO_COPY,
 } from "@/lib/luclara/voice";
@@ -167,6 +168,8 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
             </span>
           </label>
 
+          <ScreenshotPicker onText={(t) => setText((prev) => (prev.trim() ? `${prev.trimEnd()}\n\n${t}` : t))} />
+
           <Details details={details} onChange={setDetails} />
 
           <WarmButton warm={LABELS.getRead.warm} plain={LABELS.getRead.plain} />
@@ -174,6 +177,99 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
             What you paste is read once and then thrown away. I don&rsquo;t keep it.
           </p>
         </form>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------
+// The second way in: screenshots. The browser shrinks each picture, the
+// server reads only the words, and the text lands in the paste box where
+// the user can check it before asking for a read.
+// ---------------------------------------------------------------------
+const MAX_SHOTS = 4;
+const MAX_SIDE = 2000;
+
+async function shrink(file: File): Promise<{ mediaType: "image/jpeg"; data: string }> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not read image"))), "image/jpeg", 0.85),
+  );
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+  return { mediaType: "image/jpeg", data: dataUrl.split(",")[1] ?? "" };
+}
+
+function ScreenshotPicker({ onText }: { onText: (text: string) => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  async function handle(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    setMessage(null);
+    if (files.length > MAX_SHOTS) {
+      setMessage({ ok: false, text: SCREENSHOTS.tooMany });
+      return;
+    }
+    setBusy(true);
+    try {
+      const images = await Promise.all(Array.from(files).map(shrink));
+      const res = await fetch("/api/screenshot-text", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ images }),
+      });
+      const data = (await res.json()) as { status: string; text?: string; message?: string };
+      if (data.status === "ok" && data.text) {
+        onText(data.text);
+        setMessage({ ok: true, text: SCREENSHOTS.done });
+      } else {
+        setMessage({ ok: false, text: data.message ?? SCREENSHOTS.failed });
+      }
+    } catch {
+      setMessage({ ok: false, text: SCREENSHOTS.failed });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className={styles.shots}>
+      <button
+        type="button"
+        className={forms.secondary}
+        onClick={() => inputRef.current?.click()}
+        disabled={busy}
+      >
+        {busy ? SCREENSHOTS.working : SCREENSHOTS.button}
+      </button>
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        onChange={(e) => {
+          handle(e.target.files);
+          e.target.value = "";
+        }}
+      />
+      <span className={forms.hint}>{SCREENSHOTS.hint}</span>
+      {message && (
+        <p className={message.ok ? forms.notice : forms.error} role="status">
+          {message.text}
+        </p>
       )}
     </div>
   );
