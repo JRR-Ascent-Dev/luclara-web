@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import Link from "next/link";
 import { createClient, type MyStatus } from "@/lib/supabase/server";
-import { FIRST_VISIT_GREETING, RETURN_GREETINGS, pick } from "@/lib/luclara/voice";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { FIRST_VISIT_GREETING, RETURN_GREETINGS, WHAT_MATTERS, pick } from "@/lib/luclara/voice";
 import { ReadTable } from "@/components/ReadTable";
 import styles from "../forms.module.css";
 
@@ -42,6 +43,14 @@ async function Table() {
     );
   }
 
+  // Has the user told LuClara what matters to them? Never blocks the page.
+  const { data: wm } = await createAdminClient()
+    .from("what_matters")
+    .select("user_id")
+    .eq("user_id", String(claims.claims.sub))
+    .maybeSingle();
+  const hasWhatMatters = !!wm;
+
   const firstVisit = !status.has_read_before;
   const reads = status.reads_remaining;
 
@@ -58,7 +67,15 @@ async function Table() {
         <h1 className={styles.heading}>{pick(RETURN_GREETINGS)}</h1>
       )}
 
-      <ReadTable initialReads={reads} />
+      {/* Nothing extra to fill in before the first read: value first, then the offer */}
+      {!firstVisit && (
+        <p className={styles.hint}>
+          {!hasWhatMatters && <>{WHAT_MATTERS.nudge} </>}
+          <Link href="/what-matters">{WHAT_MATTERS.link}</Link>
+        </p>
+      )}
+
+      <ReadTable initialReads={reads} hasWhatMatters={hasWhatMatters} />
 
       <div className={styles.footerRow}>
         <span className={styles.hint}>Signed in as {String(claims.claims.email ?? "")}</span>

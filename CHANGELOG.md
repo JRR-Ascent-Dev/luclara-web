@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Added ("What matters to me", Dec 5, 2026)
+- New page, What matters to me: the user taps who they are, what they're looking for, up to 5 things that matter most, their weekends, and their own soft Pause Points. All buttons, all optional, editable or clearable anytime
+- Every read now includes "How this lines up with you" when the user has filled it in (the engine already supported it)
+- Link from the kitchen table, with a gentle nudge until it's filled in
+- Migration 0004: `what_matters` table (one row per user, server access only, deleted with the account)
+
 ### Changed (tuning pass 1, prompt version 2026-12-03.1, pending review)
 - Her philosophy and outlook open the prompt (tuning notes 3, 10)
 - "Your move": one small next step in every read, with optional courage lines and the choice handed back to the user (note 9)
