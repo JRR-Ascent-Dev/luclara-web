@@ -21,6 +21,7 @@ import {
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
+  HOW_IT_WORKS,
   TOUCH_HOW_TO,
   SCREENSHOTS,
   WHAT_MATTERS,
@@ -44,6 +45,11 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
   const [stage, setStage] = useState<Stage>({ kind: "paste" });
   const voice = useVoice();
   const [readingLine, setReadingLine] = useState(0);
+  const secondLine = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stopThinking = () => {
+    if (secondLine.current) clearTimeout(secondLine.current);
+    secondLine.current = null;
+  };
   const [error, setError] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLTextAreaElement>(null);
@@ -67,6 +73,9 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
     const line = Math.floor(Math.random() * LOADING_LINES.length);
     setReadingLine(line);
     voice.play(CLIPS.reading[line]);
+    // A second, different line about 10 seconds in, if she's still reading
+    stopThinking();
+    secondLine.current = setTimeout(() => voice.play(CLIPS.reading[(line + 2) % CLIPS.reading.length]), 10_000);
     setStage({ kind: "reading" });
     try {
       const res = await fetch("/api/read", {
@@ -75,6 +84,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
         body: JSON.stringify({ text, details, confirmed }),
       });
       const data = (await res.json()) as ReadResponse;
+      stopThinking();
       switch (data.status) {
         case "ok":
           setReads(data.readsRemaining);
@@ -97,6 +107,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
           if (!data.message || data.message === SIDEWAYS) voice.play(CLIPS.sideways);
       }
     } catch {
+      stopThinking();
       setError(SIDEWAYS);
       setStage({ kind: "paste" });
       voice.play(CLIPS.sideways);
@@ -115,11 +126,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
 
   return (
     <div ref={topRef} className={styles.anchor}>
-      <div className={styles.statRow}>
-        <div className={forms.stat}>
-          <span className={forms.statNumber}>{reads}</span>
-          <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
-        </div>
+      <div className={styles.soundRow}>
         <SoundToggle />
       </div>
 
@@ -130,6 +137,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
           onNew={() => startOver(false)}
           canReadAgain={reads > 0}
           invite={!hasWhatMatters}
+          reads={reads}
         />}
 
       {stage.kind === "reading" && <Reading start={readingLine} />}
@@ -161,6 +169,19 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
           }}
         >
           {error && <p className={forms.error} role="alert">{error}</p>}
+
+          <section className={styles.steps} aria-label={HOW_IT_WORKS.heading}>
+            <h2 className={styles.stepsHeading}>{HOW_IT_WORKS.heading}</h2>
+            <ol className={styles.stepsList}>
+              {HOW_IT_WORKS.steps.map((step, i) => (
+                <li key={step} className={styles.stepItem}>
+                  <span className={styles.stepNumber} aria-hidden="true">{i + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+            <p className={styles.cheer}>{HOW_IT_WORKS.cheer}</p>
+          </section>
 
           <aside className={styles.howTo} aria-label={WHAT_TO_COPY.heading}>
             <p className={styles.howToHeading}>{WHAT_TO_COPY.heading}</p>
@@ -198,6 +219,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
           </p>
         </form>
       )}
+      {stage.kind !== "read" && <ReadsLeft reads={reads} />}
     </div>
   );
 }
@@ -532,13 +554,14 @@ function Reading({ start = 0 }: { start?: number }) {
 // ---------------------------------------------------------------------
 // Here's My Read (Results Structure ADR), top to bottom
 // ---------------------------------------------------------------------
-function ReadView({
+export function ReadView({
   read,
   feelClip,
   shortProfile,
   onNew,
   canReadAgain,
   invite,
+  reads,
 }: {
   read: Read;
   feelClip: string;
@@ -546,6 +569,7 @@ function ReadView({
   onNew: () => void;
   canReadAgain: boolean;
   invite: boolean;
+  reads: number;
 }) {
   const linesUpLabel = { lines_up: "Lines up", worth_asking: "Not mentioned, worth asking", different: "Different" };
   return (
@@ -553,13 +577,21 @@ function ReadView({
       <h2 className={styles.readHeading}>{READ_HEADING}</h2>
       <p className={styles.first}>{read.firstImpression}</p>
 
-      <p className={styles.feel}>
-        My overall feel: <strong>{read.overallFeel}.</strong> {GUT_QUESTION}
-        <HearButton src={feelClip} />
-      </p>
+      <div className={styles.feel}>
+        <p>
+          My overall feel: <strong>{read.overallFeel}.</strong> {GUT_QUESTION}
+        </p>
+        <div className={styles.hearRow}>
+          <HearButton src={feelClip} />
+        </div>
+      </div>
 
       {read.linesUp.length > 0 && (
-        <Section label={LABELS.linesUp} tone="plain" note={shortProfile ? WHAT_MATTERS.shortNote : undefined}>
+        <Section
+          label={LABELS.linesUp}
+          tone="plain"
+          action={<Link href="/what-matters" className={styles.headerLink}>{WHAT_MATTERS.change}</Link>}
+        >
           {read.linesUp.map((x, i) => (
             <li key={i} className={styles.iconItem}>
               <LinesUpIcon kind={x.kind} />
@@ -568,12 +600,13 @@ function ReadView({
               </span>
             </li>
           ))}
+          {shortProfile && (
+            <li className={`${styles.iconItem} ${styles.noteItem}`}>
+              <ArrowIcon />
+              <span>{WHAT_MATTERS.shortNote}</span>
+            </li>
+          )}
         </Section>
-      )}
-      {read.linesUp.length > 0 && (
-        <p className={forms.hint}>
-          <Link href="/what-matters">{WHAT_MATTERS.change}</Link>
-        </p>
       )}
 
       <Section label={LABELS.brightSpots} tone="green">
@@ -604,23 +637,26 @@ function ReadView({
 
       {read.yourMove && (
         <section className={styles.yourMove}>
-          <h3 className={styles.sectionHeading}>
-            {LABELS.yourMove.warm} <span className={styles.sectionPlain}>{LABELS.yourMove.plain}</span>
-          </h3>
-          <p>{read.yourMove.replace(/^your move:\s*/i, "")}</p>
+          <h3 className={styles.sectionHeading}>{LABELS.yourMove.warm}</h3>
+          <div className={styles.sectionSub}>
+            <span className={styles.sectionPlain}>{LABELS.yourMove.plain}</span>
+          </div>
+          <p>{capitalize(read.yourMove.replace(/^your move:\s*/i, ""))}</p>
         </section>
       )}
 
-      <p className={styles.signOff}>
-        {SIGN_OFF}
+      <p className={styles.signOff}>{SIGN_OFF}</p>
+      <div className={styles.hearRow}>
         <HearButton src={CLIPS.signOff} />
-      </p>
+      </div>
       {/* Value first, then the invitation: offered after a read, never before the first one */}
       {invite && (
         <p className={forms.hint}>
           {WHAT_MATTERS.invite} <Link href="/what-matters">{WHAT_MATTERS.inviteLink}</Link>
         </p>
       )}
+
+      <ReadsLeft reads={reads} />
 
       <div className={styles.readFooter}>
         {canReadAgain && <button type="button" className={forms.button} onClick={onNew}>
@@ -672,21 +708,41 @@ function LinesUpIcon({ kind }: { kind: Read["linesUp"][number]["kind"] }) {
 function Section({
   label,
   tone,
-  note,
+  action,
   children,
 }: {
   label: { warm: string; plain: string };
   tone: "green" | "amber" | "red" | "plain";
-  note?: string;
+  action?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <section className={`${styles.section} ${styles[tone]}`}>
-      <h3 className={styles.sectionHeading}>
-        {label.warm} <span className={styles.sectionPlain}>{label.plain}</span>
-      </h3>
+      <h3 className={styles.sectionHeading}>{label.warm}</h3>
+      <div className={styles.sectionSub}>
+        <span className={styles.sectionPlain}>{label.plain}</span>
+        {action}
+      </div>
       <ul className={styles.list}>{children}</ul>
-      {note && <p className={forms.hint}>{note}</p>}
     </section>
+  );
+}
+
+function ReadsLeft({ reads }: { reads: number }) {
+  return (
+    <div className={forms.stat}>
+      <span className={forms.statNumber}>{reads}</span>
+      <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
+    </div>
+  );
+}
+
+const capitalize = (t: string) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+
+function ArrowIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--coffee-soft)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={styles.icon}>
+      <path d="M5 12h13M13 7l5 5-5 5" />
+    </svg>
   );
 }

@@ -69,8 +69,14 @@
 }
 
 .signin {
-  color: var(--terracotta);
-  font-weight: 600;
+  color: var(--coffee);
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid #b9a48c;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  box-shadow: 0 1px 3px rgba(74, 52, 38, 0.15);
+  text-decoration: none;
 }
 
 .soon:hover,

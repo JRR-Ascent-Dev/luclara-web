@@ -5,7 +5,7 @@ export const FIRST_VISIT_GREETING = {
   heading: "Well, hello. Come on in and sit down.",
   body: [
     "The coffee's already poured. I'm LuClara.",
-    "Here's how this works: you've found someone's profile and you're wondering what's really behind it. Copy what they wrote, paste it here, and slide it across the table. I'll read it (twice, usually) and tell you what I see. The good, the questionable, and what I'd want to know more about.",
+    "You've found someone's profile and you're wondering what's really behind it. Show me what they wrote, and I'll read it (twice, usually) and tell you what I see. The good, the questionable, and what I'd want to know more about.",
     "I don't know them, and I won't pretend to. But I've read a lot of these, and I'll always give it to you straight.",
   ],
 };
@@ -96,6 +96,17 @@ export const SHORT_PROFILE_TIP =
 
 // What to copy: shown beside the paste box (UI Guidelines ADR: picture-based
 // per-site hints come later; this plain version works on every site)
+// Always shown above "What to copy": the routine, in three steps
+export const HOW_IT_WORKS = {
+  heading: "Here's how this works",
+  steps: [
+    "Find a profile you're curious about in your dating app.",
+    "Copy what they wrote, or take a screenshot. The box below shows what to copy.",
+    "Paste it here and tap \"Slide it across the table.\" In about 20 seconds, I'll tell you what I see.",
+  ],
+  cheer: "Easy peasy, lemon squeezy!",
+};
+
 export const WHAT_TO_COPY = {
   heading: "What to copy",
   include: [
@@ -166,6 +177,11 @@ export const SCREENSHOTS = {
   failed: "Something went sideways reading that. It's not you. Try again, or copy and paste the words instead.",
   noReads: "You're out of reads for now, so I'll hold off on reading screenshots.",
 };
+
+// ---------------------------------------------------------------------
+// Her mantra (Persona ADR), shown under her name at the kitchen table
+// ---------------------------------------------------------------------
+export const MANTRA = "You've got to make contact before you can connect.";
 
 // ---------------------------------------------------------------------
 // Sound (Milestone 4: her voice)

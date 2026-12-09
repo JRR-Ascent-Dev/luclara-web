@@ -4,9 +4,10 @@
   gap: 0.4rem;
   min-height: 44px;
   padding: 0.3rem 0.9rem;
-  border: 1.5px solid var(--line);
+  border: 2px solid #b9a48c;
   border-radius: 999px;
   background: #fff;
+  box-shadow: 0 1px 3px rgba(74, 52, 38, 0.15);
   color: var(--coffee);
   font: inherit;
   font-size: 0.9rem;
@@ -19,15 +20,17 @@
 }
 
 .hear {
+  font-style: normal;
+  font-family: var(--sans);
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   min-height: 40px;
-  margin-left: 0.4rem;
-  padding: 0.2rem 0.75rem;
-  border: 1.5px solid var(--terracotta);
+  padding: 0.2rem 0.85rem;
+  border: 2px solid var(--terracotta);
   border-radius: 999px;
-  background: transparent;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(74, 52, 38, 0.15);
   color: var(--terracotta);
   font: inherit;
   font-size: 0.85rem;

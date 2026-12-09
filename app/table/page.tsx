@@ -1,11 +1,10 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import Link from "next/link";
 import { Brand } from "@/components/Brand";
 import { createClient, type MyStatus } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { FIRST_VISIT_GREETING, RETURN_GREETINGS, WHAT_MATTERS } from "@/lib/luclara/voice";
+import { FIRST_VISIT_GREETING, RETURN_GREETINGS } from "@/lib/luclara/voice";
 import { CLIPS } from "@/lib/luclara/clips";
 import { SpokenLine, VoiceProvider } from "@/components/Voice";
 import { ReadTable } from "@/components/ReadTable";
@@ -18,7 +17,7 @@ export default function TablePage() {
   return (
     <main className={styles.main}>
       <section className={`${styles.card} ${styles.wide}`}>
-        <Brand />
+        <Brand variant="table" />
         <Suspense fallback={<p className={styles.sub}>Pouring the coffee…</p>}>
           <Table />
         </Suspense>
@@ -65,7 +64,7 @@ async function Table() {
     <VoiceProvider>
       <div className={styles.welcome}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/luclara-face-256.png" alt="LuClara" width={88} height={88} className={styles.welcomeFace} />
+        <img src="/brand/luclara-face-256.png" alt="LuClara" width={150} height={150} className={styles.welcomeFace} />
         <h1 className={styles.heading}>{greeting}</h1>
       </div>
       <SpokenLine src={greetingClip} />
@@ -74,13 +73,6 @@ async function Table() {
           <p key={p} className={styles.paragraph}>{p}</p>
         ))}
 
-      {/* Nothing extra to fill in before the first read: value first, then the offer */}
-      {!firstVisit && (
-        <p className={styles.hint}>
-          {!hasWhatMatters && <>{WHAT_MATTERS.nudge} </>}
-          <Link href="/what-matters">{WHAT_MATTERS.link}</Link>
-        </p>
-      )}
 
       <ReadTable initialReads={reads} hasWhatMatters={hasWhatMatters} />
 

@@ -66,3 +66,10 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 - The choice is remembered on that device, so it never has to be set twice.
 - Default: On. Clips only start after the person taps something (browsers block sound before that anyway), so nobody gets surprised on page load.
 - Turning sound off mid-clip stops it at once.
+
+## Next clip to record: A0033 (Jim, Dec 9)
+
+- Script: "There you go! Easy peasy, lemon squeezy." (Jim: humor and a sense of success; the written line under step 3 stays "Easy peasy, lemon squeezy!" since people read it before acting)
+- Delivery: bright, playful, a little sing-song.
+- Plays the instant someone taps "Slide it across the table," before her thinking lines. Sequence: A0033 at the tap, a thinking line a few seconds later, a second thinking line around 15 seconds in, then her spoken overall feel when the read appears.
+- Wire it up once the clip is recorded and mastered (add it to the Voice Clip Script sheet and lib/luclara/clips.ts).

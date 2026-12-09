@@ -54,9 +54,10 @@
   font-size: 0.95rem;
   min-height: 48px;
   padding: 0.5rem 0.95rem;
-  border: 1.5px solid var(--line);
+  border: 2px solid #b9a48c;
   border-radius: 999px;
   background: #fff;
+  box-shadow: 0 1px 3px rgba(74, 52, 38, 0.15);
   color: var(--coffee);
   cursor: pointer;
 }
@@ -191,6 +192,7 @@
 
 .sectionPlain {
   display: block;
+  flex: 1 1 auto;
   font-family: var(--sans);
   font-size: 0.9rem;
   font-weight: 400;
@@ -369,4 +371,85 @@
   justify-content: space-between;
   gap: 0.75rem;
   flex-wrap: wrap;
+}
+
+/* Sound switch, top right */
+.soundRow {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.5rem 0 1rem;
+}
+
+/* Under a section's title: the plain line, with an optional link far right */
+.sectionSub {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: -0.3rem 0 0.5rem;
+}
+
+.headerLink {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  white-space: nowrap;
+}
+
+.hearRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.4rem;
+}
+
+.noteItem {
+  color: var(--coffee-soft);
+  font-size: 0.95rem;
+}
+
+/* "Here's how this works": the routine in three steps */
+.steps {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.stepsHeading {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.stepsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.stepItem {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: var(--cream);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.cheer {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--terracotta);
+  margin: 0.6rem 0 0 2.8rem;
 }
