@@ -104,6 +104,7 @@ export const HOW_IT_WORKS = {
     "Copy what they wrote, or take a screenshot. The box below shows what to copy.",
     "Paste it here and tap \"Slide it across the table.\" In about 20 seconds, I'll tell you what I see.",
   ],
+  cheer: "Easy peasy, lemon squeezy!",
 };
 
 export const WHAT_TO_COPY = {

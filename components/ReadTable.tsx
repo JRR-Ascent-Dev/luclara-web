@@ -180,6 +180,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
                 </li>
               ))}
             </ol>
+            <p className={styles.cheer}>{HOW_IT_WORKS.cheer}</p>
           </section>
 
           <aside className={styles.howTo} aria-label={WHAT_TO_COPY.heading}>
