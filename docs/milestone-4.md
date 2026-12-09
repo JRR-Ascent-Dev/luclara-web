@@ -69,7 +69,7 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 
 ## Next clip to record: A0033 (Jim, Dec 9)
 
-- Script: "Easy peasy, lemon squeezy!"
+- Script: "There you go! Easy peasy, lemon squeezy." (Jim: humor and a sense of success; the written line under step 3 stays "Easy peasy, lemon squeezy!" since people read it before acting)
 - Delivery: bright, playful, a little sing-song.
 - Plays the instant someone taps "Slide it across the table," before her thinking lines. Sequence: A0033 at the tap, a thinking line a few seconds later, a second thinking line around 15 seconds in, then her spoken overall feel when the read appears.
 - Wire it up once the clip is recorded and mastered (add it to the Voice Clip Script sheet and lib/luclara/clips.ts).
