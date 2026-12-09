@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -36,7 +37,7 @@ export default function LoginPage() {
   return (
     <main className={styles.main}>
       <section className={styles.card}>
-        <Link href="/" className={styles.brand}>LuClara</Link>
+        <Brand />
         <h1 className={styles.heading}>Welcome back.</h1>
         <p className={styles.sub}>Sign in and come sit down.</p>
         <LinkErrorNotice />

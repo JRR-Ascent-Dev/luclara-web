@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { WarmButton } from "@/components/WarmButton";
@@ -34,7 +35,7 @@ export default function ForgotPasswordPage() {
   return (
     <main className={styles.main}>
       <section className={styles.card}>
-        <Link href="/" className={styles.brand}>LuClara</Link>
+        <Brand />
 
         {sentTo ? (
           <>

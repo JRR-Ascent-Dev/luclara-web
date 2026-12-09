@@ -307,3 +307,57 @@
   font-size: 0.9rem;
   color: var(--coffee-soft);
 }
+
+/* Her face while she reads */
+.readingFace {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #fff;
+  object-fit: cover;
+  animation: lean 3s ease-in-out infinite;
+}
+
+@keyframes lean {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .readingFace { animation: none; }
+}
+
+/* "On a tablet or phone?" folded how-to */
+.touch {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+.touchSummary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--terracotta);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.touchSteps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.touchStep {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.touchIcon {
+  flex-shrink: 0;
+}

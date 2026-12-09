@@ -17,9 +17,13 @@
   box-shadow: 0 10px 30px rgba(74, 52, 38, 0.08);
 }
 
-.mug {
-  font-size: 3rem;
-  line-height: 1;
+.face {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  background: #fff;
+  object-fit: cover;
   margin-bottom: 1.25rem;
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -51,7 +52,7 @@ export default function ResetPasswordPage() {
   return (
     <main className={styles.main}>
       <section className={styles.card}>
-        <Link href="/" className={styles.brand}>LuClara</Link>
+        <Brand />
         <h1 className={styles.heading}>Choose a new password.</h1>
         <p className={styles.sub}>Something you&rsquo;ll remember, that nobody else would guess.</p>
 

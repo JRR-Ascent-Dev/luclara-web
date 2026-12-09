@@ -21,7 +21,9 @@
 }
 
 .brand {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--serif);
   font-size: 1.4rem;
   font-weight: 600;
@@ -193,4 +195,35 @@
   .card {
     padding: 1.75rem 1.25rem;
   }
+}
+
+.brandFace {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #fff;
+  object-fit: cover;
+}
+
+/* Her face beside the kitchen-table greeting */
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.welcomeFace {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  background: #fff;
+  object-fit: cover;
+}
+
+.welcome .heading {
+  margin-bottom: 0;
 }
