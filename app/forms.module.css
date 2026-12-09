@@ -115,12 +115,23 @@
 
 .secondary {
   font: inherit;
+  font-weight: 700;
   cursor: pointer;
-  background: transparent;
+  background: #fff;
   color: var(--coffee);
-  border: 1.5px solid var(--line);
+  border: 2px solid #b9a48c;
   border-radius: 12px;
   padding: 0.6rem 1rem;
+  min-height: 44px;
+  box-shadow: 0 1px 3px rgba(74, 52, 38, 0.15);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.secondary:hover {
+  border-color: var(--terracotta);
 }
 
 .error {
@@ -226,4 +237,28 @@
 
 .welcome .heading {
   margin-bottom: 0;
+}
+
+.brandRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  text-decoration: none;
+  color: var(--coffee);
+  margin-bottom: 1.25rem;
+}
+
+.brandRightName {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.brandRightMantra {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--coffee-soft);
 }

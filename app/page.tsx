@@ -8,7 +8,7 @@ export default function Home() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/luclara-face-256.png" alt="LuClara" width={140} height={140} className={styles.face} />
         <h1 className={styles.name}>LuClara</h1>
-        <p className={styles.tagline}>Seasoned, wise, and always has your back.</p>
+        <p className={styles.tagline}>Your &ldquo;Big Sis&rdquo; &ndash; seasoned, wise, and always has your back.</p>
 
         <p className={styles.greeting}>
           Well, hello. Come on in and sit down.
@@ -25,7 +25,7 @@ export default function Home() {
         </div>
 
         <p className={styles.footer}>
-          &copy; 2026 LuClara Technology LLC
+          &copy; 2026 LuClara Technology LLC. All Rights Reserved.
         </p>
       </section>
     </main>

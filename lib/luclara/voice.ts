@@ -168,6 +168,11 @@ export const SCREENSHOTS = {
 };
 
 // ---------------------------------------------------------------------
+// Her mantra (Persona ADR), shown under her name at the kitchen table
+// ---------------------------------------------------------------------
+export const MANTRA = "You've got to make contact before you can connect.";
+
+// ---------------------------------------------------------------------
 // Sound (Milestone 4: her voice)
 // ---------------------------------------------------------------------
 export const SOUND = {

@@ -25,11 +25,15 @@ const KEY = "luclara.sound";
 export function VoiceProvider({ children }: { children: React.ReactNode }) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [enabled, setEnabledState] = useState(true);
+  const enabledRef = useRef(true);
 
   // Remembered choice (device storage can be unavailable: default to on)
   useEffect(() => {
     try {
-      if (localStorage.getItem(KEY) === "off") setEnabledState(false);
+      if (localStorage.getItem(KEY) === "off") {
+        enabledRef.current = false;
+        setEnabledState(false);
+      }
     } catch {}
   }, []);
 
@@ -43,6 +47,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
 
   const setEnabled = useCallback(
     (on: boolean) => {
+      enabledRef.current = on;
       setEnabledState(on);
       if (!on) stop();
       try {
@@ -54,7 +59,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
 
   const play = useCallback(
     async (src: string) => {
-      if (!enabled) return false;
+      if (!enabledRef.current) return false;
       if (!audio.current) audio.current = new Audio();
       const a = audio.current;
       a.pause();
@@ -66,7 +71,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
         return false; // blocked until the person taps something
       }
     },
-    [enabled],
+    [],
   );
 
   return <VoiceContext.Provider value={{ enabled, setEnabled, play, stop }}>{children}</VoiceContext.Provider>;
@@ -106,23 +111,35 @@ export function HearButton({ src, label = SOUND.hear }: { src: string; label?: s
   );
 }
 
-// Plays a clip when it first appears; if the browser blocks it (no tap
-// yet on this page), shows the Hear button instead.
-export function SpokenLine({ src, children }: { src: string; children?: React.ReactNode }) {
-  const { enabled, play } = useVoice();
-  const [blocked, setBlocked] = useState(false);
+// Plays a clip when the page appears. Browsers hold sound until the person
+// first taps or types on the page, so if it's blocked she says it on that
+// first touch instead: you touch the table, she says hello.
+export function SpokenLine({ src }: { src: string }) {
+  const { play } = useVoice();
   const tried = useRef(false);
   useEffect(() => {
-    if (!enabled || tried.current) return;
+    if (tried.current) return;
     tried.current = true;
-    play(src).then((ok) => setBlocked(!ok));
-  }, [enabled, play, src]);
-  return (
-    <>
-      {children}
-      {enabled && blocked && <HearButton src={src} />}
-    </>
-  );
+    let done = false;
+    const onFirstTouch = () => {
+      if (done) return;
+      done = true;
+      cleanup();
+      play(src);
+    };
+    // Bubble phase: a tap on "Sound: Off" has already switched sound off
+    const cleanup = () => {
+      document.removeEventListener("click", onFirstTouch);
+      document.removeEventListener("keydown", onFirstTouch);
+    };
+    play(src).then((ok) => {
+      if (ok) return;
+      document.addEventListener("click", onFirstTouch);
+      document.addEventListener("keydown", onFirstTouch);
+    });
+    return cleanup;
+  }, [play, src]);
+  return null;
 }
 
 function SpeakerIcon({ on }: { on: boolean }) {
