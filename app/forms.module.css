@@ -221,13 +221,20 @@
 .welcome {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .welcome {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 .welcomeFace {
-  width: 88px;
-  height: 88px;
+  width: 150px;
+  height: 150px;
   flex-shrink: 0;
   border-radius: 50%;
   border: 3px solid var(--line);

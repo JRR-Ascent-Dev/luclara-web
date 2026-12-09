@@ -407,3 +407,41 @@
   color: var(--coffee-soft);
   font-size: 0.95rem;
 }
+
+/* "Here's how this works": the routine in three steps */
+.steps {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.stepsHeading {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.stepsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.stepItem {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: var(--cream);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}

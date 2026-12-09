@@ -21,6 +21,7 @@ import {
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
+  HOW_IT_WORKS,
   TOUCH_HOW_TO,
   SCREENSHOTS,
   WHAT_MATTERS,
@@ -168,6 +169,18 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
           }}
         >
           {error && <p className={forms.error} role="alert">{error}</p>}
+
+          <section className={styles.steps} aria-label={HOW_IT_WORKS.heading}>
+            <h2 className={styles.stepsHeading}>{HOW_IT_WORKS.heading}</h2>
+            <ol className={styles.stepsList}>
+              {HOW_IT_WORKS.steps.map((step, i) => (
+                <li key={step} className={styles.stepItem}>
+                  <span className={styles.stepNumber} aria-hidden="true">{i + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
 
           <aside className={styles.howTo} aria-label={WHAT_TO_COPY.heading}>
             <p className={styles.howToHeading}>{WHAT_TO_COPY.heading}</p>

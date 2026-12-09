@@ -64,7 +64,7 @@ async function Table() {
     <VoiceProvider>
       <div className={styles.welcome}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/luclara-face-256.png" alt="LuClara" width={88} height={88} className={styles.welcomeFace} />
+        <img src="/brand/luclara-face-256.png" alt="LuClara" width={150} height={150} className={styles.welcomeFace} />
         <h1 className={styles.heading}>{greeting}</h1>
       </div>
       <SpokenLine src={greetingClip} />
