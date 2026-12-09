@@ -361,3 +361,12 @@
 .touchIcon {
   flex-shrink: 0;
 }
+
+/* Reads count beside the Sound switch */
+.statRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}

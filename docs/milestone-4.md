@@ -14,8 +14,8 @@ Collected as ideas come up; worked through after the tuning pass.
 
 ## Her voice (static clips only in V1)
 - [ ] Iconic sign-on sting, candidate: "Coffee's on. Who caught your eye?" (Persona ADR addendum needed; audition in candidate voices)
-- [ ] First-visit greeting clip (names herself and says she's an AI), return greetings, sign-off
-- [ ] **Spoken overall feel (Jim, Dec 3):** a small set of pre-recorded clips, chosen by the code to match each read, so she speaks her own verdict at no per-read cost:
+- [x] First-visit greeting clip (names herself and says she's an AI), return greetings that match the words on screen, thinking-out-loud lines while she reads, sign-off, paste checks and the "sideways" line (Dec 9)
+- [x] **Spoken overall feel (Jim, Dec 3; built Dec 9):** a small set of pre-recorded clips, chosen by the code to match each read, so she speaks her own verdict at no per-read cost:
   - "Here's my overall feel: she's / he's / they're worth a conversation. What does your gut say?"
   - "Here's my overall feel: I'd proceed with curiosity on this one. What does your gut say?"
   - "Here's my overall feel: I'd go slow with this one. What does your gut say?" (calmer delivery, no smile)
@@ -60,7 +60,7 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 - File names: `LuClara-Audio-A0001-06.mp3` (clip ID + version). New versions get new names, so browsers never play a stale copy.
 - Sarah is not exclusive to LuClara. A custom-designed voice is a possible V2 upgrade.
 
-## Sound on/off (Jim, Dec 4, 2026)
+## Sound on/off (Jim, Dec 4, 2026; built Dec 9)
 
 - Speaker button with a text label ("Sound: On" / "Sound: Off"), always visible near the read area, large tap target. No icon-only mystery button.
 - The choice is remembered on that device, so it never has to be set twice.

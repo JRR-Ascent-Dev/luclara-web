@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { CLIPS, overallFeelClip } from "@/lib/luclara/clips";
+import { HearButton, SoundToggle, useVoice } from "./Voice";
 import { useEffect, useRef, useState } from "react";
 import forms from "@/app/forms.module.css";
 import styles from "./ReadTable.module.css";
@@ -40,6 +42,8 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
   const [text, setText] = useState("");
   const [details, setDetails] = useState<ProfileDetails>({});
   const [stage, setStage] = useState<Stage>({ kind: "paste" });
+  const voice = useVoice();
+  const [readingLine, setReadingLine] = useState(0);
   const [error, setError] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLTextAreaElement>(null);
@@ -59,6 +63,10 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
 
   async function send(confirmed: boolean) {
     setError("");
+    // She thinks out loud while she reads; the line on screen matches
+    const line = Math.floor(Math.random() * LOADING_LINES.length);
+    setReadingLine(line);
+    voice.play(CLIPS.reading[line]);
     setStage({ kind: "reading" });
     try {
       const res = await fetch("/api/read", {
@@ -71,9 +79,13 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
         case "ok":
           setReads(data.readsRemaining);
           setStage({ kind: "read", read: data.read, shortProfile: !!data.shortProfile });
+          voice.play(overallFeelClip(data.read.overallFeel, details.from));
           return;
         case "check":
           setStage({ kind: "check", check: data.check, message: data.message });
+          voice.play(
+            data.check === "short" ? CLIPS.checkShort : data.check === "cut_off" ? CLIPS.checkCutOff : CLIPS.checkMultiple,
+          );
           return;
         case "no_reads":
           setReads(0);
@@ -82,10 +94,12 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
         default:
           setError(data.message || SIDEWAYS);
           setStage({ kind: "paste" });
+          if (!data.message || data.message === SIDEWAYS) voice.play(CLIPS.sideways);
       }
     } catch {
       setError(SIDEWAYS);
       setStage({ kind: "paste" });
+      voice.play(CLIPS.sideways);
     }
   }
 
@@ -101,20 +115,24 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
 
   return (
     <div ref={topRef} className={styles.anchor}>
-      <div className={forms.stat}>
-        <span className={forms.statNumber}>{reads}</span>
-        <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
+      <div className={styles.statRow}>
+        <div className={forms.stat}>
+          <span className={forms.statNumber}>{reads}</span>
+          <span>{reads === 1 ? "read" : "reads"} waiting for you</span>
+        </div>
+        <SoundToggle />
       </div>
 
       {stage.kind === "read" && <ReadView
           read={stage.read}
+          feelClip={overallFeelClip(stage.read.overallFeel, details.from)}
           shortProfile={stage.shortProfile}
           onNew={() => startOver(false)}
           canReadAgain={reads > 0}
           invite={!hasWhatMatters}
         />}
 
-      {stage.kind === "reading" && <Reading />}
+      {stage.kind === "reading" && <Reading start={readingLine} />}
 
       {stage.kind === "check" && (
         <div className={styles.check} role="alert">
@@ -495,8 +513,8 @@ function Choices({
 // ---------------------------------------------------------------------
 // While LuClara reads: rotating lines (Kitchen Table criterion)
 // ---------------------------------------------------------------------
-function Reading() {
-  const [i, setI] = useState(0);
+function Reading({ start = 0 }: { start?: number }) {
+  const [i, setI] = useState(start);
   useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % LOADING_LINES.length), 3000);
     return () => clearInterval(t);
@@ -516,12 +534,14 @@ function Reading() {
 // ---------------------------------------------------------------------
 function ReadView({
   read,
+  feelClip,
   shortProfile,
   onNew,
   canReadAgain,
   invite,
 }: {
   read: Read;
+  feelClip: string;
   shortProfile: boolean;
   onNew: () => void;
   canReadAgain: boolean;
@@ -535,6 +555,7 @@ function ReadView({
 
       <p className={styles.feel}>
         My overall feel: <strong>{read.overallFeel}.</strong> {GUT_QUESTION}
+        <HearButton src={feelClip} />
       </p>
 
       {read.linesUp.length > 0 && (
@@ -590,7 +611,10 @@ function ReadView({
         </section>
       )}
 
-      <p className={styles.signOff}>{SIGN_OFF}</p>
+      <p className={styles.signOff}>
+        {SIGN_OFF}
+        <HearButton src={CLIPS.signOff} />
+      </p>
       {/* Value first, then the invitation: offered after a read, never before the first one */}
       {invite && (
         <p className={forms.hint}>

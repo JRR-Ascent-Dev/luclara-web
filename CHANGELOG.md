@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Added (her voice, Milestone 4 part 2, Dec 9, 2026)
+- LuClara speaks: first-visit introduction (including that she's an AI), return greetings matching the words on screen, a thinking-out-loud line as she starts reading, her spoken overall feel ("she's / he's / they're worth a conversation", "proceed with curiosity", "go slow"), paste checks and the "sideways" line
+- Sound: On / Off switch beside the reads count, remembered on each device; turning it off stops her mid-sentence
+- "Hear her" buttons beside the overall feel and the sign-off, and beside the greeting when the browser holds sound until the first tap
+- 32 mastered clips in `public/audio/` (voice "Sarah", ElevenLabs paid plan), listed in `lib/luclara/clips.ts`
+
 ### Added (screenshots, Dec 8, 2026)
 - "Or add a screenshot" under the paste box: up to 4 screenshots for a long profile. The browser shrinks them, LuClara reads only the profile's words (photos ignored, never described), and the text lands in the paste box for the user to check before asking for a read. Reading screenshots doesn't use up a read; images are never stored or logged
 - New endpoint `/api/screenshot-text` (signed-in users with reads left only)
