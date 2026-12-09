@@ -166,3 +166,12 @@ export const SCREENSHOTS = {
   failed: "Something went sideways reading that. It's not you. Try again, or copy and paste the words instead.",
   noReads: "You're out of reads for now, so I'll hold off on reading screenshots.",
 };
+
+// ---------------------------------------------------------------------
+// Sound (Milestone 4: her voice)
+// ---------------------------------------------------------------------
+export const SOUND = {
+  on: "Sound: On",
+  off: "Sound: Off",
+  hear: "Hear her",
+};

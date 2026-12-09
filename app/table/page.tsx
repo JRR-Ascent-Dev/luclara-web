@@ -5,7 +5,9 @@ import Link from "next/link";
 import { Brand } from "@/components/Brand";
 import { createClient, type MyStatus } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { FIRST_VISIT_GREETING, RETURN_GREETINGS, WHAT_MATTERS, pick } from "@/lib/luclara/voice";
+import { FIRST_VISIT_GREETING, RETURN_GREETINGS, WHAT_MATTERS } from "@/lib/luclara/voice";
+import { CLIPS } from "@/lib/luclara/clips";
+import { SpokenLine, VoiceProvider } from "@/components/Voice";
 import { ReadTable } from "@/components/ReadTable";
 import styles from "../forms.module.css";
 
@@ -54,14 +56,19 @@ async function Table() {
 
   const firstVisit = !status.has_read_before;
   const reads = status.reads_remaining;
+  // The greeting she says matches the one on screen, word for word
+  const g = Math.floor(Math.random() * RETURN_GREETINGS.length);
+  const greeting = firstVisit ? FIRST_VISIT_GREETING.heading : RETURN_GREETINGS[g];
+  const greetingClip = firstVisit ? CLIPS.firstVisit : CLIPS.returnGreetings[g];
 
   return (
-    <>
+    <VoiceProvider>
       <div className={styles.welcome}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/luclara-face-256.png" alt="LuClara" width={88} height={88} className={styles.welcomeFace} />
-        <h1 className={styles.heading}>{firstVisit ? FIRST_VISIT_GREETING.heading : pick(RETURN_GREETINGS)}</h1>
+        <h1 className={styles.heading}>{greeting}</h1>
       </div>
+      <SpokenLine src={greetingClip} />
       {firstVisit &&
         FIRST_VISIT_GREETING.body.map((p) => (
           <p key={p} className={styles.paragraph}>{p}</p>
@@ -83,6 +90,6 @@ async function Table() {
           <button type="submit" className={styles.secondary}>Sign out</button>
         </form>
       </div>
-    </>
+    </VoiceProvider>
   );
 }
