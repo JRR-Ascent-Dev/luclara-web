@@ -72,3 +72,13 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 - Jim: "just the right amount of fun-poking humor, kind of like 'see, I told you so.'" The written line under step 3 stays "Easy peasy, lemon squeezy!"
 - Plays the instant someone taps "Slide it across the table." Sequence: A0033 at the tap (3.5 s), a thinking line at 4.5 s, a second at 15 s, then her spoken overall feel when the read appears. After a check ("read it anyway"), she goes straight to the thinking lines.
 - Next clip to record: A0034.
+
+## The guided first three (Jim, Dec 11, 2026; for 4b)
+
+The free three are where people go from "huh, I'd have skipped him" to "she uncovers that, gotta have her." So the first three reads are a light guided tour of what she does: discovery, protection, confidence, ending on a high note right before the upgrade question.
+
+1. **Discovery.** Before the first read: *"Start with one you'd normally scroll past, the kind with only a few lines. You might be surprised."* (Jim: get them to see what she can really reveal. "Only a few lines" points at thin profiles, where hidden good people are, rather than ones skipped for a deal-breaker she can't change.)
+2. **Protection.** Before the second: *"Got one that gave you a funny feeling? Let's look together."* She never promises to catch anything; if it's fine, she says so.
+3. **Confidence.** Before the third: *"Now show me one you already like. I'll help you find the words."* The natural moment to invite "What matters to me," so "How he lines up with you" shows on the profile they care about most.
+
+Rules: one light line before each read, always skippable; ignoring the tour breaks nothing; after the third, she stops coaching. Ties to the offer: three free reads, no credit card, then plans backed by a 30-day money-back guarantee (terms for the attorney at payment setup).
