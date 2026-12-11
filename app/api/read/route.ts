@@ -18,10 +18,10 @@ import {
 } from "@/lib/luclara/voice";
 
 // One read: pre-filter, Clarity Engine, output check. Allow time for all three.
-export const maxDuration = 90;
+export const maxDuration = 120;
 
 // A second look needs time for the read (~20 s) and the review (~5 s)
-const RETAKE_MIN_MS = 35_000;
+const RETAKE_MIN_MS = 40_000;
 
 const MAX_CHARS = 20_000;
 
@@ -43,6 +43,7 @@ export async function POST(request: Request) {
 async function handle(request: Request, tally: { recovered: number }) {
   // Everything must finish inside Vercel's limit, so a slow read still ends
   // with a message and a refund rather than being cut off.
+  const started = Date.now();
   const deadline = deadlineFromNow();
 
   // 1. Signed in?
@@ -171,7 +172,11 @@ async function handle(request: Request, tally: { recovered: number }) {
       throw err;
     }
   } catch (err) {
-    console.error("read failed:", err instanceof Error ? err.message : "unknown error");
+    // Never the profile: just what failed and how long the read had run
+    console.error(
+      `read failed after ${Math.round((Date.now() - started) / 1000)} s:`,
+      err instanceof Error ? err.message : "unknown error",
+    );
     // The output check already logged OC-FAIL; everything else gets its kind
     if (!(err instanceof Error && err.message === "Read failed the output check"))
       await log("system", [failureKind(err)]);

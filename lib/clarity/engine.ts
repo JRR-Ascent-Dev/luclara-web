@@ -29,8 +29,12 @@ export function anthropic() {
   return client;
 }
 
-/** A read must finish inside Vercel's 90-second limit, or the refund never runs. */
-export const READ_BUDGET_MS = 75_000;
+/**
+ * A read must finish inside Vercel's 120-second limit (maxDuration in
+ * app/api/read/route.ts), or the refund never runs. Long profiles make long
+ * reads, so the main read gets most of this.
+ */
+export const READ_BUDGET_MS = 105_000;
 export const deadlineFromNow = (ms = READ_BUDGET_MS) => Date.now() + ms;
 
 // How a read's calls went, so the log can show hiccups she recovered from
@@ -194,9 +198,11 @@ export async function clarityRead(
     system: SYSTEM_PROMPT,
     user: buildUserMessage(text, details, whatMatters),
     schema: READ_SCHEMA,
-    maxTokens: 2500,
+    // Room for a long profile's full read; a read cut off for length fails
+    maxTokens: 4000,
     deadline,
-    capMs: 45_000,
+    // Long profiles can take 40+ seconds to write up
+    capMs: 70_000,
   });
 }
 

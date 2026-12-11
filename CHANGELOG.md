@@ -14,6 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 - If the output review trims a read too thin to stand on its own, she takes one more look (when there's time) instead of showing "something went sideways"
 - If a read fails on our end within the first 45 seconds, the page quietly tries once more while she keeps "reading," so the user doesn't have to tap again
 - Each AI call now gets up to three tries with a short pause between them (honoring the service's "try again in N seconds"), and a reply that arrives cut off or garbled is retried too
+- Long profiles: the main read gets room for a longer write-up (4,000 tokens, up from 2,500) and more time (up to 70 s per try, a 105 s budget, Vercel limit 120 s). Failures log how long the read had run
 - Reliability log (migration 0005): counts of hiccups she recovered from and the rare ones she didn't, by kind. Counts only, never profile text
 
 ### Added (her voice, Milestone 4 part 2, Dec 9, 2026)
