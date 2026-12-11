@@ -45,10 +45,10 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
   const [stage, setStage] = useState<Stage>({ kind: "paste" });
   const voice = useVoice();
   const [readingLine, setReadingLine] = useState(0);
-  const secondLine = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const thinking = useRef<ReturnType<typeof setTimeout>[]>([]);
   const stopThinking = () => {
-    if (secondLine.current) clearTimeout(secondLine.current);
-    secondLine.current = null;
+    thinking.current.forEach(clearTimeout);
+    thinking.current = [];
   };
   const [error, setError] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
@@ -72,10 +72,20 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
     // She thinks out loud while she reads; the line on screen matches
     const line = Math.floor(Math.random() * LOADING_LINES.length);
     setReadingLine(line);
-    voice.play(CLIPS.reading[line]);
-    // A second, different line about 10 seconds in, if she's still reading
     stopThinking();
-    secondLine.current = setTimeout(() => voice.play(CLIPS.reading[(line + 2) % CLIPS.reading.length]), 10_000);
+    const later = (ms: number, src: string) => thinking.current.push(setTimeout(() => voice.play(src), ms));
+    const second = CLIPS.reading[(line + 2) % CLIPS.reading.length];
+    if (!confirmed) {
+      // The tap on "Slide it across the table": "There you go. Easy peasy,
+      // lemon squeezy!" (3.5 s), then her thinking lines
+      voice.play(CLIPS.slideAcross);
+      later(4_500, CLIPS.reading[line]);
+      later(15_000, second);
+    } else {
+      // Sending anyway after a paste check: straight to thinking
+      voice.play(CLIPS.reading[line]);
+      later(10_000, second);
+    }
     setStage({ kind: "reading" });
     try {
       const res = await fetch("/api/read", {
