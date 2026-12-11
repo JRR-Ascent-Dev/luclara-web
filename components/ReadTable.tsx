@@ -107,7 +107,7 @@ export function ReadTable({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // A second try has already passed the paste checks
-        body: JSON.stringify({ text, details, confirmed: confirmed || again }),
+        body: JSON.stringify({ text, details, confirmed: confirmed || again, again }),
       });
       return { server: res.status >= 500, data: (await res.json()) as ReadResponse };
     };
@@ -121,7 +121,10 @@ export function ReadTable({
       // A hiccup on our end: if it came early enough, she quietly tries once
       // more while the reading face keeps going, instead of handing it back.
       // The failed try never used a read.
-      if (reply.server && Date.now() - started < RETRY_WINDOW_MS) reply = await ask(true);
+      if (reply.server && Date.now() - started < RETRY_WINDOW_MS) {
+        await new Promise((r) => setTimeout(r, 1_500));
+        reply = await ask(true);
+      }
       const data = reply.data;
       stopThinking();
       switch (data.status) {

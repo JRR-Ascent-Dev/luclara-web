@@ -53,6 +53,8 @@ export type ReadRequest = {
   details?: ProfileDetails;
   // Set when the user has answered "Yes, that's all of it" to a paste check
   confirmed?: boolean;
+  // Set when the page quietly re-sends after a failure on our end
+  again?: boolean;
 };
 
 export type ReadResponse =

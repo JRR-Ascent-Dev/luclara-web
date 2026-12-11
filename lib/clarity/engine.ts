@@ -1,5 +1,6 @@
 import "server-only";
 
+import { AsyncLocalStorage } from "node:async_hooks";
 import Anthropic from "@anthropic-ai/sdk";
 import {
   PREFILTER_SCHEMA,
@@ -32,22 +33,58 @@ export function anthropic() {
 export const READ_BUDGET_MS = 75_000;
 export const deadlineFromNow = (ms = READ_BUDGET_MS) => Date.now() + ms;
 
+// How a read's calls went, so the log can show hiccups she recovered from
+// as well as the ones she couldn't. Counts only; never profile text.
+export type CallTally = { recovered: number };
+const tallyStore = new AsyncLocalStorage<CallTally>();
+export function withTally<T>(tally: CallTally, run: () => Promise<T>) {
+  return tallyStore.run(tally, run);
+}
+
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Up to three tries per call, inside the read's time budget. Momentary
+ * trouble (busy, rate-limited, slow, dropped connection, garbled reply)
+ * gets a short, slightly random pause and another try, so the user
+ * never sees it. Only a request the service rejects outright fails at once.
+ */
 async function withBudget<T>(deadline: number, capMs: number, call: (timeout: number) => Promise<T>): Promise<T> {
   let lastErr: unknown = new Error("Read ran out of time");
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     const remaining = deadline - Date.now() - 1_000;
     if (remaining < 3_000) break;
     try {
-      return await call(Math.min(capMs, remaining));
+      const result = await call(Math.min(capMs, remaining));
+      if (attempt > 0) {
+        const tally = tallyStore.getStore();
+        if (tally) tally.recovered++;
+      }
+      return result;
     } catch (err) {
       lastErr = err;
-      // Retry only what a retry can fix: overload, rate limits, timeouts, network
       const status = err instanceof Anthropic.APIError ? err.status : undefined;
       const retryable = status === undefined || status === 429 || status === 529 || status >= 500;
       if (!retryable) throw err;
+      // Honor the service's "try again in N seconds" (up to 5), else about 1-2 s
+      const after = Number(err instanceof Anthropic.APIError ? err.headers?.get?.("retry-after") : NaN);
+      const wait = Number.isFinite(after) && after > 0 ? Math.min(after * 1000, 5_000) : 1_000 + attempt * 1_000;
+      if (deadline - Date.now() - wait < 5_000) break;
+      await pause(wait + Math.random() * 500);
     }
   }
   throw lastErr;
+}
+
+/** What kind of failure this was, for the log. */
+export function failureKind(err: unknown): "SYS-LIMIT" | "SYS-BUSY" | "SYS-FAIL" {
+  if (err instanceof Anthropic.APIError) {
+    if (err.status === 429) return "SYS-LIMIT";
+    if (err.status === undefined || err.status === 529 || err.status >= 500) return "SYS-BUSY";
+    return "SYS-FAIL";
+  }
+  if (err instanceof Error && /time|abort|network|fetch|cut off|JSON/i.test(err.message)) return "SYS-BUSY";
+  return "SYS-FAIL";
 }
 
 async function structured<T>(opts: {
@@ -59,8 +96,10 @@ async function structured<T>(opts: {
   deadline: number;
   capMs: number;
 }): Promise<T> {
-  const msg = await withBudget(opts.deadline, opts.capMs, (timeout) =>
-    anthropic().messages.create(
+  // The whole exchange is retried, so a reply that arrives cut off or
+  // garbled gets another try too
+  return withBudget(opts.deadline, opts.capMs, async (timeout) => {
+    const msg = await anthropic().messages.create(
       {
         model: opts.model,
         max_tokens: opts.maxTokens,
@@ -69,14 +108,14 @@ async function structured<T>(opts: {
         output_config: { format: { type: "json_schema", schema: opts.schema as Record<string, unknown> } },
       },
       { timeout },
-    ),
-  );
-  if (msg.stop_reason === "max_tokens") throw new Error("Model output was cut off");
-  const text = msg.content
-    .filter((b): b is Anthropic.TextBlock => b.type === "text")
-    .map((b) => b.text)
-    .join("");
-  return JSON.parse(text) as T;
+    );
+    if (msg.stop_reason === "max_tokens") throw new Error("Model output was cut off");
+    const text = msg.content
+      .filter((b): b is Anthropic.TextBlock => b.type === "text")
+      .map((b) => b.text)
+      .join("");
+    return JSON.parse(text) as T;
+  });
 }
 
 // ---------------------------------------------------------------------

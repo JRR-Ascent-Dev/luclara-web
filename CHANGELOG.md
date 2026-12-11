@@ -12,6 +12,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 - Her greeting ("Back again? Pull up a chair.") shows only until the first read of the visit, so it no longer sits above a finished read
 - If the output review trims a read too thin to stand on its own, she takes one more look (when there's time) instead of showing "something went sideways"
 - If a read fails on our end within the first 45 seconds, the page quietly tries once more while she keeps "reading," so the user doesn't have to tap again
+- Each AI call now gets up to three tries with a short pause between them (honoring the service's "try again in N seconds"), and a reply that arrives cut off or garbled is retried too
+- Reliability log (migration 0005): counts of hiccups she recovered from and the rare ones she didn't, by kind. Counts only, never profile text
 
 ### Added (her voice, Milestone 4 part 2, Dec 9, 2026)
 - LuClara speaks: first-visit introduction (including that she's an AI), return greetings matching the words on screen, a thinking-out-loud line as she starts reading, her spoken overall feel ("she's / he's / they're worth a conversation", "proceed with curiosity", "go slow"), paste checks and the "sideways" line
