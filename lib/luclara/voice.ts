@@ -49,6 +49,8 @@ export const LABELS = {
 };
 
 export const READ_HEADING = "Here's My Read";
+// Above the paste box after a read, when she's already said hello
+export const AGAIN_HEADING = "Who's next? Slide it over.";
 export const GUT_QUESTION = "What does your gut say?";
 export const NO_GO_SLOW = "Nothing here that worries me.";
 export const SIGN_OFF =

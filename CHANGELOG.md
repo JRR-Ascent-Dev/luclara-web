@@ -9,7 +9,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 - "There you go. Easy peasy, lemon squeezy!" plays the moment someone taps "Slide it across the table," then her thinking lines at about 4.5 and 15 seconds (clip A0033)
 
 ### Changed (Dec 10, 2026)
-- Her greeting ("Back again? Pull up a chair.") shows only until the first read of the visit, so it no longer sits above a finished read
+- Her greeting ("Back again? Pull up a chair.") shows only until the first read of the visit, so it no longer sits above a finished read. Her face stays at the top of every screen: "Here's My Read" beside it on the read, her thinking lines beside it (leaning in) while she reads, and "Who's next? Slide it over." when the user comes back for another
+- "On a tablet or phone? Here's how to copy" now looks like a button
 - If the output review trims a read too thin to stand on its own, she takes one more look (when there's time) instead of showing "something went sideways"
 - If a read fails on our end within the first 45 seconds, the page quietly tries once more while she keeps "reading," so the user doesn't have to tap again
 - Each AI call now gets up to three tries with a short pause between them (honoring the service's "try again in N seconds"), and a reply that arrives cut off or garbled is retried too

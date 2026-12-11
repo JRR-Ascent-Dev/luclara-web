@@ -18,6 +18,7 @@ import {
   LOADING_LINES,
   NO_GO_SLOW,
   NO_READS,
+  AGAIN_HEADING,
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
@@ -169,7 +170,18 @@ export function ReadTable({
 
   return (
     <div ref={topRef} className={styles.anchor}>
-      {!hadRead && (stage.kind === "paste" || stage.kind === "check") && welcome}
+      {/* Her face stays at the top of every screen; only the words change */}
+      {stage.kind === "read" ? (
+        <FaceRow heading={READ_HEADING} />
+      ) : stage.kind === "reading" ? (
+        <ReadingRow start={readingLine} />
+      ) : stage.kind === "stop" ? (
+        <FaceRow />
+      ) : hadRead ? (
+        <FaceRow heading={AGAIN_HEADING} />
+      ) : (
+        welcome
+      )}
       <div className={styles.soundRow}>
         <SoundToggle />
       </div>
@@ -182,9 +194,14 @@ export function ReadTable({
           canReadAgain={reads > 0}
           invite={!hasWhatMatters}
           reads={reads}
+          showHeading={false}
         />}
 
-      {stage.kind === "reading" && <Reading start={readingLine} />}
+      {stage.kind === "reading" && (
+        <p className={`${forms.hint} ${styles.readingHint}`} role="status">
+          This usually takes 15 to 30 seconds.
+        </p>
+      )}
 
       {stage.kind === "check" && (
         <div className={styles.check} role="alert">
@@ -579,18 +596,33 @@ function Choices({
 // ---------------------------------------------------------------------
 // While LuClara reads: rotating lines (Kitchen Table criterion)
 // ---------------------------------------------------------------------
-function Reading({ start = 0 }: { start?: number }) {
+// Her face and words at the top of the screen
+function FaceRow({ heading, leaning = false }: { heading?: ReactNode; leaning?: boolean }) {
+  return (
+    <div className={forms.welcome}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/luclara-face-256.png"
+        alt="LuClara"
+        width={150}
+        height={150}
+        className={`${forms.welcomeFace} ${leaning ? styles.leaning : ""}`}
+      />
+      {heading && <h1 className={forms.heading}>{heading}</h1>}
+    </div>
+  );
+}
+
+// While she reads: she leans in, and her thinking line changes every few seconds
+function ReadingRow({ start = 0 }: { start?: number }) {
   const [i, setI] = useState(start);
   useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % LOADING_LINES.length), 3000);
     return () => clearInterval(t);
   }, []);
   return (
-    <div className={styles.reading} role="status" aria-live="polite">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/luclara-face-96.png" alt="" width={64} height={64} className={styles.readingFace} />
-      <p className={styles.readingLine}>{LOADING_LINES[i]}</p>
-      <p className={forms.hint}>This usually takes 15 to 30 seconds.</p>
+    <div aria-live="polite">
+      <FaceRow heading={LOADING_LINES[i]} leaning />
     </div>
   );
 }
@@ -606,6 +638,7 @@ export function ReadView({
   canReadAgain,
   invite,
   reads,
+  showHeading = true,
 }: {
   read: Read;
   feelClip: string;
@@ -614,11 +647,13 @@ export function ReadView({
   canReadAgain: boolean;
   invite: boolean;
   reads: number;
+  /** The kitchen table shows the heading beside her face instead */
+  showHeading?: boolean;
 }) {
   const linesUpLabel = { lines_up: "Lines up", worth_asking: "Not mentioned, worth asking", different: "Different" };
   return (
     <article className={styles.read}>
-      <h2 className={styles.readHeading}>{READ_HEADING}</h2>
+      {showHeading && <h2 className={styles.readHeading}>{READ_HEADING}</h2>}
       <p className={styles.first}>{read.firstImpression}</p>
 
       <div className={styles.feel}>
