@@ -35,6 +35,10 @@ type Stage =
   | { kind: "read"; read: Read; shortProfile: boolean }
   | { kind: "stop"; message: string };
 
+// Retry quietly only if the first try failed within this long, so the
+// whole wait stays reasonable (worst case about 45 s + one more read)
+const RETRY_WINDOW_MS = 45_000;
+
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 // The kitchen table: paste a profile, slide it across, get LuClara's read.
@@ -97,13 +101,28 @@ export function ReadTable({
       later(10_000, second);
     }
     setStage({ kind: "reading" });
-    try {
+    const started = Date.now();
+    const ask = async (again: boolean) => {
       const res = await fetch("/api/read", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, details, confirmed }),
+        // A second try has already passed the paste checks
+        body: JSON.stringify({ text, details, confirmed: confirmed || again }),
       });
-      const data = (await res.json()) as ReadResponse;
+      return { server: res.status >= 500, data: (await res.json()) as ReadResponse };
+    };
+    try {
+      let reply: Awaited<ReturnType<typeof ask>>;
+      try {
+        reply = await ask(false);
+      } catch {
+        reply = { server: true, data: { status: "error", message: SIDEWAYS } as ReadResponse };
+      }
+      // A hiccup on our end: if it came early enough, she quietly tries once
+      // more while the reading face keeps going, instead of handing it back.
+      // The failed try never used a read.
+      if (reply.server && Date.now() - started < RETRY_WINDOW_MS) reply = await ask(true);
+      const data = reply.data;
       stopThinking();
       switch (data.status) {
         case "ok":
