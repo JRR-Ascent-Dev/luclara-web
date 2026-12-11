@@ -11,7 +11,9 @@ export function Brand({ variant = "default" }: { variant?: "default" | "table" }
     return (
       <Link href="/" className={styles.brandRight}>
         <span className={styles.brandRightName}>LuClara</span>
-        <span className={styles.brandRightMantra}>{MANTRA}</span>
+        <span className={styles.brandRightMantra}>
+          <strong className={styles.brandRightSpark}>{MANTRA.lead}</strong> {MANTRA.rest}
+        </span>
       </Link>
     );
   return (

@@ -49,6 +49,11 @@ export const LABELS = {
 };
 
 export const READ_HEADING = "Here's My Read";
+// What she says the instant someone taps "Slide it across the table" (clip A0033)
+export const SLIDE_ACROSS_LINE = "There you go. Easy peasy, lemon squeezy!";
+// "How this lines up with you", made personal when the profile says who wrote it
+export const linesUpHeading = (from?: "woman" | "man" | "unstated") =>
+  from === "woman" ? "How she lines up with you" : from === "man" ? "How he lines up with you" : "How they line up with you";
 // Above the paste box after a read, when she's already said hello
 export const AGAIN_HEADING = "Who's next? Slide it over.";
 export const GUT_QUESTION = "What does your gut say?";
@@ -187,7 +192,7 @@ export const SCREENSHOTS = {
 // the people sitting on their hands waiting: the user brings the courage,
 // she brings the words. "You've got to make contact before you can connect"
 // stays as one of her courage lines in the read.
-export const MANTRA = "Be the spark. I'll help you find the words.";
+export const MANTRA = { lead: "Be the spark.", rest: "I'll help you find the words." };
 
 // ---------------------------------------------------------------------
 // Sound (Milestone 4: her voice)

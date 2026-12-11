@@ -8,6 +8,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 ### Added (Dec 10, 2026)
 - "There you go. Easy peasy, lemon squeezy!" plays the moment someone taps "Slide it across the table," then her thinking lines at about 4.5 and 15 seconds (clip A0033)
 
+### Changed (Dec 11, 2026)
+- "Be the spark." is bold terracotta, and the line under her name is larger and darker
+- Bright Spots, Pause Points and Go-Slow Signals headings are bolder and colored to match their boxes (green, brownish orange, red), so the meaning shows at a glance
+- Her voice while she reads: each line waits for the one before it to finish (no stacking or cutting off), the words beside her face match what she's saying, and her first clips are fetched ahead so they start without a lag
+- "How this lines up with you" is now "How she / he / they line(s) up with you", from the profile details
+
 ### Changed (Dec 10, 2026)
 - Her greeting ("Back again? Pull up a chair.") shows only until the first read of the visit, so it no longer sits above a finished read. Her face stays at the top of every screen: "Here's My Read" beside it on the read, her thinking lines beside it (leaning in) while she reads, and "Who's next? Slide it over." when the user comes back for another
 - The line under her name is now "Be the spark. I'll help you find the words." (was "You've got to make contact before you can connect.", which stays one of her courage lines)

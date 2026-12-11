@@ -19,6 +19,8 @@ import {
   NO_GO_SLOW,
   NO_READS,
   AGAIN_HEADING,
+  SLIDE_ACROSS_LINE,
+  linesUpHeading,
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
@@ -59,12 +61,17 @@ export function ReadTable({
   const [details, setDetails] = useState<ProfileDetails>({});
   const [stage, setStage] = useState<Stage>({ kind: "paste" });
   const voice = useVoice();
-  const [readingLine, setReadingLine] = useState(0);
-  const thinking = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [thinkingText, setThinkingText] = useState("");
+  const thinkRun = useRef(0);
+  // Ends her thinking-out-loud: any line still waiting its turn is dropped
   const stopThinking = () => {
-    thinking.current.forEach(clearTimeout);
-    thinking.current = [];
+    thinkRun.current++;
   };
+
+  // Her first lines are fetched ahead so they play the moment she starts
+  useEffect(() => {
+    [CLIPS.slideAcross, ...CLIPS.reading].forEach((src) => fetch(src).catch(() => {}));
+  }, []);
   const [error, setError] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLTextAreaElement>(null);
@@ -86,21 +93,31 @@ export function ReadTable({
     setError("");
     // She thinks out loud while she reads; the line on screen matches
     const line = Math.floor(Math.random() * LOADING_LINES.length);
-    setReadingLine(line);
+    // She talks while she reads, one line at a time, and the words beside her
+    // face always match what she's saying. Each line waits for the one before
+    // it to finish, so nothing stacks up or gets cut off.
     stopThinking();
-    const later = (ms: number, src: string) => thinking.current.push(setTimeout(() => voice.play(src), ms));
-    const second = CLIPS.reading[(line + 2) % CLIPS.reading.length];
-    if (!confirmed) {
-      // The tap on "Slide it across the table": "There you go. Easy peasy,
-      // lemon squeezy!" (3.5 s), then her thinking lines
-      voice.play(CLIPS.slideAcross);
-      later(4_500, CLIPS.reading[line]);
-      later(15_000, second);
-    } else {
-      // Sending anyway after a paste check: straight to thinking
-      voice.play(CLIPS.reading[line]);
-      later(10_000, second);
-    }
+    const run = thinkRun.current;
+    const alive = () => thinkRun.current === run;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const say = async (src: string, words: string, minMs: number) => {
+      if (!alive()) return;
+      setThinkingText(words);
+      const started = Date.now();
+      if (await voice.play(src)) await voice.whenDone();
+      const left = minMs - (Date.now() - started);
+      if (left > 0) await wait(left);
+    };
+    const second = (line + 2) % LOADING_LINES.length;
+    void (async () => {
+      if (!confirmed) {
+        await say(CLIPS.slideAcross, SLIDE_ACROSS_LINE, 3_500);
+        await wait(800);
+      }
+      await say(CLIPS.reading[line], LOADING_LINES[line], 3_000);
+      await wait(7_000);
+      await say(CLIPS.reading[second], LOADING_LINES[second], 0);
+    })();
     setStage({ kind: "reading" });
     const started = Date.now();
     const ask = async (again: boolean) => {
@@ -174,7 +191,7 @@ export function ReadTable({
       {stage.kind === "read" ? (
         <FaceRow heading={READ_HEADING} />
       ) : stage.kind === "reading" ? (
-        <ReadingRow start={readingLine} />
+        <FaceRow heading={thinkingText} leaning />
       ) : stage.kind === "stop" ? (
         <FaceRow />
       ) : hadRead ? (
@@ -195,6 +212,7 @@ export function ReadTable({
           invite={!hasWhatMatters}
           reads={reads}
           showHeading={false}
+          from={details.from}
         />}
 
       {stage.kind === "reading" && (
@@ -613,21 +631,6 @@ function FaceRow({ heading, leaning = false }: { heading?: ReactNode; leaning?: 
   );
 }
 
-// While she reads: she leans in, and her thinking line changes every 6 seconds
-// (slow enough that it reads as her thinking, not the screen looping)
-function ReadingRow({ start = 0 }: { start?: number }) {
-  const [i, setI] = useState(start);
-  useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % LOADING_LINES.length), 6000);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <div aria-live="polite">
-      <FaceRow heading={LOADING_LINES[i]} leaning />
-    </div>
-  );
-}
-
 // ---------------------------------------------------------------------
 // Here's My Read (Results Structure ADR), top to bottom
 // ---------------------------------------------------------------------
@@ -640,6 +643,7 @@ export function ReadView({
   invite,
   reads,
   showHeading = true,
+  from,
 }: {
   read: Read;
   feelClip: string;
@@ -650,6 +654,8 @@ export function ReadView({
   reads: number;
   /** The kitchen table shows the heading beside her face instead */
   showHeading?: boolean;
+  /** Who wrote the profile, for "How she / he / they line up with you" */
+  from?: ProfileDetails["from"];
 }) {
   const linesUpLabel = { lines_up: "Lines up", worth_asking: "Not mentioned, worth asking", different: "Different" };
   return (
@@ -668,7 +674,7 @@ export function ReadView({
 
       {read.linesUp.length > 0 && (
         <Section
-          label={LABELS.linesUp}
+          label={{ ...LABELS.linesUp, warm: linesUpHeading(from) }}
           tone="plain"
           action={<Link href="/what-matters" className={styles.headerLink}>{WHAT_MATTERS.change}</Link>}
         >

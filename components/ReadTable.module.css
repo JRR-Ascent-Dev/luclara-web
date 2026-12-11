@@ -186,9 +186,16 @@
 
 .sectionHeading {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
   margin-bottom: 0.4rem;
 }
+
+/* The heading carries its box's color, so the meaning shows at a glance:
+   green = good, brownish orange = ask, red = take it slow */
+.green .sectionHeading { color: #3b7a2a; }
+.amber .sectionHeading { color: #a8561c; }
+.red .sectionHeading { color: #b8342a; }
 
 .sectionPlain {
   display: block;
