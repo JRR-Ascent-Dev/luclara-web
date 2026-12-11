@@ -183,7 +183,11 @@ export const SCREENSHOTS = {
 // ---------------------------------------------------------------------
 // Her mantra (Persona ADR), shown under her name at the kitchen table
 // ---------------------------------------------------------------------
-export const MANTRA = "You've got to make contact before you can connect.";
+// Under her name at the top of the kitchen table (Jim, Dec 11). Written for
+// the people sitting on their hands waiting: the user brings the courage,
+// she brings the words. "You've got to make contact before you can connect"
+// stays as one of her courage lines in the read.
+export const MANTRA = "Be the spark. I'll help you find the words.";
 
 // ---------------------------------------------------------------------
 // Sound (Milestone 4: her voice)

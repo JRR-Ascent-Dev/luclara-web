@@ -10,6 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ### Changed (Dec 10, 2026)
 - Her greeting ("Back again? Pull up a chair.") shows only until the first read of the visit, so it no longer sits above a finished read. Her face stays at the top of every screen: "Here's My Read" beside it on the read, her thinking lines beside it (leaning in) while she reads, and "Who's next? Slide it over." when the user comes back for another
+- The line under her name is now "Be the spark. I'll help you find the words." (was "You've got to make contact before you can connect.", which stays one of her courage lines)
 - "LuClara Cues" is now "Conversation Starters" (subtitle: "Easy ways to say hello, and things I'd ask over coffee"). First-time viewers didn't know what "Cues" meant
 - "On a tablet or phone? Here's how to copy" now looks like a button
 - If the output review trims a read too thin to stand on its own, she takes one more look (when there's time) instead of showing "something went sideways"
