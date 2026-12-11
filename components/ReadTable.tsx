@@ -613,11 +613,12 @@ function FaceRow({ heading, leaning = false }: { heading?: ReactNode; leaning?: 
   );
 }
 
-// While she reads: she leans in, and her thinking line changes every few seconds
+// While she reads: she leans in, and her thinking line changes every 6 seconds
+// (slow enough that it reads as her thinking, not the screen looping)
 function ReadingRow({ start = 0 }: { start?: number }) {
   const [i, setI] = useState(start);
   useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % LOADING_LINES.length), 3000);
+    const t = setInterval(() => setI((n) => (n + 1) % LOADING_LINES.length), 6000);
     return () => clearInterval(t);
   }, []);
   return (
