@@ -8,6 +8,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 ### Added (Dec 10, 2026)
 - "There you go. Easy peasy, lemon squeezy!" plays the moment someone taps "Slide it across the table," then her thinking lines at about 4.5 and 15 seconds (clip A0033)
 
+### Changed (Dec 10, 2026)
+- Her greeting ("Back again? Pull up a chair.") shows only until the first read of the visit, so it no longer sits above a finished read
+- If the output review trims a read too thin to stand on its own, she takes one more look (when there's time) instead of showing "something went sideways"
+
 ### Added (her voice, Milestone 4 part 2, Dec 9, 2026)
 - LuClara speaks: first-visit introduction (including that she's an AI), return greetings matching the words on screen, a thinking-out-loud line as she starts reading, her spoken overall feel ("she's / he's / they're worth a conversation", "proceed with curiosity", "go slow"), paste checks and the "sideways" line
 - Sound: On / Off switch beside the reads count, remembered on each device; turning it off stops her mid-sentence

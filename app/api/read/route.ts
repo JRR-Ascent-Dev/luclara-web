@@ -20,6 +20,9 @@ import {
 // One read: pre-filter, Clarity Engine, output check. Allow time for all three.
 export const maxDuration = 90;
 
+// A second look needs time for the read (~20 s) and the review (~5 s)
+const RETAKE_MIN_MS = 35_000;
+
 const MAX_CHARS = 20_000;
 
 const reply = (body: ReadResponse, status = 200) => Response.json(body, { status });
@@ -114,11 +117,16 @@ export async function POST(request: Request) {
       // 7. Guardrail layer 2 (prompt) and the read, weighed against
       //    "What matters to me" when the user has shared it
       const whatMatters = await loadWhatMatters(admin, userId);
-      const rawRead = await clarityRead(pf.text, details, whatMatters, deadline);
-
-      // 8. Guardrail layer 3: output check
-      const checked = await checkRead(rawRead, !!whatMatters, deadline);
+      let checked = await checkRead(await clarityRead(pf.text, details, whatMatters, deadline), !!whatMatters, deadline);
       await log("output_check", checked.rules);
+
+      // 8. Guardrail layer 3: output check. If the review trimmed too much
+      //    for the read to stand on its own, she takes one more look when
+      //    there's time, rather than sending the user back to try again.
+      if ("failed" in checked && deadline - Date.now() > RETAKE_MIN_MS) {
+        checked = await checkRead(await clarityRead(pf.text, details, whatMatters, deadline), !!whatMatters, deadline);
+        await log("output_check", checked.rules);
+      }
       if ("failed" in checked) throw new Error("Read failed the output check");
 
       // 9. Big Sis Tip: the short-profile tip when it fits, otherwise

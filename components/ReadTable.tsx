@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { CLIPS, overallFeelClip } from "@/lib/luclara/clips";
 import { HearButton, SoundToggle, useVoice } from "./Voice";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import forms from "@/app/forms.module.css";
 import styles from "./ReadTable.module.css";
 import { WarmButton } from "./WarmButton";
@@ -38,8 +38,18 @@ type Stage =
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 // The kitchen table: paste a profile, slide it across, get LuClara's read.
-export function ReadTable({ initialReads, hasWhatMatters = false }: { initialReads: number; hasWhatMatters?: boolean }) {
+export function ReadTable({
+  initialReads,
+  hasWhatMatters = false,
+  welcome,
+}: {
+  initialReads: number;
+  hasWhatMatters?: boolean;
+  /** Her greeting. Shown only until the first read of the visit, so it never sits above a finished read. */
+  welcome?: ReactNode;
+}) {
   const [reads, setReads] = useState(initialReads);
+  const [hadRead, setHadRead] = useState(false);
   const [text, setText] = useState("");
   const [details, setDetails] = useState<ProfileDetails>({});
   const [stage, setStage] = useState<Stage>({ kind: "paste" });
@@ -98,6 +108,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
       switch (data.status) {
         case "ok":
           setReads(data.readsRemaining);
+          setHadRead(true);
           setStage({ kind: "read", read: data.read, shortProfile: !!data.shortProfile });
           voice.play(overallFeelClip(data.read.overallFeel, details.from));
           return;
@@ -136,6 +147,7 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
 
   return (
     <div ref={topRef} className={styles.anchor}>
+      {!hadRead && (stage.kind === "paste" || stage.kind === "check") && welcome}
       <div className={styles.soundRow}>
         <SoundToggle />
       </div>
