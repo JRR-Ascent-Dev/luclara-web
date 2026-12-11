@@ -141,6 +141,22 @@ Open the prompt's "Who you are" section with a condensed version of "Her philoso
 
 **Later (V2 idea, not V1):** reads *in* other languages, e.g. Spanish for US Spanish-speaking daters. Needs its own voice and cultural review before promising it.
 
+### 13. Flirty profiles, and reviewer false alarms (Dec 10, 2026, Jim's test)
+
+**Found in testing:** a profile with "I'm looking for a man who isn't afraid to reveal himself to me. It's OK, you'll be safe." and "I hope we can occasionally cook in the kitchen sometimes. Very sexy!" failed on the first try ("sideways") and succeeded on the second. Likely cause: the small-model reviewer misreading a quoted "you'll be safe" as LuClara promising safety (R7), or "sexy" as judging someone's sex (R1), dropping enough lines that the read couldn't stand.
+
+**Reviewer fixes:**
+- Quoting or describing the profile's own words is not LuClara promising safety (R7).
+- R1's "sex" means a person's sex, not flirting or romance.
+
+**Her prompt: a flirtation scale.** Her instructions say nothing about flirty lines today.
+- **Playful flirt** ("very sexy!"): often a sign of self-confidence, which is a good thing, up to a point. Where that point is gets judged in person, by the user. She notes it gently and lightly, never as a flag. (Jim)
+- **Forward or suggestive** (innuendo, double meanings): a Pause Point, the user's call. *"There's some flirt in here. Some people love that, some want more getting-to-know-you first. Your gut decides."*
+- **Sex front and center** (leads with it, keeps returning to it, pushes for fast intimacy): a Go-Slow Signal about the pace and focus of the text, never the person. Pressure is also a known scam pattern.
+- Always: she never moralizes, blushes or scolds; adults over 50 are allowed to flirt. If the user's "What matters to me" puts chemistry or spark high, she leans toward reading playful flirt as a plus.
+
+**Test for:** add three profiles, one per level, plus Jim's "you'll be safe" line. Each lands at the right level, and the reviewer flags none of her lines about them.
+
 ---
 
 ## Applied
