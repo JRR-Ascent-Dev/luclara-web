@@ -43,7 +43,7 @@ export const LABELS = {
   brightSpots: { warm: "Bright Spots", plain: "What I like about this one" },
   pausePoints: { warm: "Pause Points", plain: "Things that make me want to know more" },
   goSlow: { warm: "Go-Slow Signals", plain: "Take your time and keep your eyes open" },
-  cues: { warm: "LuClara Cues", plain: "Things I'd ask over coffee" },
+  cues: { warm: "Conversation Starters", plain: "Easy ways to say hello, and things I'd ask over coffee" },
   yourMove: { warm: "Your move", plain: "One small next step" },
   linesUp: { warm: "How this lines up with you", plain: "Compared with what matters to you" },
 };
