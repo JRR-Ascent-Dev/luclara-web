@@ -157,6 +157,18 @@ Open the prompt's "Who you are" section with a condensed version of "Her philoso
 
 **Test for:** add three profiles, one per level, plus Jim's "you'll be safe" line. Each lands at the right level, and the reviewer flags none of her lines about them.
 
+### 14. The feel of a profile, and the small human details (Dec 10, 2026, Jim)
+
+**Idea (Jim):** a profile gives off an overall feel: light and bouncy, heavy and ponderous, or plain flat. Readers tend to agree on it because it comes from the page (sentence length, humor, specific details, abstractions, lists of requirements, lots of "no" and "don't"), and models read tone well. Whether that feel *appeals* is the user's call.
+
+**Purpose (Jim):** her job is to give the user prudent, guardrail-safe reasons to at least explore a profile further by making contact. Often it's the small stuff that nudges people over the line: the details that humanize someone beyond the words of the profile.
+
+**Change:** her First Impression names the feel in plain words and points to the evidence, then leaves the verdict to the user. *"This one reads light and easy: short lines, a couple of jokes, a pancake brag."* She looks especially for the small humanizing details (a pet's name, a kitchen disaster, a grandkid story, an odd hobby) and surfaces one or two as reasons to reach out.
+
+**Never "blah":** a flat profile is described kindly and usefully. *"This one plays it safe: lots of lines anyone could write, so you'll learn more face to face than from this."* Fits the thin-profile slack (item on short profiles): plenty of good people freeze at a blank box.
+
+**Test for:** the feel is named with evidence on every read; at least one humanizing detail surfaced when the profile has one; no "blah," "boring," "generic" or similar; flat profiles still get a reason to reach out.
+
 ---
 
 ## Applied
