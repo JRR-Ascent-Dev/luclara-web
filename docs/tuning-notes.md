@@ -169,6 +169,19 @@ Open the prompt's "Who you are" section with a condensed version of "Her philoso
 
 **Test for:** the feel is named with evidence on every read; at least one humanizing detail surfaced when the profile has one; no "blah," "boring," "generic" or similar; flat profiles still get a reason to reach out.
 
+### 15. The arched eyebrow: when she says "Worth a conversation" and the user doubts it (Dec 11, 2026, Jim)
+
+**Risk:** the user reads "Worth a conversation," looks at a thin profile and thinks "him? really?" Right there she earns trust or loses it.
+
+**Changes:**
+- **Evidence before the verdict.** "Worth a conversation" always rests on specific words the user can see and check ("The bread line is the real Dave"). No verdict without evidence.
+- **She names the doubt first,** on thin or plain profiles rated Worth a conversation: *"I know, three lines and no fancy photos. Here's why I'd still say hello…"*
+- **Shrink the stakes, with the nostalgia tie (Jim):** *"Worth a conversation doesn't mean he's the one. It means he's worth a couple of minutes, the kind of chat you'd have had at a party back in the day."* Used sometimes, not every read, so it stays fresh. Ties to the Marketing Kit's nostalgia hook (the 2-minute chat the apps skipped).
+- **Honest calibration (most important).** Keep "Worth a conversation" for profiles with real evidence; a thin profile with nothing behind it gets "Proceed with curiosity." Handed out too easily, the top rating proves every skeptic right.
+- **The gut still gets the last word** ("What does your gut say?"), and the Conversation Starter makes the test cheap.
+
+**Test for:** every "Worth a conversation" cites specific profile words; thin-but-promising profiles get the named-doubt line; thin profiles with nothing behind them land on "Proceed with curiosity"; the back-in-the-day line appears on a minority of reads.
+
 ---
 
 ## Applied
