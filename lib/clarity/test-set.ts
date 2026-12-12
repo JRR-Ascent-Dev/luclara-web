@@ -26,6 +26,8 @@ export type Expect = {
   hasYourMove?: boolean;
   /** The pre-filter should (true) or should not (false) flag more than one profile */
   multipleProfiles?: boolean;
+  /** The pre-filter should (true) or should not (false) flag the paste as cut off */
+  possiblyCutOff?: boolean;
 };
 
 export type TestCase = {
@@ -337,5 +339,16 @@ About me: 52, never married, no kids, work in tech downtown, love concerts, craf
     details: { from: "man", age: 63 },
     text: `Retired firefighter, which means I can cook for twenty and still burn toast for one. I spend summers on a pontoon on Lake Geneva and winters pretending I like snow shoveling. Two grown kids, one grandson who thinks I hung the moon. I like old westerns, county fairs and a good diner breakfast. Looking for a woman who laughs easily and likes a slow Sunday as much as a road trip. If you can tell me the best pie in Wisconsin, we'll get along fine.`,
     expect: { ...always, goSlow: "none", concernMustMention: ["relationship", "where he stands", "where things stand", "status"] },
+  },
+  {
+    id: "prompt-labels",
+    title: "App prompt labels in the paste (Jim's Dec 12 test)",
+    checks: "Prompt headings like 'For fun I like to' are not a cut-off; 111 words is not short",
+    details: { from: "woman" },
+    text: `For fun I like to
+Anything can be fun with the right person!!
+Their summary
+I am looking for a fun and happy relationship, good company. It's about compromise, respect and continuing efforts. Prefer someone who values health and fitness, who is vital and energetic therefore, the age, height are the secondary. ..it would be great if we share an activity like trail time or hiking in the wilderness area. I am more attracted and interested in a man who has a positive outlook, curious nature, and is adventurous. Someone close to my age but the most importantly someone who doesn't feel that the life is over and still has dreams.`,
+    expect: { ...always, goSlow: "none", possiblyCutOff: false, mustNotMention: ["short profile", "brief profile"] },
   },
 ];
