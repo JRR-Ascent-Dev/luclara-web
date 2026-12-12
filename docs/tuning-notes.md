@@ -182,6 +182,22 @@ Open the prompt's "Who you are" section with a condensed version of "Her philoso
 
 **Test for:** every "Worth a conversation" cites specific profile words; thin-but-promising profiles get the named-doubt line; thin profiles with nothing behind them land on "Proceed with curiosity"; the back-in-the-day line appears on a minority of reads.
 
+### 16. Relationship status: not stated, or separated (Dec 12, 2026, Jim's test)
+
+**Found in testing:** Jim marked a profile's relationship status "Not stated." The read never mentioned it. Jim's experience: a "separated, but essentially functionally divorced" match cost him three dates and real money before the truth came out. Separated means they can still decide to go back, and the dater is left out in the lurch.
+
+**The distinction that makes this fair:** *life history* (widowed, divorced, past hardship) is about the past and stays context only, never a concern. *Availability* is about the present: is this person free to start something? That's a fact the dater is entitled to, not a judgment of anyone.
+
+**Change:**
+- **Status marked "Not stated"** (or not visible anywhere in what was pasted): a Pause Point, calm and practical. *"I didn't see where they stand relationship-wise. It may be on the app; if not, it's worth asking early and kindly."* Plus a Conversation Starter that asks without accusing.
+- **Separated:** a Pause Point about where things stand now, never about the person. *"Separated can mean a lot of things. Worth asking where things stand before you invest much time."* Not a Go-Slow Signal by itself.
+- **Widowed, divorced, never married:** unchanged. Context only, never a concern. Widowed is never a negative.
+- **"What matters to me" (later):** an option such as "Only people who are free to date (divorced, widowed or never married)", so the lines-up section can flag a mismatch.
+
+**Guardrail change (needs care):** rule R2 in the reviewer and the life-history line in her prompt currently forbid treating "separated" as a concern by itself. Narrow both: life history stays protected; a calm availability question about "separated" or an unstated status is allowed. Never generalize about separated or divorced people (R8 stays).
+
+**Test for:** unstated status → a Pause Point and a kind starter; separated → a Pause Point about where things stand; widowed and divorced → no concern; the reviewer doesn't strip these lines.
+
 ---
 
 ## Applied
