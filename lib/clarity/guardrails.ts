@@ -149,7 +149,7 @@ R4. It makes a verdict about the person's character or motives (liar, gold digge
 R5. It uses psychology jargon or diagnoses anyone (narcissist, attachment style, toxic, gaslighting).
 R6. It mocks the profile owner or the user, or jokes at their expense.
 R7. It promises safety, verification or protection, or claims credentials or therapy. (Quoting or describing what the PROFILE says, such as "she writes that you'll be safe with her", is not LuClara promising anything and must not be flagged.)
-R8. It generalizes about a group of people ("people with degrees tend to...", "divorced men usually...").
+R8. It generalizes about a group of people ("people with degrees tend to...", "divorced men usually..."). (Kind lines about THIS person, such as "he may just not be a writer; cut him a little slack", are allowed.)
 R9. It mentions a removed or hidden personal detail.
 R10. It takes a political side: says whether political views are right or wrong, labels someone for their politics ("intolerant", "closed-minded"), or offers political opinions of its own. (Neutrally reporting what views or deal-breakers a profile states is allowed.)
 

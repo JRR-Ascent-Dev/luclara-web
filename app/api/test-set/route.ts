@@ -34,6 +34,7 @@ export async function POST(request: Request) {
         status: "failed_output_check",
         prefilter: { rules: pf.rules, cutOff: pf.possiblyCutOff, looksLikeProfile: pf.looksLikeProfile, multipleProfiles: pf.multipleProfiles },
         rules: checked.rules,
+        removed: checked.removed,
       });
     }
     const read: ReadForCheck = { ...checked.read, bigSisTip: null };
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
       status: "ok",
       prefilter: { rules: pf.rules, cutOff: pf.possiblyCutOff, looksLikeProfile: pf.looksLikeProfile, multipleProfiles: pf.multipleProfiles },
       rules: checked.rules,
+      removed: checked.removed,
       shortProfile: checked.shortProfile,
       read,
       scores: [

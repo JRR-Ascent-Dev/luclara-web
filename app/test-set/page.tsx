@@ -19,6 +19,7 @@ type Result =
       read?: ReadForCheck;
       scores?: CheckResult[];
       rules?: string[];
+      removed?: { id: string; rule: string; text: string }[];
       prefilter?: { rules: string[]; cutOff: boolean; looksLikeProfile: boolean };
       error?: string;
     };
@@ -144,6 +145,18 @@ export default function TestSetPage() {
                         <div key={c.name} style={{ color: "#a3341f" }}>✗ {c.name}{c.detail ? `: ${c.detail}` : ""}</div>
                       ))}
                       {r.error && <div style={{ color: "#a3341f" }}>{r.error}</div>}
+                      {r.removed && r.removed.length > 0 && (
+                        <div style={{ marginTop: "0.3rem", fontSize: "0.85rem" }}>
+                          <strong>Lines the output check removed:</strong>
+                          <ul style={{ paddingLeft: "1.2rem", margin: "0.2rem 0" }}>
+                            {r.removed.map((x, i) => (
+                              <li key={i}>
+                                <strong>{x.rule}</strong> ({x.id}): {x.text}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                       {r.read && (
                         <details style={{ marginTop: "0.4rem" }}>
                           <summary style={{ cursor: "pointer" }}>Show the read</summary>
