@@ -8,6 +8,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 ### Added (Dec 10, 2026)
 - "There you go. Easy peasy, lemon squeezy!" plays the moment someone taps "Slide it across the table," then her thinking lines at about 4.5 and 15 seconds (clip A0033)
 
+### Changed (Dec 12, 2026)
+- The line under her name is now "Search smarter, not harder. I'll help you spot the good ones."
+
 ### Changed (Dec 11, 2026)
 - "Be the spark." is bold terracotta, and the line under her name is larger and darker
 - Bright Spots, Pause Points and Go-Slow Signals headings are bolder and colored to match their boxes (green, brownish orange, red), so the meaning shows at a glance

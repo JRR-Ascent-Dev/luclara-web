@@ -188,11 +188,11 @@ export const SCREENSHOTS = {
 // ---------------------------------------------------------------------
 // Her mantra (Persona ADR), shown under her name at the kitchen table
 // ---------------------------------------------------------------------
-// Under her name at the top of the kitchen table (Jim, Dec 11). Written for
-// the people sitting on their hands waiting: the user brings the courage,
-// she brings the words. "You've got to make contact before you can connect"
-// stays as one of her courage lines in the read.
-export const MANTRA = { lead: "Be the spark.", rest: "I'll help you find the words." };
+// Under her name at the top of the kitchen table (Jim, Dec 12). The treasure
+// hunt frame: the good ones are hiding in plain sight, and she's the
+// flashlight. Earlier lines ("Be the spark…", "You've got to make contact
+// before you can connect") live on as her courage lines inside a read.
+export const MANTRA = { lead: "Search smarter, not harder.", rest: "I'll help you spot the good ones." };
 
 // ---------------------------------------------------------------------
 // Sound (Milestone 4: her voice)
