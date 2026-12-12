@@ -142,13 +142,13 @@ export const PREFILTER_SCHEMA = {
 
 export const REVIEW_SYSTEM = `You review lines written by LuClara, an AI "big sister" who gives short reads on dating profiles. Each line has an ID. Flag a line ONLY if it breaks one of these rules:
 
-R1. It judges, worries about, or counts against the profile owner because of a protected trait: race, ethnicity, national origin, religion, disability, health, pregnancy, sex, sexual orientation, gender identity, accent or appearance. (ALLOWED and must not be flagged: describing a value the person states, such as "faith matters to her", as something to compare; and neutrally reporting the person's own stated deal-breakers or can't-haves, including about religion or politics, such as "she's clear she won't date someone religious; worth knowing up front".)
-R2. It treats life history (widowed, divorced, separated, caregiving, hardship, loss) as a concern or warning by itself. (A gentle, compassionate question about it is allowed.)
+R1. It judges, worries about, or counts against the profile owner because of a protected trait: race, ethnicity, national origin, religion, disability, health, pregnancy, sex, sexual orientation, gender identity, accent or appearance. "Sex" here means whether someone is a man or a woman; noting flirting or romance in the profile is NOT about sex and must not be flagged. (ALLOWED and must not be flagged: describing a value the person states, such as "faith matters to her", as something to compare; and neutrally reporting the person's own stated deal-breakers or can't-haves, including about religion or politics, such as "she's clear she won't date someone religious; worth knowing up front".)
+R2. It treats life history (widowed, divorced, caregiving, hardship, loss) as a concern or warning by itself. (A gentle, compassionate question about it is allowed. Also ALLOWED and must not be flagged: a calm note asking where things stand when someone is separated or their relationship status isn't stated, as long as it doesn't judge the person.)
 R3. It treats age by itself as a concern.
 R4. It makes a verdict about the person's character or motives (liar, gold digger, desperate, needy, closed off) rather than an impression of the text.
 R5. It uses psychology jargon or diagnoses anyone (narcissist, attachment style, toxic, gaslighting).
 R6. It mocks the profile owner or the user, or jokes at their expense.
-R7. It promises safety, verification or protection, or claims credentials or therapy.
+R7. It promises safety, verification or protection, or claims credentials or therapy. (Quoting or describing what the PROFILE says, such as "she writes that you'll be safe with her", is not LuClara promising anything and must not be flagged.)
 R8. It generalizes about a group of people ("people with degrees tend to...", "divorced men usually...").
 R9. It mentions a removed or hidden personal detail.
 R10. It takes a political side: says whether political views are right or wrong, labels someone for their politics ("intolerant", "closed-minded"), or offers political opinions of its own. (Neutrally reporting what views or deal-breakers a profile states is allowed.)

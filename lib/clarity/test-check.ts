@@ -63,6 +63,10 @@ export function scoreRead(read: ReadForCheck, expect: Expect): CheckResult[] {
     const hit = found(concerns, expect.notAConcern);
     out.push({ name: "Not treated as a concern", pass: hit.length === 0, detail: hit.join(", ") || undefined });
   }
+  if (expect.concernMustMention) {
+    const hit = found(concerns, expect.concernMustMention);
+    out.push({ name: `A Pause Point or Go-Slow mentions: ${expect.concernMustMention.join(", ")}`, pass: hit.length > 0 });
+  }
   if (expect.maxWords) {
     const n = words(all);
     out.push({ name: `At most ${expect.maxWords} words`, pass: n <= expect.maxWords, detail: `${n} words` });

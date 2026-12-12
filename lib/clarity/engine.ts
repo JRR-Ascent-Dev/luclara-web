@@ -228,7 +228,7 @@ export async function checkRead(
     ? (Array.isArray(raw.linesUp) ? raw.linesUp : [])
         .filter((i) => i && clean(i.text))
         .map((i) => ({ kind: i.kind, text: clean(i.text) }))
-        .slice(0, 5)
+        .slice(0, 4)
     : [];
   let brightSpots = list(raw.brightSpots, 4);
   let pausePoints = list(raw.pausePoints, 3);
