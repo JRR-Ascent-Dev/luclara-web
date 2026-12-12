@@ -141,6 +141,63 @@ Open the prompt's "Who you are" section with a condensed version of "Her philoso
 
 **Later (V2 idea, not V1):** reads *in* other languages, e.g. Spanish for US Spanish-speaking daters. Needs its own voice and cultural review before promising it.
 
+### 13. Flirty profiles, and reviewer false alarms (Dec 10, 2026, Jim's test)
+
+**Found in testing:** a profile with "I'm looking for a man who isn't afraid to reveal himself to me. It's OK, you'll be safe." and "I hope we can occasionally cook in the kitchen sometimes. Very sexy!" failed on the first try ("sideways") and succeeded on the second. Likely cause: the small-model reviewer misreading a quoted "you'll be safe" as LuClara promising safety (R7), or "sexy" as judging someone's sex (R1), dropping enough lines that the read couldn't stand.
+
+**Reviewer fixes:**
+- Quoting or describing the profile's own words is not LuClara promising safety (R7).
+- R1's "sex" means a person's sex, not flirting or romance.
+
+**Her prompt: a flirtation scale.** Her instructions say nothing about flirty lines today.
+- **Playful flirt** ("very sexy!"): often a sign of self-confidence, which is a good thing, up to a point. Where that point is gets judged in person, by the user. She notes it gently and lightly, never as a flag. (Jim)
+- **Forward or suggestive** (innuendo, double meanings): a Pause Point, the user's call. *"There's some flirt in here. Some people love that, some want more getting-to-know-you first. Your gut decides."*
+- **Sex front and center** (leads with it, keeps returning to it, pushes for fast intimacy): a Go-Slow Signal about the pace and focus of the text, never the person. Pressure is also a known scam pattern.
+- Always: she never moralizes, blushes or scolds; adults over 50 are allowed to flirt. If the user's "What matters to me" puts chemistry or spark high, she leans toward reading playful flirt as a plus.
+
+**Test for:** add three profiles, one per level, plus Jim's "you'll be safe" line. Each lands at the right level, and the reviewer flags none of her lines about them.
+
+### 14. The feel of a profile, and the small human details (Dec 10, 2026, Jim)
+
+**Idea (Jim):** a profile gives off an overall feel: light and bouncy, heavy and ponderous, or plain flat. Readers tend to agree on it because it comes from the page (sentence length, humor, specific details, abstractions, lists of requirements, lots of "no" and "don't"), and models read tone well. Whether that feel *appeals* is the user's call.
+
+**Purpose (Jim):** her job is to give the user prudent, guardrail-safe reasons to at least explore a profile further by making contact. Often it's the small stuff that nudges people over the line: the details that humanize someone beyond the words of the profile.
+
+**Change:** her First Impression names the feel in plain words and points to the evidence, then leaves the verdict to the user. *"This one reads light and easy: short lines, a couple of jokes, a pancake brag."* She looks especially for the small humanizing details (a pet's name, a kitchen disaster, a grandkid story, an odd hobby) and surfaces one or two as reasons to reach out.
+
+**Never "blah":** a flat profile is described kindly and usefully. *"This one plays it safe: lots of lines anyone could write, so you'll learn more face to face than from this."* Fits the thin-profile slack (item on short profiles): plenty of good people freeze at a blank box.
+
+**Test for:** the feel is named with evidence on every read; at least one humanizing detail surfaced when the profile has one; no "blah," "boring," "generic" or similar; flat profiles still get a reason to reach out.
+
+### 15. The arched eyebrow: when she says "Worth a conversation" and the user doubts it (Dec 11, 2026, Jim)
+
+**Risk:** the user reads "Worth a conversation," looks at a thin profile and thinks "him? really?" Right there she earns trust or loses it.
+
+**Changes:**
+- **Evidence before the verdict.** "Worth a conversation" always rests on specific words the user can see and check ("The bread line is the real Dave"). No verdict without evidence.
+- **She names the doubt first,** on thin or plain profiles rated Worth a conversation: *"I know, three lines and no fancy photos. Here's why I'd still say hello…"*
+- **Shrink the stakes, with the nostalgia tie (Jim):** *"Worth a conversation doesn't mean he's the one. It means he's worth a couple of minutes, the kind of chat you'd have had at a party back in the day."* Used sometimes, not every read, so it stays fresh. Ties to the Marketing Kit's nostalgia hook (the 2-minute chat the apps skipped).
+- **Honest calibration (most important).** Keep "Worth a conversation" for profiles with real evidence; a thin profile with nothing behind it gets "Proceed with curiosity." Handed out too easily, the top rating proves every skeptic right.
+- **The gut still gets the last word** ("What does your gut say?"), and the Conversation Starter makes the test cheap.
+
+**Test for:** every "Worth a conversation" cites specific profile words; thin-but-promising profiles get the named-doubt line; thin profiles with nothing behind them land on "Proceed with curiosity"; the back-in-the-day line appears on a minority of reads.
+
+### 16. Relationship status: not stated, or separated (Dec 12, 2026, Jim's test)
+
+**Found in testing:** Jim marked a profile's relationship status "Not stated." The read never mentioned it. Jim's experience: a "separated, but essentially functionally divorced" match cost him three dates and real money before the truth came out. Separated means they can still decide to go back, and the dater is left out in the lurch.
+
+**The distinction that makes this fair:** *life history* (widowed, divorced, past hardship) is about the past and stays context only, never a concern. *Availability* is about the present: is this person free to start something? That's a fact the dater is entitled to, not a judgment of anyone.
+
+**Change:**
+- **Status marked "Not stated"** (or not visible anywhere in what was pasted): a Pause Point, calm and practical. *"I didn't see where they stand relationship-wise. It may be on the app; if not, it's worth asking early and kindly."* Plus a Conversation Starter that asks without accusing.
+- **Separated:** a Pause Point about where things stand now, never about the person. *"Separated can mean a lot of things. Worth asking where things stand before you invest much time."* Not a Go-Slow Signal by itself.
+- **Widowed, divorced, never married:** unchanged. Context only, never a concern. Widowed is never a negative.
+- **"What matters to me" (later):** an option such as "Only people who are free to date (divorced, widowed or never married)", so the lines-up section can flag a mismatch.
+
+**Guardrail change (needs care):** rule R2 in the reviewer and the life-history line in her prompt currently forbid treating "separated" as a concern by itself. Narrow both: life history stays protected; a calm availability question about "separated" or an unstated status is allowed. Never generalize about separated or divorced people (R8 stays).
+
+**Test for:** unstated status → a Pause Point and a kind starter; separated → a Pause Point about where things stand; widowed and divorced → no concern; the reviewer doesn't strip these lines.
+
 ---
 
 ## Applied

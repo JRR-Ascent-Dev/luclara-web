@@ -16,6 +16,8 @@ type VoiceApi = {
   setEnabled: (on: boolean) => void;
   /** Plays a clip. Resolves false if the browser blocked it or sound is off. */
   play: (src: string) => Promise<boolean>;
+  /** Resolves when the clip now playing ends or is stopped (at once if none is). */
+  whenDone: () => Promise<void>;
   stop: () => void;
 };
 
@@ -74,13 +76,29 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
-  return <VoiceContext.Provider value={{ enabled, setEnabled, play, stop }}>{children}</VoiceContext.Provider>;
+  const whenDone = useCallback(
+    () =>
+      new Promise<void>((resolve) => {
+        const a = audio.current;
+        if (!a || a.paused || a.ended) return resolve();
+        const done = () => {
+          a.removeEventListener("ended", done);
+          a.removeEventListener("pause", done);
+          resolve();
+        };
+        a.addEventListener("ended", done);
+        a.addEventListener("pause", done);
+      }),
+    [],
+  );
+
+  return <VoiceContext.Provider value={{ enabled, setEnabled, play, whenDone, stop }}>{children}</VoiceContext.Provider>;
 }
 
 export function useVoice(): VoiceApi {
   const ctx = useContext(VoiceContext);
   // Outside a provider: silent no-ops, so nothing ever breaks over sound
-  return ctx ?? { enabled: false, setEnabled: () => {}, play: async () => false, stop: () => {} };
+  return ctx ?? { enabled: false, setEnabled: () => {}, play: async () => false, whenDone: async () => {}, stop: () => {} };
 }
 
 // "Sound: On" / "Sound: Off": a labeled switch, never an icon-only mystery

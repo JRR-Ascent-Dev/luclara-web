@@ -183,7 +183,7 @@ function ReadDump({ read }: { read: ReadForCheck }) {
       {block("Bright Spots", read.brightSpots)}
       {block("Pause Points", read.pausePoints)}
       {block("Go-Slow Signals", read.goSlowSignals)}
-      {block("LuClara Cues", read.cues)}
+      {block("Conversation Starters", read.cues)}
       {read.yourMove && <p style={{ marginTop: "0.4rem" }}><strong>Your move:</strong> {read.yourMove}</p>}
     </div>
   );

@@ -1,6 +1,6 @@
 import { createClient, type MyStatus } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { checkRead, clarityRead, deadlineFromNow, prefilter } from "@/lib/clarity/engine";
+import { checkRead, clarityRead, deadlineFromNow, failureKind, prefilter, withTally } from "@/lib/clarity/engine";
 import { RULES, type RuleId, stripClutter } from "@/lib/clarity/guardrails";
 import { PROMPT_VERSION } from "@/lib/clarity/prompt";
 import { fromRow, toEngine, type WhatMattersRow } from "@/lib/luclara/what-matters";
@@ -18,9 +18,16 @@ import {
 } from "@/lib/luclara/voice";
 
 // One read: pre-filter, Clarity Engine, output check. Allow time for all three.
-export const maxDuration = 90;
+export const maxDuration = 120;
+
+// A second look needs time for the read (~20 s) and the review (~5 s)
+const RETAKE_MIN_MS = 40_000;
 
 const MAX_CHARS = 20_000;
+
+// Reliability log entries (migration 0005). Until that migration runs, the
+// insert fails quietly and nothing else is affected.
+type SystemEvent = "SYS-RECOVERED" | "SYS-RETAKE" | "SYS-PAGE" | "SYS-BUSY" | "SYS-LIMIT" | "SYS-FAIL";
 
 const reply = (body: ReadResponse, status = 200) => Response.json(body, { status });
 const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
@@ -29,8 +36,14 @@ const wordCount = (s: string) => s.split(/\s+/).filter(Boolean).length;
 // Profile text and details are processed and discarded. Nothing about the
 // profile is stored or logged; the guardrail log records rule IDs only.
 export async function POST(request: Request) {
+  const tally = { recovered: 0 };
+  return withTally(tally, () => handle(request, tally));
+}
+
+async function handle(request: Request, tally: { recovered: number }) {
   // Everything must finish inside Vercel's limit, so a slow read still ends
   // with a message and a refund rather than being cut off.
+  const started = Date.now();
   const deadline = deadlineFromNow();
 
   // 1. Signed in?
@@ -52,9 +65,10 @@ export async function POST(request: Request) {
   if (!text) return reply({ status: "invalid", message: NOT_A_PROFILE });
   const details = sanitizeDetails(body.details);
   const confirmed = body.confirmed === true;
+  const again = body.again === true;
 
   const admin = createAdminClient();
-  const log = (layer: "prefilter" | "output_check" | "paste_check", rules: RuleId[]) =>
+  const log = (layer: "prefilter" | "output_check" | "paste_check" | "system", rules: (RuleId | SystemEvent)[]) =>
     rules.length
       ? admin
           .from("guardrail_events")
@@ -114,11 +128,17 @@ export async function POST(request: Request) {
       // 7. Guardrail layer 2 (prompt) and the read, weighed against
       //    "What matters to me" when the user has shared it
       const whatMatters = await loadWhatMatters(admin, userId);
-      const rawRead = await clarityRead(pf.text, details, whatMatters, deadline);
-
-      // 8. Guardrail layer 3: output check
-      const checked = await checkRead(rawRead, !!whatMatters, deadline);
+      let checked = await checkRead(await clarityRead(pf.text, details, whatMatters, deadline), !!whatMatters, deadline);
       await log("output_check", checked.rules);
+
+      // 8. Guardrail layer 3: output check. If the review trimmed too much
+      //    for the read to stand on its own, she takes one more look when
+      //    there's time, rather than sending the user back to try again.
+      if ("failed" in checked && deadline - Date.now() > RETAKE_MIN_MS) {
+        await log("system", ["SYS-RETAKE"]);
+        checked = await checkRead(await clarityRead(pf.text, details, whatMatters, deadline), !!whatMatters, deadline);
+        await log("output_check", checked.rules);
+      }
       if ("failed" in checked) throw new Error("Read failed the output check");
 
       // 9. Big Sis Tip: the short-profile tip when it fits, otherwise
@@ -134,6 +154,11 @@ export async function POST(request: Request) {
           ? BIG_SIS_TIPS[(n / 2 - 1) % BIG_SIS_TIPS.length]
           : null;
 
+      const sys: SystemEvent[] = [];
+      if (tally.recovered) sys.push("SYS-RECOVERED");
+      if (again) sys.push("SYS-PAGE");
+      await log("system", sys);
+
       const { data: after } = await supabase.rpc("get_my_status");
       return reply({
         status: "ok",
@@ -147,7 +172,14 @@ export async function POST(request: Request) {
       throw err;
     }
   } catch (err) {
-    console.error("read failed:", err instanceof Error ? err.message : "unknown error");
+    // Never the profile: just what failed and how long the read had run
+    console.error(
+      `read failed after ${Math.round((Date.now() - started) / 1000)} s:`,
+      err instanceof Error ? err.message : "unknown error",
+    );
+    // The output check already logged OC-FAIL; everything else gets its kind
+    if (!(err instanceof Error && err.message === "Read failed the output check"))
+      await log("system", [failureKind(err)]);
     return reply({ status: "error", message: SIDEWAYS }, 500);
   }
 }

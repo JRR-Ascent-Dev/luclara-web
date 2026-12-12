@@ -5,6 +5,29 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Added (Dec 10, 2026)
+- "There you go. Easy peasy, lemon squeezy!" plays the moment someone taps "Slide it across the table," then her thinking lines at about 4.5 and 15 seconds (clip A0033)
+
+### Changed (Dec 12, 2026)
+- The line under her name is now "Search smarter, not harder. I'll help you spot the good ones."
+
+### Changed (Dec 11, 2026)
+- "Be the spark." is bold terracotta, and the line under her name is larger and darker
+- Bright Spots, Pause Points and Go-Slow Signals headings are bolder and colored to match their boxes (green, brownish orange, red), so the meaning shows at a glance
+- Her voice while she reads: each line waits for the one before it to finish (no stacking or cutting off), the words beside her face match what she's saying, and her first clips are fetched ahead so they start without a lag
+- "How this lines up with you" is now "How she / he / they line(s) up with you", from the profile details
+
+### Changed (Dec 10, 2026)
+- Her greeting ("Back again? Pull up a chair.") shows only until the first read of the visit, so it no longer sits above a finished read. Her face stays at the top of every screen: "Here's My Read" beside it on the read, her thinking lines beside it (leaning in) while she reads, and "Who's next? Slide it over." when the user comes back for another
+- The line under her name is now "Be the spark. I'll help you find the words." (was "You've got to make contact before you can connect.", which stays one of her courage lines)
+- "LuClara Cues" is now "Conversation Starters" (subtitle: "Easy ways to say hello, and things I'd ask over coffee"). First-time viewers didn't know what "Cues" meant
+- "On a tablet or phone? Here's how to copy" now looks like a button
+- If the output review trims a read too thin to stand on its own, she takes one more look (when there's time) instead of showing "something went sideways"
+- If a read fails on our end within the first 45 seconds, the page quietly tries once more while she keeps "reading," so the user doesn't have to tap again
+- Each AI call now gets up to three tries with a short pause between them (honoring the service's "try again in N seconds"), and a reply that arrives cut off or garbled is retried too
+- Long profiles: the main read gets room for a longer write-up (4,000 tokens, up from 2,500) and more time (up to 70 s per try, a 105 s budget, Vercel limit 120 s). Failures log how long the read had run
+- Reliability log (migration 0005): counts of hiccups she recovered from and the rare ones she didn't, by kind. Counts only, never profile text
+
 ### Added (her voice, Milestone 4 part 2, Dec 9, 2026)
 - LuClara speaks: first-visit introduction (including that she's an AI), return greetings matching the words on screen, a thinking-out-loud line as she starts reading, her spoken overall feel ("she's / he's / they're worth a conversation", "proceed with curiosity", "go slow"), paste checks and the "sideways" line
 - Sound: On / Off switch beside the reads count, remembered on each device; turning it off stops her mid-sentence

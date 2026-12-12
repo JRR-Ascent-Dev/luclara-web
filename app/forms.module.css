@@ -265,7 +265,11 @@
 
 .brandRightMantra {
   font-family: var(--serif);
-  font-style: italic;
-  font-size: 0.95rem;
-  color: var(--coffee-soft);
+  font-size: 1.1rem;
+  color: var(--coffee);
+}
+
+.brandRightSpark {
+  font-weight: 700;
+  color: var(--terracotta);
 }

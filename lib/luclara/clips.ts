@@ -12,6 +12,7 @@ export const CLIPS = {
   firstVisit: file("A0002"), // "Hi, I'm LuClara… I'm an AI, but think of me as your Big Sis… for dating profiles."
   // Return greetings, in the same order as RETURN_GREETINGS in voice.ts (word for word)
   returnGreetings: ["A0004", "A0005", "A0006", "A0007", "A0008", "A0009"].map((id) => file(id)),
+  slideAcross: file("A0033"), // "There you go. Easy peasy, lemon squeezy!" (at the tap on "Slide it across the table")
   // While she reads, in the same order as LOADING_LINES
   reading: ["A0010", "A0011", "A0012", "A0013"].map((id) => file(id)),
   overallFeel: {

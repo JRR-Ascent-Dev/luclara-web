@@ -43,12 +43,19 @@ export const LABELS = {
   brightSpots: { warm: "Bright Spots", plain: "What I like about this one" },
   pausePoints: { warm: "Pause Points", plain: "Things that make me want to know more" },
   goSlow: { warm: "Go-Slow Signals", plain: "Take your time and keep your eyes open" },
-  cues: { warm: "LuClara Cues", plain: "Things I'd ask over coffee" },
+  cues: { warm: "Conversation Starters", plain: "Easy ways to say hello, and things I'd ask over coffee" },
   yourMove: { warm: "Your move", plain: "One small next step" },
   linesUp: { warm: "How this lines up with you", plain: "Compared with what matters to you" },
 };
 
 export const READ_HEADING = "Here's My Read";
+// What she says the instant someone taps "Slide it across the table" (clip A0033)
+export const SLIDE_ACROSS_LINE = "There you go. Easy peasy, lemon squeezy!";
+// "How this lines up with you", made personal when the profile says who wrote it
+export const linesUpHeading = (from?: "woman" | "man" | "unstated") =>
+  from === "woman" ? "How she lines up with you" : from === "man" ? "How he lines up with you" : "How they line up with you";
+// Above the paste box after a read, when she's already said hello
+export const AGAIN_HEADING = "Who's next? Slide it over.";
 export const GUT_QUESTION = "What does your gut say?";
 export const NO_GO_SLOW = "Nothing here that worries me.";
 export const SIGN_OFF =
@@ -181,7 +188,11 @@ export const SCREENSHOTS = {
 // ---------------------------------------------------------------------
 // Her mantra (Persona ADR), shown under her name at the kitchen table
 // ---------------------------------------------------------------------
-export const MANTRA = "You've got to make contact before you can connect.";
+// Under her name at the top of the kitchen table (Jim, Dec 12). The treasure
+// hunt frame: the good ones are hiding in plain sight, and she's the
+// flashlight. Earlier lines ("Be the spark…", "You've got to make contact
+// before you can connect") live on as her courage lines inside a read.
+export const MANTRA = { lead: "Search smarter, not harder.", rest: "I'll help you spot the good ones." };
 
 // ---------------------------------------------------------------------
 // Sound (Milestone 4: her voice)

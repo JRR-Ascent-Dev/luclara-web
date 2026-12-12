@@ -186,9 +186,16 @@
 
 .sectionHeading {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
   margin-bottom: 0.4rem;
 }
+
+/* The heading carries its box's color, so the meaning shows at a glance:
+   green = good, brownish orange = ask, red = take it slow */
+.green .sectionHeading { color: #3b7a2a; }
+.amber .sectionHeading { color: #a8561c; }
+.red .sectionHeading { color: #b8342a; }
 
 .sectionPlain {
   display: block;
@@ -326,8 +333,18 @@
   50% { transform: rotate(-4deg); }
 }
 
+.leaning {
+  animation: lean 3s ease-in-out infinite;
+}
+
+.readingHint {
+  text-align: center;
+  padding: 1.5rem 0 2rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .readingFace { animation: none; }
+  .readingFace,
+  .leaning { animation: none; }
 }
 
 /* "On a tablet or phone?" folded how-to */
@@ -340,10 +357,37 @@
 .touchSummary {
   cursor: pointer;
   font-weight: 700;
-  color: var(--terracotta);
+  color: var(--coffee);
+  background: #fff;
+  border: 2px solid #b9a48c;
+  border-radius: 12px;
+  padding: 0.55rem 1rem;
   min-height: 44px;
+  width: fit-content;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 1px 3px rgba(74, 52, 38, 0.15);
+  list-style: none;
+}
+
+.touchSummary::-webkit-details-marker {
+  display: none;
+}
+
+/* A small arrow that turns down when the how-to is open */
+.touchSummary::before {
+  content: "▸";
+  color: var(--terracotta);
+  transition: transform 0.15s;
+}
+
+.touch[open] .touchSummary::before {
+  transform: rotate(90deg);
+}
+
+.touchSummary:hover {
+  border-color: var(--terracotta);
 }
 
 .touchSteps {

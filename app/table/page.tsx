@@ -62,19 +62,24 @@ async function Table() {
 
   return (
     <VoiceProvider>
-      <div className={styles.welcome}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/luclara-face-256.png" alt="LuClara" width={150} height={150} className={styles.welcomeFace} />
-        <h1 className={styles.heading}>{greeting}</h1>
-      </div>
       <SpokenLine src={greetingClip} />
-      {firstVisit &&
-        FIRST_VISIT_GREETING.body.map((p) => (
-          <p key={p} className={styles.paragraph}>{p}</p>
-        ))}
-
-
-      <ReadTable initialReads={reads} hasWhatMatters={hasWhatMatters} />
+      <ReadTable
+        initialReads={reads}
+        hasWhatMatters={hasWhatMatters}
+        welcome={
+          <>
+            <div className={styles.welcome}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/luclara-face-256.png" alt="LuClara" width={150} height={150} className={styles.welcomeFace} />
+              <h1 className={styles.heading}>{greeting}</h1>
+            </div>
+            {firstVisit &&
+              FIRST_VISIT_GREETING.body.map((p) => (
+                <p key={p} className={styles.paragraph}>{p}</p>
+              ))}
+          </>
+        }
+      />
 
       <div className={styles.footerRow}>
         <span className={styles.hint}>Signed in as {String(claims.claims.email ?? "")}</span>

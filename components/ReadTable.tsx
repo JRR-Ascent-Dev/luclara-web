@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { CLIPS, overallFeelClip } from "@/lib/luclara/clips";
 import { HearButton, SoundToggle, useVoice } from "./Voice";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import forms from "@/app/forms.module.css";
 import styles from "./ReadTable.module.css";
 import { WarmButton } from "./WarmButton";
@@ -18,6 +18,9 @@ import {
   LOADING_LINES,
   NO_GO_SLOW,
   NO_READS,
+  AGAIN_HEADING,
+  SLIDE_ACROSS_LINE,
+  linesUpHeading,
   READ_HEADING,
   SIDEWAYS,
   SIGN_OFF,
@@ -35,21 +38,40 @@ type Stage =
   | { kind: "read"; read: Read; shortProfile: boolean }
   | { kind: "stop"; message: string };
 
+// Retry quietly only if the first try failed within this long, so the
+// whole wait stays reasonable (worst case about 45 s + one more read)
+const RETRY_WINDOW_MS = 45_000;
+
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 // The kitchen table: paste a profile, slide it across, get LuClara's read.
-export function ReadTable({ initialReads, hasWhatMatters = false }: { initialReads: number; hasWhatMatters?: boolean }) {
+export function ReadTable({
+  initialReads,
+  hasWhatMatters = false,
+  welcome,
+}: {
+  initialReads: number;
+  hasWhatMatters?: boolean;
+  /** Her greeting. Shown only until the first read of the visit, so it never sits above a finished read. */
+  welcome?: ReactNode;
+}) {
   const [reads, setReads] = useState(initialReads);
+  const [hadRead, setHadRead] = useState(false);
   const [text, setText] = useState("");
   const [details, setDetails] = useState<ProfileDetails>({});
   const [stage, setStage] = useState<Stage>({ kind: "paste" });
   const voice = useVoice();
-  const [readingLine, setReadingLine] = useState(0);
-  const secondLine = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [thinkingText, setThinkingText] = useState("");
+  const thinkRun = useRef(0);
+  // Ends her thinking-out-loud: any line still waiting its turn is dropped
   const stopThinking = () => {
-    if (secondLine.current) clearTimeout(secondLine.current);
-    secondLine.current = null;
+    thinkRun.current++;
   };
+
+  // Her first lines are fetched ahead so they play the moment she starts
+  useEffect(() => {
+    [CLIPS.slideAcross, ...CLIPS.reading].forEach((src) => fetch(src).catch(() => {}));
+  }, []);
   const [error, setError] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLTextAreaElement>(null);
@@ -71,23 +93,62 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
     setError("");
     // She thinks out loud while she reads; the line on screen matches
     const line = Math.floor(Math.random() * LOADING_LINES.length);
-    setReadingLine(line);
-    voice.play(CLIPS.reading[line]);
-    // A second, different line about 10 seconds in, if she's still reading
+    // She talks while she reads, one line at a time, and the words beside her
+    // face always match what she's saying. Each line waits for the one before
+    // it to finish, so nothing stacks up or gets cut off.
     stopThinking();
-    secondLine.current = setTimeout(() => voice.play(CLIPS.reading[(line + 2) % CLIPS.reading.length]), 10_000);
+    const run = thinkRun.current;
+    const alive = () => thinkRun.current === run;
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const say = async (src: string, words: string, minMs: number) => {
+      if (!alive()) return;
+      setThinkingText(words);
+      const started = Date.now();
+      if (await voice.play(src)) await voice.whenDone();
+      const left = minMs - (Date.now() - started);
+      if (left > 0) await wait(left);
+    };
+    const second = (line + 2) % LOADING_LINES.length;
+    void (async () => {
+      if (!confirmed) {
+        await say(CLIPS.slideAcross, SLIDE_ACROSS_LINE, 3_500);
+        await wait(800);
+      }
+      await say(CLIPS.reading[line], LOADING_LINES[line], 3_000);
+      await wait(7_000);
+      await say(CLIPS.reading[second], LOADING_LINES[second], 0);
+    })();
     setStage({ kind: "reading" });
-    try {
+    const started = Date.now();
+    const ask = async (again: boolean) => {
       const res = await fetch("/api/read", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, details, confirmed }),
+        // A second try has already passed the paste checks
+        body: JSON.stringify({ text, details, confirmed: confirmed || again, again }),
       });
-      const data = (await res.json()) as ReadResponse;
+      return { server: res.status >= 500, data: (await res.json()) as ReadResponse };
+    };
+    try {
+      let reply: Awaited<ReturnType<typeof ask>>;
+      try {
+        reply = await ask(false);
+      } catch {
+        reply = { server: true, data: { status: "error", message: SIDEWAYS } as ReadResponse };
+      }
+      // A hiccup on our end: if it came early enough, she quietly tries once
+      // more while the reading face keeps going, instead of handing it back.
+      // The failed try never used a read.
+      if (reply.server && Date.now() - started < RETRY_WINDOW_MS) {
+        await new Promise((r) => setTimeout(r, 1_500));
+        reply = await ask(true);
+      }
+      const data = reply.data;
       stopThinking();
       switch (data.status) {
         case "ok":
           setReads(data.readsRemaining);
+          setHadRead(true);
           setStage({ kind: "read", read: data.read, shortProfile: !!data.shortProfile });
           voice.play(overallFeelClip(data.read.overallFeel, details.from));
           return;
@@ -126,6 +187,18 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
 
   return (
     <div ref={topRef} className={styles.anchor}>
+      {/* Her face stays at the top of every screen; only the words change */}
+      {stage.kind === "read" ? (
+        <FaceRow heading={READ_HEADING} />
+      ) : stage.kind === "reading" ? (
+        <FaceRow heading={thinkingText} leaning />
+      ) : stage.kind === "stop" ? (
+        <FaceRow />
+      ) : hadRead ? (
+        <FaceRow heading={AGAIN_HEADING} />
+      ) : (
+        welcome
+      )}
       <div className={styles.soundRow}>
         <SoundToggle />
       </div>
@@ -138,9 +211,15 @@ export function ReadTable({ initialReads, hasWhatMatters = false }: { initialRea
           canReadAgain={reads > 0}
           invite={!hasWhatMatters}
           reads={reads}
+          showHeading={false}
+          from={details.from}
         />}
 
-      {stage.kind === "reading" && <Reading start={readingLine} />}
+      {stage.kind === "reading" && (
+        <p className={`${forms.hint} ${styles.readingHint}`} role="status">
+          This usually takes 15 to 30 seconds.
+        </p>
+      )}
 
       {stage.kind === "check" && (
         <div className={styles.check} role="alert">
@@ -535,18 +614,19 @@ function Choices({
 // ---------------------------------------------------------------------
 // While LuClara reads: rotating lines (Kitchen Table criterion)
 // ---------------------------------------------------------------------
-function Reading({ start = 0 }: { start?: number }) {
-  const [i, setI] = useState(start);
-  useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % LOADING_LINES.length), 3000);
-    return () => clearInterval(t);
-  }, []);
+// Her face and words at the top of the screen
+function FaceRow({ heading, leaning = false }: { heading?: ReactNode; leaning?: boolean }) {
   return (
-    <div className={styles.reading} role="status" aria-live="polite">
+    <div className={forms.welcome}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/luclara-face-96.png" alt="" width={64} height={64} className={styles.readingFace} />
-      <p className={styles.readingLine}>{LOADING_LINES[i]}</p>
-      <p className={forms.hint}>This usually takes 15 to 30 seconds.</p>
+      <img
+        src="/brand/luclara-face-256.png"
+        alt="LuClara"
+        width={150}
+        height={150}
+        className={`${forms.welcomeFace} ${leaning ? styles.leaning : ""}`}
+      />
+      {heading && <h1 className={forms.heading}>{heading}</h1>}
     </div>
   );
 }
@@ -562,6 +642,8 @@ export function ReadView({
   canReadAgain,
   invite,
   reads,
+  showHeading = true,
+  from,
 }: {
   read: Read;
   feelClip: string;
@@ -570,11 +652,15 @@ export function ReadView({
   canReadAgain: boolean;
   invite: boolean;
   reads: number;
+  /** The kitchen table shows the heading beside her face instead */
+  showHeading?: boolean;
+  /** Who wrote the profile, for "How she / he / they line up with you" */
+  from?: ProfileDetails["from"];
 }) {
   const linesUpLabel = { lines_up: "Lines up", worth_asking: "Not mentioned, worth asking", different: "Different" };
   return (
     <article className={styles.read}>
-      <h2 className={styles.readHeading}>{READ_HEADING}</h2>
+      {showHeading && <h2 className={styles.readHeading}>{READ_HEADING}</h2>}
       <p className={styles.first}>{read.firstImpression}</p>
 
       <div className={styles.feel}>
@@ -588,7 +674,7 @@ export function ReadView({
 
       {read.linesUp.length > 0 && (
         <Section
-          label={LABELS.linesUp}
+          label={{ ...LABELS.linesUp, warm: linesUpHeading(from) }}
           tone="plain"
           action={<Link href="/what-matters" className={styles.headerLink}>{WHAT_MATTERS.change}</Link>}
         >
