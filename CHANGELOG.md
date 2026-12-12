@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Added: the front door (Milestone 4b, first build)
+- Landing page at `/` (hero version C) and `/half-blind` (version D) for the A/B test
+- A no-account demo: Dave's made-up profile, "Slide it across the table", her read and her voice
+- Plain-language Privacy and short Terms pages (full text after attorney review)
+
 ### Changed: her reads (prompt 2026-12-12.1, tuning notes #13 to #16)
 - Flirty lines read by degree: playful is a light touch, forward is a Pause Point and the user's call, sex front and center is a Go-Slow Signal about the text. Never moralizing
 - Her reviewer no longer mistakes flirting for "sex" (R1) or a quoted "you'll be safe" for a safety promise (R7)

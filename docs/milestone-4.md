@@ -28,7 +28,8 @@ Collected as ideas come up; worked through after the tuning pass.
 
 Proposed Dec 3: the public pages a visitor sees before signing up, built together because they share one story.
 
-- [ ] Landing page per the Landing Page ADR, using the market strategy (complement everyone, then stand out) and the workhorse line: "Your dating app finds them. LuClara helps shorten your path to 'Coffee?'"
+- [x] Landing page, first build (Dec 12): one long page at `/` (hero version C, "Frustrated?") and `/half-blind` (version D, "Stop doing it half-blind") for the A/B test. Treasure-hunt frame, "Search smarter, not harder. I'll help you spot the good ones.", how it works, what you get (including "she thinks twice before she speaks"), the demo, "first three on the house, no credit card", FAQ, footer. Supersedes the older workhorse line.
+- [x] Privacy (plain-language summary of what the code does) and Terms (short version) placeholders; full text after attorney review, before the paid launch
 - [ ] "Fair questions" block on the landing page, just before pricing (Marketing Kit)
 - [ ] FAQ page: the full Fair questions set, "What does LuClara tell me that I couldn't see for myself?", "Why does she usually encourage me to reach out?", privacy
 - [ ] "Meet LuClara" / About page from her philosophy (Persona ADR): openly an AI, what she believes, what she won't do
@@ -37,7 +38,8 @@ Proposed Dec 3: the public pages a visitor sees before signing up, built togethe
 - Terms of Service and Privacy Policy: placeholders here; the real text after attorney review (before launch)
 
 ## The sample demo (landing page, no sign-up)
-- [ ] Three clearly fictional sample profiles; tap one and see her read it (reads saved ahead, so no per-visitor cost)
+- [x] First demo (Dec 12): Dave, one clearly fictional profile; "Slide it across the table" plays A0033 and a thinking line, then her read (written ahead in `lib/luclara/sample.ts`) with her spoken overall feel. No account, no per-visitor cost. More sample profiles later
+- [ ] Wire the narration clips A0028 to A0032 once their wording is confirmed
 - [ ] **Guided by her voice (Jim, Dec 3):** pre-recorded narration walks the visitor through the demo: greeting with AI disclosure, pointing out the "she noticed that" line, the spoken overall feel, and the invitation to try their own ("your first three reads are on the house"). Narration, not conversation; the user sets the pace (tap to play, no auto-advance); skip button; captions; 60 to 90 seconds of voice in all
 - [ ] Refresh demo reads and narration whenever the prompt changes; write narration around the parts that change least (greeting, verdict, invitation)
 - [ ] The narration doubles as the script for a 90-second marketing video

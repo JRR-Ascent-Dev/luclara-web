@@ -644,6 +644,7 @@ export function ReadView({
   reads,
   showHeading = true,
   from,
+  footer,
 }: {
   read: Read;
   feelClip: string;
@@ -656,6 +657,8 @@ export function ReadView({
   showHeading?: boolean;
   /** Who wrote the profile, for "How she / he / they line up with you" */
   from?: ProfileDetails["from"];
+  /** The landing-page demo replaces the reads count and "Got another one?" with its own ending */
+  footer?: ReactNode;
 }) {
   const linesUpLabel = { lines_up: "Lines up", worth_asking: "Not mentioned, worth asking", different: "Different" };
   return (
@@ -742,16 +745,16 @@ export function ReadView({
         </p>
       )}
 
-      <ReadsLeft reads={reads} />
+      {footer ?? <ReadsLeft reads={reads} />}
 
-      <div className={styles.readFooter}>
+      {!footer && <div className={styles.readFooter}>
         {canReadAgain && <button type="button" className={forms.button} onClick={onNew}>
           <span className={forms.buttonWarm}>{LABELS.newRead.warm}</span>
           <span className={forms.buttonPlain}>({LABELS.newRead.plain})</span>
         </button>}
         {!canReadAgain && <p className={forms.notice}>{NO_READS}</p>}
         <p className={styles.small}>{AI_DISCLOSURE}</p>
-      </div>
+      </div>}
     </article>
   );
 }
