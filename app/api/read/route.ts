@@ -24,6 +24,8 @@ export const maxDuration = 120;
 const RETAKE_MIN_MS = 40_000;
 
 const MAX_CHARS = 20_000;
+// Under this many words, a profile gets the short-profile note and tip
+const SHORT_PROFILE_WORDS = 80;
 
 // Reliability log entries (migration 0005). Until that migration runs, the
 // insert fails quietly and nothing else is affected.
@@ -148,7 +150,10 @@ async function handle(request: Request, tally: { recovered: number }) {
         .select("id", { count: "exact", head: true })
         .eq("user_id", userId);
       const n = count ?? 1;
-      const bigSisTip = checked.shortProfile
+      // "Short" is counted, not guessed: the model's own flag drifted (a
+      // 111-word profile was called short on Dec 12)
+      const isShort = wordCount(text) < SHORT_PROFILE_WORDS;
+      const bigSisTip = isShort
         ? SHORT_PROFILE_TIP
         : n % 2 === 0
           ? BIG_SIS_TIPS[(n / 2 - 1) % BIG_SIS_TIPS.length]
@@ -162,7 +167,7 @@ async function handle(request: Request, tally: { recovered: number }) {
       const { data: after } = await supabase.rpc("get_my_status");
       return reply({
         status: "ok",
-        shortProfile: !!checked.shortProfile,
+        shortProfile: isShort,
         read: { ...checked.read, bigSisTip },
         readsRemaining: (after as MyStatus | null)?.reads_remaining ?? Math.max(0, status.reads_remaining - 1),
       });

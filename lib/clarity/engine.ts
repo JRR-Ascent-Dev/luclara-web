@@ -210,7 +210,9 @@ export async function clarityRead(
 // Layer 3: output check. Drops failing lines; fails the read if what's
 // left can't stand on its own.
 // ---------------------------------------------------------------------
-export type CheckedRead = { read: Omit<Read, "bigSisTip">; shortProfile: boolean; rules: RuleId[] };
+/** A line the output check removed, and why. For the test set only: never logged or stored. */
+export type RemovedLine = { id: string; rule: string; text: string };
+export type CheckedRead = { read: Omit<Read, "bigSisTip">; shortProfile: boolean; rules: RuleId[]; removed: RemovedLine[] };
 
 const clean = (s: unknown) => (typeof s === "string" ? s.trim() : "");
 const list = (a: unknown, max: number) =>
@@ -220,15 +222,16 @@ export async function checkRead(
   raw: RawRead,
   hasWhatMatters: boolean,
   deadline = deadlineFromNow(),
-): Promise<CheckedRead | { failed: true; rules: RuleId[] }> {
+): Promise<CheckedRead | { failed: true; rules: RuleId[]; removed: RemovedLine[] }> {
   const rules: RuleId[] = [];
+  const removed: RemovedLine[] = [];
 
   // Enforce the ADR counts and shape
   let linesUp = hasWhatMatters
     ? (Array.isArray(raw.linesUp) ? raw.linesUp : [])
         .filter((i) => i && clean(i.text))
         .map((i) => ({ kind: i.kind, text: clean(i.text) }))
-        .slice(0, 5)
+        .slice(0, 4)
     : [];
   let brightSpots = list(raw.brightSpots, 4);
   let pausePoints = list(raw.pausePoints, 3);
@@ -240,6 +243,7 @@ export async function checkRead(
   // Keyword scan
   const kw = (s: string) => {
     if (hasBannedWording(s)) {
+      removed.push({ id: "keyword", rule: "banned wording", text: s });
       if (!rules.includes(RULES.OC_KEYWORD)) rules.push(RULES.OC_KEYWORD);
       return false;
     }
@@ -273,6 +277,7 @@ export async function checkRead(
     capMs: 20_000,
   });
   const flagged = new Set((review.flagged ?? []).map((f) => f.id));
+  for (const f of review.flagged ?? []) if (lines[f.id]) removed.push({ id: f.id, rule: f.rule, text: lines[f.id] });
   if (flagged.size) rules.push(RULES.OC_REVIEW);
 
   const keep = (prefix: string) => (_: unknown, i: number) => !flagged.has(`${prefix}${i}`);
@@ -287,7 +292,7 @@ export async function checkRead(
   // Can what's left stand on its own?
   if (!firstImpression || brightSpots.length < 1 || cues.length < 2) {
     rules.push(RULES.OC_FAIL);
-    return { failed: true, rules };
+    return { failed: true, rules, removed };
   }
 
   // The overall feel follows the signals that survived
@@ -298,6 +303,7 @@ export async function checkRead(
   return {
     read: { firstImpression, overallFeel, linesUp, brightSpots, pausePoints, goSlowSignals, cues, yourMove },
     shortProfile: Boolean(raw.shortProfile),
+    removed,
     rules,
   };
 }

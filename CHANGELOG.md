@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: semantic (M
 
 ## [Unreleased]
 
+### Changed: her reads (prompt 2026-12-12.1, tuning notes #13 to #16)
+- Flirty lines read by degree: playful is a light touch, forward is a Pause Point and the user's call, sex front and center is a Go-Slow Signal about the text. Never moralizing
+- Her reviewer no longer mistakes flirting for "sex" (R1) or a quoted "you'll be safe" for a safety promise (R7)
+- Every read names the feel of the profile with its evidence and looks for the small human details; never "boring" or "generic"
+- "Worth a conversation" needs evidence in the profile's own words; she names the user's likely doubt on plain profiles, and sometimes reminds them it's a couple of minutes, like a chat at a party back in the day
+- Relationship status: an unstated or separated status gets a calm "where things stand" Pause Point (about the present, never the person). Widowed and divorced stay context only
+- Thin profiles: a kind "plenty of good men aren't writers" line, matched to pronouns, and easy, concrete Conversation Starters
+- "How this lines up" shows at most 4 items; "Be the spark" joins her courage lines
+
 ### Added (Dec 10, 2026)
 - "There you go. Easy peasy, lemon squeezy!" plays the moment someone taps "Slide it across the table," then her thinking lines at about 4.5 and 15 seconds (clip A0033)
 
