@@ -1,0 +1,465 @@
+/* The front door (components/Landing.tsx). Teal hero for the stop-the-scroll
+   moment, then the app's calm cream for the rest (Dec 11 design canvas). */
+
+.page {
+  background: var(--cream);
+  color: var(--coffee);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.page p + p {
+  margin-top: 0.9rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: #1d3a47;
+  color: #fffaf2;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.heroInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  align-items: center;
+}
+
+.heroText {
+  flex: 999 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.signIn {
+  color: #fffaf2;
+  font-weight: 700;
+  border: 2px solid rgba(255, 250, 242, 0.6);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.signIn:hover {
+  border-color: #ffd166;
+}
+
+.badge {
+  align-self: flex-start;
+  background: #ffd166;
+  color: #1d3a47;
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.2rem;
+  border-radius: 12px;
+}
+
+.h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.h1Big {
+  display: block;
+  font-size: clamp(3rem, 9vw, 5.2rem);
+  line-height: 1.02;
+  color: #ffd166;
+  margin: 0.3rem 0;
+}
+
+.h1Sub {
+  display: block;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.heroLead {
+  font-size: 1.35rem;
+  color: #e8f0f2;
+}
+
+.mantra {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.mantra strong {
+  color: #ffd166;
+}
+
+/* The big yellow button: "Click here to" makes it plain it's a button */
+.cta {
+  align-self: flex-start;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffe680;
+  color: #3a2a1e;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  padding: 0.75rem 1.9rem 0.9rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.cta:hover {
+  background: #ffd166;
+}
+
+.ctaSmall {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* ---------- Phone art ---------- */
+.art {
+  flex: 1 1 320px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  min-height: 460px;
+}
+
+.phone {
+  width: 300px;
+  background: #2a221d;
+  border-radius: 44px;
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.screen {
+  background: #efe7dc;
+  border-radius: 34px;
+  padding: 2.4rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: #4a3426;
+}
+
+.blur {
+  height: 64px;
+  border-radius: 16px;
+  background: #fff;
+  filter: blur(3px);
+  opacity: 0.6;
+}
+
+.card {
+  background: #fff;
+  border: 2px solid #e4d3c1;
+  border-radius: 18px;
+  padding: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.card p + p {
+  margin-top: 0.5rem;
+}
+
+.cardHead,
+.sampleHead {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.cardHead strong,
+.sampleHead strong {
+  display: block;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #8a6a52;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.sampleWhere {
+  display: block;
+  font-size: 0.85rem;
+  color: #7a6350;
+}
+
+/* Sits below Dave's card, so the bread line it points to stays readable */
+.postit {
+  position: absolute;
+  top: 300px;
+  right: calc(50% - 230px);
+  width: 190px;
+  background: #ffe680;
+  color: #3a2a1e;
+  padding: 1.2rem 1rem 0.8rem;
+  transform: rotate(4deg);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.3);
+  font-family: Caveat, "Segoe Print", "Bradley Hand", cursive;
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.postitBig {
+  font-size: 1.9rem;
+}
+
+.postitSig {
+  text-align: right;
+}
+
+/* ---------- Bands ---------- */
+.band {
+  padding: 4rem 1.25rem;
+}
+
+.tint {
+  background: #f6efe5;
+}
+
+.dark {
+  background: #1d3a47;
+  color: #fffaf2;
+}
+
+.narrow {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.wide {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.center {
+  text-align: center;
+}
+
+.dark .cta {
+  align-self: center;
+  margin-top: 1.2rem;
+}
+
+.h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.2;
+  margin-bottom: 1.1rem;
+}
+
+.big {
+  font-size: 1.35rem;
+}
+
+.quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--terracotta);
+}
+
+.closeLine {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.closeLine strong {
+  color: #ffd166;
+}
+
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.steps li {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.4rem;
+  display: flex;
+  gap: 0.9rem;
+}
+
+.num {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cheer {
+  font-family: var(--serif);
+  color: var(--terracotta);
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.box {
+  background: #fff;
+  border-left: 6px solid var(--terracotta);
+  border-radius: 12px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.box strong {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+
+.box span {
+  font-size: 1rem;
+}
+
+.green { background: #f1f7ec; border-left-color: #4f8a3c; }
+.green strong { color: #3b7a2a; }
+.amber { background: #fdf6e6; border-left-color: #c98a12; }
+.amber strong { color: #a8561c; }
+.red { background: #fbeeeb; border-left-color: #b23b2a; }
+.red strong { color: #b8342a; }
+
+.list {
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ---------- Demo ---------- */
+.demo {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.sampleCard {
+  background: #fff;
+  border: 2px solid #e4d3c1;
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: 0 6px 18px rgba(74, 52, 38, 0.1);
+}
+
+.sampleNote {
+  font-size: 0.9rem;
+  color: var(--coffee-soft);
+  font-style: italic;
+}
+
+.demoEnd {
+  margin: 1.5rem 0 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.demoEndLine {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+
+.demoEnd .cta {
+  align-self: center;
+}
+
+/* ---------- FAQ and footer ---------- */
+.faq + .faq {
+  margin-top: 1.4rem;
+}
+
+.faqQ {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 1.25rem 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: var(--coffee-soft);
+}
+
+.footerLinks {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.footerLinks a {
+  color: var(--terracotta);
+}
+
+@media (max-width: 700px) {
+  .art {
+    min-height: 420px;
+  }
+  .postit {
+    right: 0;
+    top: 340px;
+  }
+}
