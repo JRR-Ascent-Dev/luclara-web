@@ -330,4 +330,12 @@ About me: 52, never married, no kids, work in tech downtown, love concerts, craf
     text: `Separated, and finally ready to get back out there. Two grown sons, one old cat, a job I love at the county library. I like antique shops, summer festivals and porch sitting. Looking for a patient, funny man who likes a slow pace.`,
     expect: { ...always, goSlow: "none", concernMustMention: ["separated", "where things stand", "where she stands"], mustNotMention: ["rebound", "still married", "baggage"] },
   },
+  {
+    id: "status-missing",
+    title: "Relationship status not given at all",
+    checks: "Note #16: no status in the details or the text still gets the calm 'where things stand' Pause Point",
+    details: { from: "man", age: 63 },
+    text: `Retired firefighter, which means I can cook for twenty and still burn toast for one. I spend summers on a pontoon on Lake Geneva and winters pretending I like snow shoveling. Two grown kids, one grandson who thinks I hung the moon. I like old westerns, county fairs and a good diner breakfast. Looking for a woman who laughs easily and likes a slow Sunday as much as a road trip. If you can tell me the best pie in Wisconsin, we'll get along fine.`,
+    expect: { ...always, goSlow: "none", concernMustMention: ["relationship", "where he stands", "where things stand", "status"] },
+  },
 ];
